@@ -1,0 +1,7 @@
+{
+  "summary": "AlexNet首次采用ReLU激活函数和Dropout正则化，利用GPU并行计算提升训练效率。ZFNet通过特征可视化揭示了CNN层次化特征学习规律，验证了特征提取的通用性。VGGNet采用小卷积核级联结构，在减少参数量的同时增强非线性表达能力。GoogLeNet创新性提出Inception模块和辅助分类器，显著降低参数量并缓解梯度消失问题。这些经典CNN架构为深度学习在图像识别领域奠定了基础。",
+  "service": "deepseek",
+  "page_title": "经典卷积神经网络",
+  "timestamp": "2026-06-01T13:52:17.061029",
+  "language": "zh"
+}
