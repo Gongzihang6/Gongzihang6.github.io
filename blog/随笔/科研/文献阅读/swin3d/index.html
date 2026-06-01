@@ -57,15 +57,15 @@
     
       <link rel="stylesheet" href="../../../../../assets/document_dates/fonts/material-icons.css">
     
-      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/shift-away.css">
+      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/material.css">
     
-      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/tippy.css">
+      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/shift-away.css">
     
       <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/light.css">
     
-      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/backdrop.css">
+      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/tippy.css">
     
-      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/material.css">
+      <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/backdrop.css">
     
       <link rel="stylesheet" href="../../../../../assets/document_dates/tippy/scale.css">
     
@@ -106,7 +106,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#swin3d-a-pretrained-transformer-backbone" class="md-skip">
+        <a href="#swin3d-a-pretrained-transformer-backbone-for-3d-indoor-scene-understanding" class="md-skip">
           跳转至
         </a>
       
@@ -4066,6 +4066,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    swin3d
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -4082,6 +4100,230 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#voxelization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Voxelization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#initial-feature-embedding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Initial Feature Embedding
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contextual-relative-signal-encodingcrse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contextual relative signal encoding（cRSE）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contextual relative signal encoding（cRSE）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-crse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1、为什么要有 cRSE？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-crse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 计算过程：cRSE 是如何运作的？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 计算过程：cRSE 是如何运作的？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#delta-s_ij" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第一步：计算信号差异 (\(\Delta s_{ij}\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quantization-look-up-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第二步：量化与查表 (Quantization &amp; Look-up Table)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第三步：融入注意力计算 (Integration)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        总结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#w-msa3d-and-sw-msa3d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W-MSA3D and SW-MSA3D
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#downsample" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Downsample
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pointcept" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在pointcept中复现教程
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="在pointcept中复现教程">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1、创建自己的数据集读取器
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2、创建模型配置文件
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3、创建具体网络模型结构
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4、训练模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5、推理
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -6298,6 +6540,219 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#voxelization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Voxelization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#initial-feature-embedding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Initial Feature Embedding
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contextual-relative-signal-encodingcrse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contextual relative signal encoding（cRSE）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contextual relative signal encoding（cRSE）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-crse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1、为什么要有 cRSE？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-crse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 计算过程：cRSE 是如何运作的？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 计算过程：cRSE 是如何运作的？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#delta-s_ij" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第一步：计算信号差异 (\(\Delta s_{ij}\))
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quantization-look-up-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第二步：量化与查表 (Quantization &amp; Look-up Table)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第三步：融入注意力计算 (Integration)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        总结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#w-msa3d-and-sw-msa3d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        W-MSA3D and SW-MSA3D
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#downsample" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Downsample
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pointcept" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在pointcept中复现教程
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="在pointcept中复现教程">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1、创建自己的数据集读取器
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2、创建模型配置文件
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3、创建具体网络模型结构
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4、训练模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5、推理
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -6318,14 +6773,13 @@
 
 <div class="admonition info">
 <p class="admonition-title">💾 AI智能摘要 (DeepSeek)</p>
-<p>Swin3D是一种基于Transformer的3D点云预训练主干网络，通过改进Swin Transformer架构适配3D室内场景理解。其核心创新包括线性复杂度窗口注意力机制和上下文相对信号编码(cRSE)，有效解决了3D点云位置不确定性和信号不规则性问题。网络采用五阶段分层结构，通过稀疏体素化和轻量级特征嵌入处理原始点云数据，输出多尺度特征适用于下游分割或检测任务。相比传统方法，Swin3D在内存效率和特征表达能力上具有显著优势。</p>
+<p>Swin3D是一种基于Transformer的3D点云预训练骨干网络，将2D Swin Transformer适配到3D领域。通过优化注意力机制至线性复杂度并处理点云位置不确定性，解决了直接扩展导致的内存消耗大和效果不佳问题。采用分层结构和移动窗口注意力机制，支持多尺度特征提取。核心创新包括稀疏体素化表示、轻量级初始特征嵌入和上下文相对信号编码(cRSE)，有效融合空间位置与颜色/法向量等信号差异。适用于室内场景理解任务，如3D分割和检测。</p>
 </div>
 <div class="admonition info">
 <p class="admonition-title">📖 阅读信息</p>
 <p>阅读时间：<strong>6</strong> 分钟 | 中文字符：<strong>2443</strong> | 有效代码行数：<strong>770</strong></p>
 </div>
-<h1 id="swin3d-a-pretrained-transformer-backbone">Swin3D: A Pretrained Transformer Backbone<a class="headerlink" href="#swin3d-a-pretrained-transformer-backbone" title="Permanent link">&para;</a></h1>
-<h1 id="for-3d-indoor-scene-understanding">for 3D Indoor Scene Understanding<a class="headerlink" href="#for-3d-indoor-scene-understanding" title="Permanent link">&para;</a></h1>
+<h1 id="swin3d-a-pretrained-transformer-backbone-for-3d-indoor-scene-understanding">Swin3D: A Pretrained Transformer Backbone for 3D Indoor Scene Understanding<a class="headerlink" href="#swin3d-a-pretrained-transformer-backbone-for-3d-indoor-scene-understanding" title="Permanent link">&para;</a></h1>
 <p>论文核心是提出了一个应用在 3D 点云领域的预训练 Backbone，将原先应用在 2D 图像领域的 Swin Transformer 适配到了 3D 点云，但是直接扩展会有内存耗费大，效果并不够好的问题，论文中通过优化注意力的内存占用到线性复杂度，以及点云位置的不确定性，点可能在其占据的体素内的任意位置都有可能；</p>
 <p>Swin3D 的核心仍然是窗口注意力，借鉴了 2D Swin Transformer 的设计理念，通过分层结构和移动窗口注意力机制来高效处理 3D 点云数据</p>
 <p>Swin3D 的整体架构分为 5 个阶段（Stages），形成了一个层级式的特征提取器。</p>
@@ -6365,11 +6819,11 @@
 <h4 id="2-crse">2. 计算过程：cRSE 是如何运作的？<a class="headerlink" href="#2-crse" title="Permanent link">&para;</a></h4>
 <p>cRSE 的计算过程可以分为三个步骤：<strong>信号差分</strong>、<strong>量化与查表</strong>、<strong>融入注意力机制</strong>。</p>
 <h5 id="delta-s_ij">第一步：计算信号差异 (<span class="arithmatex">\(\Delta s_{ij}\)</span>)<a class="headerlink" href="#delta-s_ij" title="Permanent link">&para;</a></h5>
-<p>对于窗口内的任意两个体素 <span class="arithmatex">\(i\)</span> 和 <span class="arithmatex">\(j\)</span>，首先计算它们原始信号的差异。
-$$
+<p>对于窗口内的任意两个体素 <span class="arithmatex">\(i\)</span> 和 <span class="arithmatex">\(j\)</span>，首先计算它们原始信号的差异。</p>
+<div class="arithmatex">\[
 \Delta s_{ij} = s_{v_i} - s_{v_j}
-$$
-这里的信号 <span class="arithmatex">\(s\)</span> 是一个复合向量，通常包含：</p>
+\]</div>
+<p>这里的信号 <span class="arithmatex">\(s\)</span> 是一个复合向量，通常包含：</p>
 <ul>
 <li><strong>位置</strong>：<span class="arithmatex">\(x, y, z\)</span></li>
 <li><strong>颜色</strong>：<span class="arithmatex">\(r, g, b\)</span></li>
@@ -6379,21 +6833,21 @@ $$
 <p>由于 <span class="arithmatex">\(\Delta s_{ij}\)</span> 是连续的浮点数，无法直接作为索引去查找参数。因此需要将其 <strong>量化</strong> 为整数索引，然后去一个可学习的 <strong>查找表 (Look-up Table, LUT)</strong> 中取值。</p>
 <ol>
 <li>
-<p>量化公式 ：对于信号的第 <span class="arithmatex">\(l\)</span> 个分量（例如红色分量 R），计算索引 <span class="arithmatex">\(I_l\)</span>：
-    $$
-    I_l(\Delta) = \left\lfloor \frac{(\Delta [l] - \text{min_val}) \times L}{\text{range}} \right\rfloor
-    $$</p>
+<p>量化公式 ：对于信号的第 <span class="arithmatex">\(l\)</span> 个分量（例如红色分量 R），计算索引 <span class="arithmatex">\(I_l\)</span>：</p>
+<div class="arithmatex">\[
+I_l(\Delta) = \left\lfloor \frac{(\Delta [l] - \text{min\_val}) \times L}{\text{range}} \right\rfloor
+\]</div>
 <ul>
 <li><span class="arithmatex">\(\text{min\_val}\)</span> 和 <span class="arithmatex">\(\text{range}\)</span> 是预定义的范围（例如 RGB 颜色范围是 <span class="arithmatex">\([-1, 1]\)</span>）6。</li>
 <li><span class="arithmatex">\(L\)</span> 是表的大小（例如颜色和法向量设为 16，位置设为 4）7。</li>
 </ul>
 </li>
 <li>
-<p>查表映射 ：通过索引 <span class="arithmatex">\(I_l\)</span>，从可学习的表 <span class="arithmatex">\(t^Q, t^K, t^V\)</span> 中取出对应的向量。
-    $$
-    t_{Q, h}(\Delta) = \sum_{l = 1}^{m} t_{l, h}^Q [I_l(\Delta)]
-    $$
-    这意味着将位置差、颜色差、法向量差对应的特征向量相加，得到一个综合的信号差异编码。</p>
+<p>查表映射 ：通过索引 <span class="arithmatex">\(I_l\)</span>，从可学习的表 <span class="arithmatex">\(t^Q, t^K, t^V\)</span> 中取出对应的向量。</p>
+<div class="arithmatex">\[
+t_{Q, h}(\Delta) = \sum_{l = 1}^{m} t_{l, h}^Q [I_l(\Delta)]
+\]</div>
+<p>这意味着将位置差、颜色差、法向量差对应的特征向量相加，得到一个综合的信号差异编码。</p>
 </li>
 </ol>
 <h5 id="integration">第三步：融入注意力计算 (Integration)<a class="headerlink" href="#integration" title="Permanent link">&para;</a></h5>
@@ -6404,18 +6858,18 @@ $$
 <div class="arithmatex">\[
 e_{ij, h} = \frac{(f_i W_{Q, h})(f_j W_{K, h})^T + b_{ij, h}}{\sqrt{d}}
 \]</div>
-<p>其中 <span class="arithmatex">\(b_{ij,h}\)</span> 是上下文偏差项：
-$$
-b_{ij, h} = \underbrace{(f_i W_{Q, h}) \cdot t_{Q, h}(\Delta s_{ij})}<em K_="K," h="h">{\text{Query 与信号差的交互}} + \underbrace{(f_j W</em>
-$$}) \cdot t_{K, h}(\Delta s_{ij})}_{\text{Key 与信号差的交互}</p>
+<p>其中 <span class="arithmatex">\(b_{ij,h}\)</span> 是上下文偏差项：</p>
+<div class="arithmatex">\[
+b_{ij, h} = \underbrace{(f_i W_{Q, h}) \cdot t_{Q, h}(\Delta s_{ij})}_{\text{Query 与信号差的交互}} + \underbrace{(f_j W_{K, h}) \cdot t_{K, h}(\Delta s_{ij})}_{\text{Key 与信号差的交互}}
+\]</div>
 <ul>
 <li><strong>直观理解</strong>：这使得注意力分数不仅取决于 <span class="arithmatex">\(Q\)</span> 和 <span class="arithmatex">\(K\)</span> 的相似度，还取决于 <span class="arithmatex">\(Q\)</span> 对“信号差异”的敏感度以及 <span class="arithmatex">\(K\)</span> 对“信号差异”的敏感度。</li>
 <li>修改 Output Value (<span class="arithmatex">\(f^*\)</span>)</li>
 </ul>
-<p>cRSE 不仅影响权重的计算，还直接把信号差异信息加到了 Value (<span class="arithmatex">\(V\)</span>) 上 10：
-$$
+<p>cRSE 不仅影响权重的计算，还直接把信号差异信息加到了 Value (<span class="arithmatex">\(V\)</span>) 上 10：</p>
+<div class="arithmatex">\[
 f_{i, h}^* = \frac{\sum_{j} \exp(e_{ij, h}) (f_j W_{V, h} + t_{V, h}(\Delta s_{ij}))}{\sum_{j} \exp(e_{ij, h})}
-$$</p>
+\]</div>
 <ul>
 <li>这里 <span class="arithmatex">\(t_{V,h}(\Delta s_{ij})\)</span> 被直接加到了 <span class="arithmatex">\(V\)</span> 特征上。这意味着如果两个点的颜色差异很大，这个差异本身也会被作为特征传递到下一层。</li>
 </ul>
@@ -8269,7 +8723,7 @@ $$</p>
 <a id="__codelineno-8-15" name="__codelineno-8-15"></a>=&gt; Visualizing... (Point Size: 2.0)
 </code></pre></div></td></tr></table></div>
 <p><img alt="image-20251214115708498" src="https://cdn.jsdelivr.net/gh/Gongzihang6/Pictures@main/Medias/2025%5C12%5Cimage-20251214115708498.png" /></p>
-<div class='document-dates-plugin-wrapper document-dates-bottom'><div class='document-dates-plugin' locale='zh'><div class='dd-left'><span class='dd-item' data-tippy-content data-tippy-raw='2025-12-12'><span class='material-icons' data-icon='doc_created'></span><time datetime='2025-12-12T06:47:51+00:00'>2025-12-12</time></span><span class='dd-item' data-tippy-content data-tippy-raw='2025-12-19'><span class='material-icons' data-icon='doc_updated'></span><time datetime='2025-12-19T02:07:57+00:00'>2025-12-19</time></span></div><div class='dd-right'><span class='material-icons' data-icon='doc_author'></span><div class='author-group'><div class='avatar-wrapper' data-name='Gongzihang6' data-tippy-content data-tippy-raw='<a href="mailto:601049742@qq.com">Gongzihang6</a>'><span class='avatar-text'></span><img class='avatar' data-src='' data-email='601049742@qq.com' /></div></div></div></div></div>
+<div class='document-dates-plugin-wrapper document-dates-bottom'><div class='document-dates-plugin' locale='zh'><div class='dd-left'><span class='dd-item' data-tippy-content data-tippy-raw='2025-12-12'><span class='material-icons' data-icon='doc_created'></span><time datetime='2025-12-12T06:47:51+00:00'>2025-12-12</time></span><span class='dd-item' data-tippy-content data-tippy-raw='2026-06-01'><span class='material-icons' data-icon='doc_updated'></span><time datetime='2026-06-01T13:50:49+00:00'>2026-06-01</time></span></div><div class='dd-right'><span class='material-icons' data-icon='doc_author'></span><div class='author-group'><div class='avatar-wrapper' data-name='Gongzihang6' data-tippy-content data-tippy-raw='<a href="mailto:601049742@qq.com">Gongzihang6</a>'><span class='avatar-text'></span><img class='avatar' data-src='' data-email='601049742@qq.com' /></div></div></div></div></div>
 <!--
   Copyright (c) 2016-2023 Martin Donath <martin.donath@squidfunk.com>
 

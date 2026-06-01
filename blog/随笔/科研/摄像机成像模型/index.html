@@ -57,15 +57,15 @@
     
       <link rel="stylesheet" href="../../../../assets/document_dates/fonts/material-icons.css">
     
-      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/shift-away.css">
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/material.css">
     
-      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/tippy.css">
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/shift-away.css">
     
       <link rel="stylesheet" href="../../../../assets/document_dates/tippy/light.css">
     
-      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/backdrop.css">
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/tippy.css">
     
-      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/material.css">
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/backdrop.css">
     
       <link rel="stylesheet" href="../../../../assets/document_dates/tippy/scale.css">
     
@@ -6849,7 +6849,7 @@
 
 <div class="admonition info">
 <p class="admonition-title">💾 AI智能摘要 (DeepSeek)</p>
-<p>文章阐述了摄像机成像的几何原理，重点分析了小孔成像模型及其数学表达，通过相似三角形推导出三维点到二维平面的投影公式。针对小孔成像亮度不足的问题，引入透镜聚光优化方案，并讨论其焦距限制导致的失焦问题。最后解释了相平面到像素平面的坐标转换机制，对比了不同坐标系（左下角与左上角）的历史成因及应用场景，涉及光学、几何与计算机图形学的交叉领域。</p>
+<p>文章阐述了摄像机成像的基本原理，从小孔成像模型出发，通过几何光学分析物体点与像平面投影的数学关系（x'=f·x/z，y'=f·y/z）。针对小孔成像亮度不足的问题，引入透镜聚光原理并推导近轴折射公式，同时指出透镜系统存在聚焦距离限制。最后讨论了相平面（毫米单位）到像素平面（像素单位）的坐标转换，涉及伸缩系数k和原点平移，并对比了不同坐标系（笛卡尔/数字图像）的原点设定差异。</p>
 </div>
 <div class="admonition info">
 <p class="admonition-title">📖 阅读信息</p>
@@ -6875,16 +6875,16 @@
 <div class="arithmatex">\[
 \frac{x'}{f} = \frac{x}{z} \quad \Rightarrow \quad x' = f \frac{x}{z}
 \]</div>
-<p>所以三维世界中的一个点 P(x, y, z)就通过针孔摄像机投影到了二维的相平面上，相平面上对应点 P’坐标为(x’, y’)</p>
-<p>$$
-P = \begin{bmatrix} x \ y \ z \end{bmatrix} \rightarrow P' = \begin{bmatrix} x' \ y' \end{bmatrix}</p>
-<p>\qquad
+<p>所以三维世界中的一个点 <span class="arithmatex">\(P(x, y, z)\)</span>就通过针孔摄像机投影到了二维的相平面上，相平面上对应点 <span class="arithmatex">\(P’\)</span>坐标为<span class="arithmatex">\((x’, y’)\)</span></p>
+<div class="arithmatex">\[
+P = \begin{bmatrix} x \\ y \\ z \end{bmatrix} \rightarrow P' = \begin{bmatrix} x' \\ y' \end{bmatrix}
+\qquad
 \text{其中}
 \begin{cases}
-x' = f \frac{x}{z} \
+x' = f \frac{x}{z} \\
 y' = f \frac{y}{z}
 \end{cases}
-$$</p>
+\]</div>
 <p><img alt="光圈大小与成像" src="https://cdn.jsdelivr.net/gh/Gongzihang6/Pictures@main/Medias/medias%2F2025%2F09%2Fimage-20250926194442242.png" /></p>
 <p>显然，光圈越大，胶片上接收到的光越多，整体越亮，但同时，胶片上同一个点会有更多物体上的点反射的光束打到上面，导致越模糊。反之，则相对暗，但更清晰。</p>
 <p>如下图所示，我们可以利用透镜聚光的原理，将物体表面上同一点发射出的多条光线汇聚到胶片上同一点附近，可以增加照片的亮度。</p>
@@ -7321,7 +7321,7 @@ M_{\text{Skew\_Pure}} = \begin{bmatrix} 1 &amp; s &amp; 0 \\ 0 &amp; 1 &amp; 0 \
 <p><img src="https://cdn.jsdelivr.net/gh/Gongzihang6/Pictures@main/Medias/2025%5C09%5Cimage-20250930140828240.png" alt="完整的摄像机模型" style="zoom:80%;" /></p>
 <p><img src="https://cdn.jsdelivr.net/gh/Gongzihang6/Pictures@main/Medias/2025%5C09%5Cimage-20250926215921851.png" alt="image-20250926215921851" style="zoom:80%;" /></p>
 <p><img src="https://cdn.jsdelivr.net/gh/Gongzihang6/Pictures@main/Medias/2025%5C09%5Cimage-20250926220234346.png" alt="image-20250926220234346" style="zoom:80%;" /></p>
-<div class='document-dates-plugin-wrapper document-dates-bottom'><div class='document-dates-plugin' locale='zh'><div class='dd-left'><span class='dd-item' data-tippy-content data-tippy-raw='2025-12-12'><span class='material-icons' data-icon='doc_created'></span><time datetime='2025-12-12T06:47:51+00:00'>2025-12-12</time></span><span class='dd-item' data-tippy-content data-tippy-raw='2026-05-25'><span class='material-icons' data-icon='doc_updated'></span><time datetime='2026-05-25T10:59:06+00:00'>2026-05-25</time></span></div><div class='dd-right'><span class='material-icons' data-icon='doc_author'></span><div class='author-group'><div class='avatar-wrapper' data-name='Gongzihang6' data-tippy-content data-tippy-raw='<a href="mailto:601049742@qq.com">Gongzihang6</a>'><span class='avatar-text'></span><img class='avatar' data-src='' data-email='601049742@qq.com' /></div></div></div></div></div>
+<div class='document-dates-plugin-wrapper document-dates-bottom'><div class='document-dates-plugin' locale='zh'><div class='dd-left'><span class='dd-item' data-tippy-content data-tippy-raw='2025-12-12'><span class='material-icons' data-icon='doc_created'></span><time datetime='2025-12-12T06:47:51+00:00'>2025-12-12</time></span><span class='dd-item' data-tippy-content data-tippy-raw='2026-06-01'><span class='material-icons' data-icon='doc_updated'></span><time datetime='2026-06-01T13:50:49+00:00'>2026-06-01</time></span></div><div class='dd-right'><span class='material-icons' data-icon='doc_author'></span><div class='author-group'><div class='avatar-wrapper' data-name='Gongzihang6' data-tippy-content data-tippy-raw='<a href="mailto:601049742@qq.com">Gongzihang6</a>'><span class='avatar-text'></span><img class='avatar' data-src='' data-email='601049742@qq.com' /></div></div></div></div></div>
 <!--
   Copyright (c) 2016-2023 Martin Donath <martin.donath@squidfunk.com>
 

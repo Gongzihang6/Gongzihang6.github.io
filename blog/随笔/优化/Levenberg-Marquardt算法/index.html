@@ -57,15 +57,15 @@
     
       <link rel="stylesheet" href="../../../../assets/document_dates/fonts/material-icons.css">
     
-      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/shift-away.css">
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/material.css">
     
-      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/tippy.css">
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/shift-away.css">
     
       <link rel="stylesheet" href="../../../../assets/document_dates/tippy/light.css">
     
-      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/backdrop.css">
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/tippy.css">
     
-      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/material.css">
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/backdrop.css">
     
       <link rel="stylesheet" href="../../../../assets/document_dates/tippy/scale.css">
     
@@ -106,7 +106,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#1-non-linear-least-squares" class="md-skip">
+        <a href="#levenberg-marquardtlm" class="md-skip">
           跳转至
         </a>
       
@@ -4258,6 +4258,8 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
+        
+      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
@@ -4299,6 +4301,8 @@
 <nav class="md-nav md-nav--secondary" aria-label="目录">
   
   
+  
+    
   
   
     <label class="md-nav__title" for="__toc">
@@ -6394,6 +6398,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -6487,17 +6493,15 @@
   
 
 
-  <h1>Levenberg-Marquardt算法</h1>
-
 <div class="admonition info">
 <p class="admonition-title">💾 AI智能摘要 (DeepSeek)</p>
-<p>Levenberg-Marquardt（LM）算法是一种用于求解非线性最小二乘问题的优化方法，通过融合梯度下降法和高斯-牛顿法的优点实现高效收敛。该算法利用雅可比矩阵计算残差梯度，通过动态调整阻尼因子在梯度下降的全局收敛性与高斯-牛顿法的快速局部收敛性之间取得平衡，特别适用于参数优化和曲线拟合等场景。其核心在于数学推导中的参数更新策略及收敛控制机制。</p>
+<p>Levenberg-Marquardt（LM）算法是一种用于求解非线性最小二乘问题的优化方法，结合了梯度下降法和高斯-牛顿法的优点。它通过动态调整阻尼因子，在远离最优解时采用梯度下降保证收敛性，接近最优解时切换为高斯-牛顿法加快收敛速度。该算法广泛应用于曲线拟合、机器学习等领域，能有效处理病态雅可比矩阵问题，具有鲁棒性强和收敛快的技术特点。</p>
 </div>
 <div class="admonition info">
 <p class="admonition-title">📖 阅读信息</p>
-<p>阅读时间：<strong>5</strong> 分钟 | 中文字符：<strong>1877</strong></p>
+<p>阅读时间：<strong>5</strong> 分钟 | 中文字符：<strong>1830</strong></p>
 </div>
-<p>好的，我们来非常详细地剖析 Levenberg-Marquardt（LM）优化算法。这需要一些线性代数和多元微积分的基础。整个推导过程将分为以下几个部分：</p>
+<h1 id="levenberg-marquardtlm">Levenberg-Marquardt（LM）优化<a class="headerlink" href="#levenberg-marquardtlm" title="Permanent link">&para;</a></h1>
 <ol>
 <li><strong>问题定义：</strong> 非线性最小二乘问题是什么。</li>
 <li><strong>基础算法一：梯度下降法（Gradient Descent）：</strong> 最基本但缓慢的优化思想。</li>
@@ -6508,19 +6512,29 @@
 </ol>
 <hr />
 <h3 id="1-non-linear-least-squares">1. 问题定义：非线性最小二乘法 (Non-linear Least Squares)<a class="headerlink" href="#1-non-linear-least-squares" title="Permanent link">&para;</a></h3>
-<p>假设我们有一个非线性模型函数 <span class="arithmatex">\(y = f(x, \boldsymbol{\beta})\)</span>，其中：
-*   <span class="arithmatex">\(x\)</span> 是自变量。
-*   <span class="arithmatex">\(\boldsymbol{\beta} = [\beta_1, \beta_2, ..., \beta_p]^T\)</span> 是一个包含 <span class="arithmatex">\(p\)</span> 个参数的向量，这是我们需要优化的对象。
-*   <span class="arithmatex">\(y\)</span> 是因变量。</p>
+<p>假设我们有一个非线性模型函数 <span class="arithmatex">\(y = f(x, \boldsymbol{\beta})\)</span>，其中：</p>
+<ul>
+<li><span class="arithmatex">\(x\)</span> 是自变量。</li>
+<li><span class="arithmatex">\(\boldsymbol{\beta} = [\beta_1, \beta_2, ..., \beta_p]^T\)</span> 是一个包含 <span class="arithmatex">\(p\)</span> 个参数的向量，这是我们需要优化的对象。</li>
+<li><span class="arithmatex">\(y\)</span> 是因变量。</li>
+</ul>
 <p>我们有一组观测数据，包含 <span class="arithmatex">\(m\)</span> 个数据点 <span class="arithmatex">\((x_i, y_i)\)</span>，其中 <span class="arithmatex">\(i=1, 2, ..., m\)</span>。我们的目标是找到一组最优的参数 <span class="arithmatex">\(\boldsymbol{\beta}\)</span>，使得模型函数 <span class="arithmatex">\(f(x, \boldsymbol{\beta})\)</span> 对这组数据的拟合效果最好。</p>
-<p>“拟合效果最好”通常用 <strong>残差平方和（Sum of Squared Residuals, SSR）</strong> 来衡量。残差定义为观测值与模型预测值之差：
-<span class="arithmatex">\(r_i(\boldsymbol{\beta}) = y_i - f(x_i, \boldsymbol{\beta})\)</span></p>
-<p>我们需要最小化的目标函数就是所有数据点的残差平方和 <span class="arithmatex">\(S(\boldsymbol{\beta})\)</span>：
-$$ S(\boldsymbol{\beta}) = \sum_{i=1}^{m} [y_i - f(x_i, \boldsymbol{\beta})]^2 = \sum_{i=1}^{m} r_i(\boldsymbol{\beta})^2 $$</p>
-<p>为了方便使用矩阵运算，我们定义残差向量 <span class="arithmatex">\(\mathbf{r}(\boldsymbol{\beta})\)</span>：
-$$ \mathbf{r}(\boldsymbol{\beta}) = \begin{bmatrix} r_1(\boldsymbol{\beta}) \ r_2(\boldsymbol{\beta}) \ \vdots \ r_m(\boldsymbol{\beta}) \end{bmatrix} $$</p>
-<p>于是，目标函数可以写成向量的内积形式：
-$$ S(\boldsymbol{\beta}) = \mathbf{r}(\boldsymbol{\beta})^T \mathbf{r}(\boldsymbol{\beta}) $$</p>
+<p>“拟合效果最好”通常用 <strong>残差平方和（Sum of Squared Residuals, SSR）</strong> 来衡量。残差定义为观测值与模型预测值之差：</p>
+<div class="arithmatex">\[
+r_i(\boldsymbol{\beta}) = y_i - f(x_i, \boldsymbol{\beta})
+\]</div>
+<p>我们需要最小化的目标函数就是所有数据点的残差平方和 <span class="arithmatex">\(S(\boldsymbol{\beta})\)</span>：</p>
+<div class="arithmatex">\[
+S(\boldsymbol{\beta}) = \sum_{i = 1}^{m} [y_i - f(x_i, \boldsymbol{\beta})]^2 = \sum_{i = 1}^{m} r_i(\boldsymbol{\beta})^2
+\]</div>
+<p>为了方便使用矩阵运算，我们定义残差向量 <span class="arithmatex">\(\mathbf{r}(\boldsymbol{\beta})\)</span>：</p>
+<div class="arithmatex">\[
+\mathbf{r}(\boldsymbol{\beta}) = \begin{bmatrix} r_1(\boldsymbol{\beta}) \\ r_2(\boldsymbol{\beta}) \\ \vdots \\ r_m(\boldsymbol{\beta}) \end{bmatrix}
+\]</div>
+<p>于是，目标函数可以写成向量的内积形式：</p>
+<div class="arithmatex">\[
+S(\boldsymbol{\beta}) = \mathbf{r}(\boldsymbol{\beta})^T \mathbf{r}(\boldsymbol{\beta})
+\]</div>
 <p><strong>我们的核心任务就是：找到 <span class="arithmatex">\(\boldsymbol{\beta}^* = \arg\min_{\boldsymbol{\beta}} S(\boldsymbol{\beta})\)</span></strong></p>
 <hr />
 <h3 id="2-gradient-descent">2. 基础算法一：梯度下降法 (Gradient Descent)<a class="headerlink" href="#2-gradient-descent" title="Permanent link">&para;</a></h3>
@@ -6528,38 +6542,52 @@ $$ S(\boldsymbol{\beta}) = \mathbf{r}(\boldsymbol{\beta})^T \mathbf{r}(\boldsymb
 <p><strong>推导过程：</strong></p>
 <ol>
 <li>
-<p><strong>计算梯度：</strong> 我们需要计算目标函数 <span class="arithmatex">\(S(\boldsymbol{\beta})\)</span> 对参数 <span class="arithmatex">\(\boldsymbol{\beta}\)</span> 的梯度 <span class="arithmatex">\(\nabla S(\boldsymbol{\beta})\)</span>。
-    $$ \nabla S(\boldsymbol{\beta}) = \frac{\partial S}{\partial \boldsymbol{\beta}} = \frac{\partial}{\partial \boldsymbol{\beta}} \left( \sum_{i=1}^{m} r_i(\boldsymbol{\beta})^2 \right) $$
-    根据链式法则，对每个参数 <span class="arithmatex">\(\beta_j\)</span> 求偏导：
-    $$ \frac{\partial S}{\partial \beta_j} = \sum_{i=1}^{m} 2 r_i(\boldsymbol{\beta}) \frac{\partial r_i(\boldsymbol{\beta})}{\partial \beta_j} $$
-    注意到 <span class="arithmatex">\(r_i(\boldsymbol{\beta}) = y_i - f(x_i, \boldsymbol{\beta})\)</span>，所以 <span class="arithmatex">\(\frac{\partial r_i}{\partial \beta_j} = -\frac{\partial f(x_i, \boldsymbol{\beta})}{\partial \beta_j}\)</span>。</p>
+<p><strong>计算梯度：</strong> 我们需要计算目标函数 <span class="arithmatex">\(S(\boldsymbol{\beta})\)</span> 对参数 <span class="arithmatex">\(\boldsymbol{\beta}\)</span> 的梯度 <span class="arithmatex">\(\nabla S(\boldsymbol{\beta})\)</span>。</p>
+<div class="arithmatex">\[
+\nabla S(\boldsymbol{\beta}) = \frac{\partial S}{\partial \boldsymbol{\beta}} = \frac{\partial}{\partial \boldsymbol{\beta}} \left( \sum_{i=1}^{m} r_i(\boldsymbol{\beta})^2 \right)
+\]</div>
+<p>根据链式法则，对每个参数 <span class="arithmatex">\(\beta_j\)</span> 求偏导：</p>
+<div class="arithmatex">\[
+\frac{\partial S}{\partial \beta_j} = \sum_{i=1}^{m} 2 r_i(\boldsymbol{\beta}) \frac{\partial r_i(\boldsymbol{\beta})}{\partial \beta_j}
+\]</div>
+<p>注意到 <span class="arithmatex">\(r_i(\boldsymbol{\beta}) = y_i - f(x_i, \boldsymbol{\beta})\)</span>，所以 <span class="arithmatex">\(\frac{\partial r_i}{\partial \beta_j} = -\frac{\partial f(x_i, \boldsymbol{\beta})}{\partial \beta_j}\)</span>。</p>
 </li>
 <li>
-<p><strong>引入雅可比矩阵 (Jacobian Matrix)：</strong> 定义雅可比矩阵 <span class="arithmatex">\(J\)</span> 为残差向量 <span class="arithmatex">\(\mathbf{r}(\boldsymbol{\beta})\)</span> 对参数向量 <span class="arithmatex">\(\boldsymbol{\beta}\)</span> 的一阶偏导数矩阵。它是一个 <span class="arithmatex">\(m \times p\)</span> 的矩阵：
-    $$ J = \frac{\partial \mathbf{r}}{\partial \boldsymbol{\beta}} = \begin{bmatrix}
-    \frac{\partial r_1}{\partial \beta_1} &amp; \frac{\partial r_1}{\partial \beta_2} &amp; \cdots &amp; \frac{\partial r_1}{\partial \beta_p} \
-    \frac{\partial r_2}{\partial \beta_1} &amp; \frac{\partial r_2}{\partial \beta_2} &amp; \cdots &amp; \frac{\partial r_2}{\partial \beta_p} \
-    \vdots &amp; \vdots &amp; \ddots &amp; \vdots \
-    \frac{\partial r_m}{\partial \beta_1} &amp; \frac{\partial r_m}{\partial \beta_2} &amp; \cdots &amp; \frac{\partial r_m}{\partial \beta_p}
-    \end{bmatrix} $$
-    其中 <span class="arithmatex">\(J_{ij} = \frac{\partial r_i}{\partial \beta_j}\)</span>。</p>
+<p><strong>引入雅可比矩阵 (Jacobian Matrix)：</strong> 定义雅可比矩阵 <span class="arithmatex">\(J\)</span> 为残差向量 <span class="arithmatex">\(\mathbf{r}(\boldsymbol{\beta})\)</span> 对参数向量 <span class="arithmatex">\(\boldsymbol{\beta}\)</span> 的一阶偏导数矩阵。它是一个 <span class="arithmatex">\(m \times p\)</span> 的矩阵：</p>
+<div class="arithmatex">\[
+ J = \frac{\partial \mathbf{r}}{\partial \boldsymbol{\beta}} = \begin{bmatrix}
+\frac{\partial r_1}{\partial \beta_1} &amp; \frac{\partial r_1}{\partial \beta_2} &amp; \cdots &amp; \frac{\partial r_1}{\partial \beta_p} \\
+\frac{\partial r_2}{\partial \beta_1} &amp; \frac{\partial r_2}{\partial \beta_2} &amp; \cdots &amp; \frac{\partial r_2}{\partial \beta_p} \\
+\vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+\frac{\partial r_m}{\partial \beta_1} &amp; \frac{\partial r_m}{\partial \beta_2} &amp; \cdots &amp; \frac{\partial r_m}{\partial \beta_p}
+\end{bmatrix}
+\]</div>
+<p>其中 <span class="arithmatex">\(J_{ij} = \frac{\partial r_i}{\partial \beta_j}\)</span>。</p>
 </li>
 <li>
-<p><strong>梯度的矩阵形式：</strong> 利用雅可比矩阵，我们可以将梯度表示为：
-    $$ \nabla S(\boldsymbol{\beta}) = 2 J^T \mathbf{r}(\boldsymbol{\beta}) $$</p>
+<p><strong>梯度的矩阵形式：</strong> 利用雅可比矩阵，我们可以将梯度表示为：</p>
+<div class="arithmatex">\[
+\nabla S(\boldsymbol{\beta}) = 2 J^T \mathbf{r}(\boldsymbol{\beta})
+\]</div>
 </li>
 <li>
-<p><strong>更新规则：</strong> 梯度下降的迭代更新规则为：
-    $$ \boldsymbol{\beta}_{k+1} = \boldsymbol{\beta}_k - \alpha \nabla S(\boldsymbol{\beta}_k) = \boldsymbol{\beta}_k - \alpha (2 J^T \mathbf{r}) $$
-    其中 <span class="arithmatex">\(\alpha\)</span> 是学习率（步长），是一个需要手动设置的超参数。</p>
+<p><strong>更新规则：</strong> 梯度下降的迭代更新规则为：</p>
+<div class="arithmatex">\[
+\boldsymbol{\beta}_{k+1} = \boldsymbol{\beta}_k - \alpha \nabla S(\boldsymbol{\beta}_k) = \boldsymbol{\beta}_k - \alpha (2 J^T \mathbf{r})
+\]</div>
+<p>其中 <span class="arithmatex">\(\alpha\)</span> 是学习率（步长），是一个需要手动设置的超参数。</p>
 </li>
 </ol>
-<p><strong>优点：</strong>
-*   原理简单，容易实现。
-*   在任何情况下都能保证目标函数值下降（只要 <span class="arithmatex">\(\alpha\)</span> 足够小）。</p>
-<p><strong>缺点：</strong>
-*   收敛速度非常慢，尤其是在接近最小值时，会呈“之”字形前进。
-*   需要手动调整学习率 <span class="arithmatex">\(\alpha\)</span>。</p>
+<p><strong>优点：</strong></p>
+<ul>
+<li>原理简单，容易实现。</li>
+<li>在任何情况下都能保证目标函数值下降（只要 <span class="arithmatex">\(\alpha\)</span> 足够小）。</li>
+</ul>
+<p><strong>缺点：</strong></p>
+<ul>
+<li>收敛速度非常慢，尤其是在接近最小值时，会呈“之”字形前进。</li>
+<li>需要手动调整学习率 <span class="arithmatex">\(\alpha\)</span>。</li>
+</ul>
 <hr />
 <h3 id="3-gauss-newton">3. 基础算法二：高斯-牛顿法 (Gauss-Newton)<a class="headerlink" href="#3-gauss-newton" title="Permanent link">&para;</a></h3>
 <p>高斯-牛顿法是一种基于函数线性近似的优化方法，它比梯度下降法收敛得快得多。它的核心思想是将非线性问题在当前点附近用线性函数来近似，然后解这个线性化的最小二乘问题。</p>
@@ -6567,42 +6595,58 @@ $$ S(\boldsymbol{\beta}) = \mathbf{r}(\boldsymbol{\beta})^T \mathbf{r}(\boldsymb
 <ol>
 <li>
 <p><strong>对残差函数进行线性化：</strong> 我们希望找到一个小的步长向量 <span class="arithmatex">\(\boldsymbol{\delta}\)</span>，使得 <span class="arithmatex">\(\boldsymbol{\beta}_{k+1} = \boldsymbol{\beta}_k + \boldsymbol{\delta}\)</span>，并且 <span class="arithmatex">\(S(\boldsymbol{\beta}_k + \boldsymbol{\delta})\)</span> 最小。
-    我们对残差函数 <span class="arithmatex">\(\mathbf{r}(\boldsymbol{\beta})\)</span> 在当前点 <span class="arithmatex">\(\boldsymbol{\beta}_k\)</span> 处进行一阶泰勒展开：
-    $$ \mathbf{r}(\boldsymbol{\beta}_k + \boldsymbol{\delta}) \approx \mathbf{r}(\boldsymbol{\beta}_k) + J(\boldsymbol{\beta}_k) \boldsymbol{\delta} $$
-    其中 <span class="arithmatex">\(J(\boldsymbol{\beta}_k)\)</span> 是在 <span class="arithmatex">\(\boldsymbol{\beta}_k\)</span> 处计算的雅可比矩阵。</p>
+    我们对残差函数 <span class="arithmatex">\(\mathbf{r}(\boldsymbol{\beta})\)</span> 在当前点 <span class="arithmatex">\(\boldsymbol{\beta}_k\)</span> 处进行一阶泰勒展开：</p>
+<div class="arithmatex">\[
+\mathbf{r}(\boldsymbol{\beta}_k + \boldsymbol{\delta}) \approx \mathbf{r}(\boldsymbol{\beta}_k) + J(\boldsymbol{\beta}_k) \boldsymbol{\delta}
+\]</div>
+<p>其中 <span class="arithmatex">\(J(\boldsymbol{\beta}_k)\)</span> 是在 <span class="arithmatex">\(\boldsymbol{\beta}_k\)</span> 处计算的雅可比矩阵。</p>
 </li>
 <li>
 <p><strong>近似目标函数：</strong> 将这个线性近似代入目标函数 <span class="arithmatex">\(S(\boldsymbol{\beta})\)</span>：
-    $$ S(\boldsymbol{\beta}_k + \boldsymbol{\delta}) = \mathbf{r}(\boldsymbol{\beta}_k + \boldsymbol{\delta})^T \mathbf{r}(\boldsymbol{\beta}_k + \boldsymbol{\delta}) $$
-    $$ \approx [\mathbf{r}(\boldsymbol{\beta}_k) + J \boldsymbol{\delta}]^T [\mathbf{r}(\boldsymbol{\beta}_k) + J \boldsymbol{\delta}] $$
-    $$ = (\mathbf{r}^T + \boldsymbol{\delta}^T J^T)(\mathbf{r} + J \boldsymbol{\delta}) $$
-    $$ = \mathbf{r}^T \mathbf{r} + \mathbf{r}^T J \boldsymbol{\delta} + \boldsymbol{\delta}^T J^T \mathbf{r} + \boldsymbol{\delta}^T J^T J \boldsymbol{\delta} $$
-    由于 <span class="arithmatex">\(\mathbf{r}^T J \boldsymbol{\delta}\)</span> 是一个标量，它等于其转置 <span class="arithmatex">\(\boldsymbol{\delta}^T J^T \mathbf{r}\)</span>。所以上式简化为：
-    $$ S(\boldsymbol{\beta}_k + \boldsymbol{\delta}) \approx \mathbf{r}^T \mathbf{r} + 2 \mathbf{r}^T J \boldsymbol{\delta} + \boldsymbol{\delta}^T (J^T J) \boldsymbol{\delta} $$
-    (为了简洁，我们省略了 <span class="arithmatex">\((\boldsymbol{\beta}_k)\)</span>)</p>
+    <span class="arithmatex">\(S(\boldsymbol{\beta}_k + \boldsymbol{\delta}) = \mathbf{r}(\boldsymbol{\beta}_k + \boldsymbol{\delta})^T \mathbf{r}(\boldsymbol{\beta}_k + \boldsymbol{\delta})\)</span>
+    <span class="arithmatex">\(\approx [\mathbf{r}(\boldsymbol{\beta}_k) + J \boldsymbol{\delta}]^T [\mathbf{r}(\boldsymbol{\beta}_k) + J \boldsymbol{\delta}]\)</span>
+    <span class="arithmatex">\(= (\mathbf{r}^T + \boldsymbol{\delta}^T J^T)(\mathbf{r} + J \boldsymbol{\delta})\)</span>
+    <span class="arithmatex">\(= \mathbf{r}^T \mathbf{r} + \mathbf{r}^T J \boldsymbol{\delta} + \boldsymbol{\delta}^T J^T \mathbf{r} + \boldsymbol{\delta}^T J^T J \boldsymbol{\delta}\)</span>
+    由于 <span class="arithmatex">\(\mathbf{r}^T J \boldsymbol{\delta}\)</span> 是一个标量，它等于其转置 <span class="arithmatex">\(\boldsymbol{\delta}^T J^T \mathbf{r}\)</span>。所以上式简化为：</p>
+<div class="arithmatex">\[
+S(\boldsymbol{\beta}_k + \boldsymbol{\delta}) \approx \mathbf{r}^T \mathbf{r} + 2 \mathbf{r}^T J \boldsymbol{\delta} + \boldsymbol{\delta}^T (J^T J) \boldsymbol{\delta}
+\]</div>
+<p>(为了简洁，我们省略了 <span class="arithmatex">\((\boldsymbol{\beta}_k)\)</span>)</p>
 </li>
 <li>
-<p><strong>最小化近似目标函数：</strong> 为了找到使这个近似函数最小的步长 <span class="arithmatex">\(\boldsymbol{\delta}\)</span>，我们对 <span class="arithmatex">\(\boldsymbol{\delta}\)</span> 求导并令其为零。
-    $$ \frac{\partial S}{\partial \boldsymbol{\delta}} = 2 J^T \mathbf{r} + 2 (J^T J) \boldsymbol{\delta} = 0 $$
-    整理后得到：
-    $$ (J^T J) \boldsymbol{\delta} = -J^T \mathbf{r} $$
-    这个方程被称为 <strong>正规方程 (Normal Equation)</strong>。</p>
+<p><strong>最小化近似目标函数：</strong> 为了找到使这个近似函数最小的步长 <span class="arithmatex">\(\boldsymbol{\delta}\)</span>，我们对 <span class="arithmatex">\(\boldsymbol{\delta}\)</span> 求导并令其为零。</p>
+<div class="arithmatex">\[
+\frac{\partial S}{\partial \boldsymbol{\delta}} = 2 J^T \mathbf{r} + 2 (J^T J) \boldsymbol{\delta} = 0
+\]</div>
+<p>整理后得到：</p>
+<div class="arithmatex">\[
+(J^T J) \boldsymbol{\delta} = -J^T \mathbf{r}
+\]</div>
+<p>这个方程被称为 <strong>正规方程 (Normal Equation)</strong>。</p>
 </li>
 <li>
-<p><strong>更新规则：</strong> 解这个线性方程组，得到步长 <span class="arithmatex">\(\boldsymbol{\delta}\)</span>，然后更新参数：
-    $$ \boldsymbol{\beta}_{k+1} = \boldsymbol{\beta}_k + \boldsymbol{\delta} = \boldsymbol{\beta}_k - (J^T J)^{-1} J^T \mathbf{r} $$</p>
+<p><strong>更新规则：</strong> 解这个线性方程组，得到步长 <span class="arithmatex">\(\boldsymbol{\delta}\)</span>，然后更新参数：</p>
+<div class="arithmatex">\[
+\boldsymbol{\beta}_{k+1} = \boldsymbol{\beta}_k + \boldsymbol{\delta} = \boldsymbol{\beta}_k - (J^T J)^{-1} J^T \mathbf{r}
+\]</div>
 </li>
 </ol>
 <p><strong>与牛顿法的关系：</strong>
-标准牛顿法的更新步长是 <span class="arithmatex">\(\boldsymbol{\delta} = -H^{-1} \nabla S\)</span>，其中 <span class="arithmatex">\(H\)</span> 是 <span class="arithmatex">\(S(\boldsymbol{\beta})\)</span> 的黑塞矩阵（Hessian Matrix）。<span class="arithmatex">\(S\)</span> 的梯度是 <span class="arithmatex">\(\nabla S = 2J^T \mathbf{r}\)</span>，黑塞矩阵是：
-$$ H = \nabla^2 S = 2 J^T J + 2 \sum_{i=1}^{m} r_i(\boldsymbol{\beta}) \nabla^2 r_i(\boldsymbol{\beta}) $$
-高斯-牛顿法忽略了第二项（包含二阶导数的部分），直接用 <span class="arithmatex">\(H \approx 2 J^T J\)</span> 来近似黑塞矩阵。这个近似在残差 <span class="arithmatex">\(r_i\)</span> 很小或者模型接近线性时非常有效。</p>
-<p><strong>优点：</strong>
-*   如果模型表现良好，收敛速度非常快（二次收敛）。
-*   不需要设置学习率。</p>
-<p><strong>缺点：</strong>
-*   <strong>核心缺陷：</strong> <span class="arithmatex">\(J^T J\)</span> 矩阵必须是可逆的（非奇异的）。如果 <span class="arithmatex">\(J\)</span> 的列是线性相关的（例如，参数冗余），那么 <span class="arithmatex">\(J^T J\)</span> 就会是奇异或病态的（ill-conditioned），导致无法求解或解不稳定。
-*   即使 <span class="arithmatex">\(J^T J\)</span> 可逆，如果初始猜测点离最小值太远，泰勒展开的线性近似可能很差，导致计算出的步长 <span class="arithmatex">\(\boldsymbol{\delta}\)</span> 过大，使得 <span class="arithmatex">\(S(\boldsymbol{\beta}_{k+1})\)</span> 反而增大了，算法会发散。</p>
+标准牛顿法的更新步长是 <span class="arithmatex">\(\boldsymbol{\delta} = -H^{-1} \nabla S\)</span>，其中 <span class="arithmatex">\(H\)</span> 是 <span class="arithmatex">\(S(\boldsymbol{\beta})\)</span> 的黑塞矩阵（Hessian Matrix）。<span class="arithmatex">\(S\)</span> 的梯度是 <span class="arithmatex">\(\nabla S = 2J^T \mathbf{r}\)</span>，黑塞矩阵是：</p>
+<div class="arithmatex">\[
+H = \nabla^2 S = 2 J^T J + 2 \sum_{i=1}^{m} r_i(\boldsymbol{\beta}) \nabla^2 r_i(\boldsymbol{\beta})
+\]</div>
+<p>高斯-牛顿法忽略了第二项（包含二阶导数的部分），直接用 <span class="arithmatex">\(H \approx 2 J^T J\)</span> 来近似黑塞矩阵。这个近似在残差 <span class="arithmatex">\(r_i\)</span> 很小或者模型接近线性时非常有效。</p>
+<p><strong>优点：</strong></p>
+<ul>
+<li>如果模型表现良好，收敛速度非常快（二次收敛）。</li>
+<li>不需要设置学习率。</li>
+</ul>
+<p><strong>缺点：</strong></p>
+<ul>
+<li><strong>核心缺陷：</strong> <span class="arithmatex">\(J^T J\)</span> 矩阵必须是可逆的（非奇异的）。如果 <span class="arithmatex">\(J\)</span> 的列是线性相关的（例如，参数冗余），那么 <span class="arithmatex">\(J^T J\)</span> 就会是奇异或病态的（ill-conditioned），导致无法求解或解不稳定。</li>
+<li>即使 <span class="arithmatex">\(J^T J\)</span> 可逆，如果初始猜测点离最小值太远，泰勒展开的线性近似可能很差，导致计算出的步长 <span class="arithmatex">\(\boldsymbol{\delta}\)</span> 过大，使得 <span class="arithmatex">\(S(\boldsymbol{\beta}_{k+1})\)</span> 反而增大了，算法会发散。</li>
+</ul>
 <hr />
 <h3 id="4-lm">4. LM 算法的诞生：融合与改进<a class="headerlink" href="#4-lm" title="Permanent link">&para;</a></h3>
 <p>LM 算法巧妙地结合了梯度下降法和高斯-牛顿法。</p>
@@ -6613,24 +6657,32 @@ $$ H = \nabla^2 S = 2 J^T J + 2 \sum_{i=1}^{m} r_i(\boldsymbol{\beta}) \nabla^2 
 <p>LM 算法通过引入一个 <strong>阻尼参数（Damping Parameter）<span class="arithmatex">\(\lambda\)</span></strong> 来实现这两种方法的平滑切换。</p>
 <hr />
 <h3 id="5-lm">5. LM 算法的数学推导和核心思想<a class="headerlink" href="#5-lm" title="Permanent link">&para;</a></h3>
-<p>LM 算法修改了高斯-牛顿法的正规方程：
-$$ (J^T J + \lambda I) \boldsymbol{\delta} = -J^T \mathbf{r} $$
-其中：
-*   <span class="arithmatex">\(I\)</span> 是单位矩阵。
-*   <span class="arithmatex">\(\lambda \ge 0\)</span> 是一个非负的阻尼参数，由算法在每次迭代中动态调整。</p>
+<p>LM 算法修改了高斯-牛顿法的正规方程：</p>
+<div class="arithmatex">\[
+(J^T J + \lambda I) \boldsymbol{\delta} = -J^T \mathbf{r}
+\]</div>
+<p>其中：</p>
+<ul>
+<li><span class="arithmatex">\(I\)</span> 是单位矩阵。</li>
+<li><span class="arithmatex">\(\lambda \ge 0\)</span> 是一个非负的阻尼参数，由算法在每次迭代中动态调整。</li>
+</ul>
 <p><strong>核心思想分析：阻尼参数 <span class="arithmatex">\(\lambda\)</span> 的作用</strong></p>
 <p>让我们分析这个修改后的方程如何连接梯度下降和高斯-牛顿：</p>
-<p><strong>情况一：当 <span class="arithmatex">\(\lambda \to 0\)</span> (阻尼很小)</strong>
-*   方程变为 <span class="arithmatex">\((J^T J) \boldsymbol{\delta} \approx -J^T \mathbf{r}\)</span>。
-*   这 <strong>正是高斯-牛顿法</strong> 的正规方程。
-*   算法的行为接近高斯-牛顿法，利用其快速收敛的特性。</p>
-<p><strong>情况二：当 <span class="arithmatex">\(\lambda \to \infty\)</span> (阻尼很大)</strong>
-*   在矩阵 <span class="arithmatex">\((J^T J + \lambda I)\)</span> 中，<span class="arithmatex">\(\lambda I\)</span> 占据了主导地位，因为它的对角线元素变得非常大。
-*   方程近似为 <span class="arithmatex">\(\lambda I \boldsymbol{\delta} \approx -J^T \mathbf{r}\)</span>。
-*   解出步长 <span class="arithmatex">\(\boldsymbol{\delta} \approx -\frac{1}{\lambda} (J^T \mathbf{r})\)</span>。
-*   我们知道梯度是 <span class="arithmatex">\(\nabla S = 2J^T \mathbf{r}\)</span>，所以 <span class="arithmatex">\(\boldsymbol{\delta} \approx -\frac{1}{2\lambda} \nabla S\)</span>。
-*   这 <strong>正是梯度下降法</strong> 的更新方向，步长由 <span class="arithmatex">\(1/\lambda\)</span> 控制。<span class="arithmatex">\(\lambda\)</span> 越大，步长越小，搜索越保守。
-*   算法的行为接近梯度下降法，保证了在远离最优解时也能稳定地向最小值前进。</p>
+<p><strong>情况一：当 <span class="arithmatex">\(\lambda \to 0\)</span> (阻尼很小)</strong></p>
+<ul>
+<li>方程变为 <span class="arithmatex">\((J^T J) \boldsymbol{\delta} \approx -J^T \mathbf{r}\)</span>。</li>
+<li>这 <strong>正是高斯-牛顿法</strong> 的正规方程。</li>
+<li>算法的行为接近高斯-牛顿法，利用其快速收敛的特性。</li>
+</ul>
+<p><strong>情况二：当 <span class="arithmatex">\(\lambda \to \infty\)</span> (阻尼很大)</strong></p>
+<ul>
+<li>在矩阵 <span class="arithmatex">\((J^T J + \lambda I)\)</span> 中，<span class="arithmatex">\(\lambda I\)</span> 占据了主导地位，因为它的对角线元素变得非常大。</li>
+<li>方程近似为 <span class="arithmatex">\(\lambda I \boldsymbol{\delta} \approx -J^T \mathbf{r}\)</span>。</li>
+<li>解出步长 <span class="arithmatex">\(\boldsymbol{\delta} \approx -\frac{1}{\lambda} (J^T \mathbf{r})\)</span>。</li>
+<li>我们知道梯度是 <span class="arithmatex">\(\nabla S = 2J^T \mathbf{r}\)</span>，所以 <span class="arithmatex">\(\boldsymbol{\delta} \approx -\frac{1}{2\lambda} \nabla S\)</span>。</li>
+<li>这 <strong>正是梯度下降法</strong> 的更新方向，步长由 <span class="arithmatex">\(1/\lambda\)</span> 控制。<span class="arithmatex">\(\lambda\)</span> 越大，步长越小，搜索越保守。</li>
+<li>算法的行为接近梯度下降法，保证了在远离最优解时也能稳定地向最小值前进。</li>
+</ul>
 <p><strong>LM 算法的数学保证：</strong>
 一个重要的数学特性是，无论雅可比矩阵 <span class="arithmatex">\(J\)</span> 是否满秩，<span class="arithmatex">\(J^T J\)</span> 总是半正定的。通过加上一个正对角矩阵 <span class="arithmatex">\(\lambda I\)</span>（其中 <span class="arithmatex">\(\lambda &gt; 0\)</span>），可以保证 <span class="arithmatex">\((J^T J + \lambda I)\)</span> 总是 <strong>正定的</strong>，因此它 <strong>总是可逆的</strong>。这从根本上解决了高斯-牛顿法中 <span class="arithmatex">\(J^T J\)</span> 可能奇异或病态的问题，使得算法更加鲁棒。</p>
 <p><strong><span class="arithmatex">\(\lambda\)</span> 的动态调整策略（信赖域思想）</strong></p>
@@ -6644,21 +6696,25 @@ $$ (J^T J + \lambda I) \boldsymbol{\delta} = -J^T \mathbf{r} $$
 </li>
 <li>定义一个比率 <span class="arithmatex">\(\rho = \frac{\text{实际下降量}}{\text{预测下降量}}\)</span>。</li>
 </ol>
-<p><strong>根据 <span class="arithmatex">\(\rho\)</span> 的值来调整 <span class="arithmatex">\(\lambda\)</span>：</strong>
-*   <strong>如果 <span class="arithmatex">\(\rho\)</span> 很大 (例如 &gt; 0.75)：</strong> 说明实际下降效果很好，甚至超过预期。这表明我们的线性近似模型很准确。我们应该更大胆一些。
-    *   <strong>接受</strong> 这次更新：<span class="arithmatex">\(\boldsymbol{\beta}_{k+1} = \boldsymbol{\beta}_{\text{new}}\)</span>。
-    *   <strong>减小</strong> <span class="arithmatex">\(\lambda\)</span> (例如 <span class="arithmatex">\(\lambda = \lambda / \nu\)</span>，其中 <span class="arithmatex">\(\nu&gt;1\)</span>)，使得下一步更接近高斯-牛顿法，以加速收敛。
-*   <strong>如果 <span class="arithmatex">\(\rho\)</span> 很小 (例如 &lt; 0.25) 或者为负数：</strong> 说明实际下降效果很差，甚至目标函数值上升了。这表明我们的线性近似模型在该区域不可靠，步子迈得太大了。
-    *   <strong>拒绝</strong> 这次更新：<span class="arithmatex">\(\boldsymbol{\beta}_{k+1} = \boldsymbol{\beta}_k\)</span> (停留在原地)。
-    *   <strong>增大</strong> <span class="arithmatex">\(\lambda\)</span> (例如 <span class="arithmatex">\(\lambda = \lambda \cdot \nu\)</span>)，使得下一步更接近梯度下降法，更加保守，减小步长。
-*   <strong>如果 <span class="arithmatex">\(\rho\)</span> 介于两者之间：</strong> 说明效果尚可。
-    *   <strong>接受</strong> 这次更新：<span class="arithmatex">\(\boldsymbol{\beta}_{k+1} = \boldsymbol{\beta}_{\text{new}}\)</span>。
-    *   <span class="arithmatex">\(\lambda\)</span> <strong>保持不变</strong>。</p>
+<p><strong>根据 <span class="arithmatex">\(\rho\)</span> 的值来调整 <span class="arithmatex">\(\lambda\)</span>：</strong></p>
+<ul>
+<li><strong>如果 <span class="arithmatex">\(\rho\)</span> 很大 (例如 &gt; 0.75)：</strong> 说明实际下降效果很好，甚至超过预期。这表明我们的线性近似模型很准确。我们应该更大胆一些。</li>
+<li><strong>接受</strong> 这次更新：<span class="arithmatex">\(\boldsymbol{\beta}_{k+1} = \boldsymbol{\beta}_{\text{new}}\)</span>。</li>
+<li><strong>减小</strong> <span class="arithmatex">\(\lambda\)</span> (例如 <span class="arithmatex">\(\lambda = \lambda / \nu\)</span>，其中 <span class="arithmatex">\(\nu&gt;1\)</span>)，使得下一步更接近高斯-牛顿法，以加速收敛。</li>
+<li><strong>如果 <span class="arithmatex">\(\rho\)</span> 很小 (例如 &lt; 0.25) 或者为负数：</strong> 说明实际下降效果很差，甚至目标函数值上升了。这表明我们的线性近似模型在该区域不可靠，步子迈得太大了。</li>
+<li><strong>拒绝</strong> 这次更新：<span class="arithmatex">\(\boldsymbol{\beta}_{k+1} = \boldsymbol{\beta}_k\)</span> (停留在原地)。</li>
+<li><strong>增大</strong> <span class="arithmatex">\(\lambda\)</span> (例如 <span class="arithmatex">\(\lambda = \lambda \cdot \nu\)</span>)，使得下一步更接近梯度下降法，更加保守，减小步长。</li>
+<li><strong>如果 <span class="arithmatex">\(\rho\)</span> 介于两者之间：</strong> 说明效果尚可。</li>
+<li><strong>接受</strong> 这次更新：<span class="arithmatex">\(\boldsymbol{\beta}_{k+1} = \boldsymbol{\beta}_{\text{new}}\)</span>。</li>
+<li><span class="arithmatex">\(\lambda\)</span> <strong>保持不变</strong>。</li>
+</ul>
 <p>通过这个机制，LM 算法能够自适应地在快速的高斯-牛顿法和稳健的梯度下降法之间切换，从而实现既快速又稳定的优化。</p>
 <p><strong>Marquardt 的改进：</strong>
-Marquardt 提出了一个小的改进，用 <span class="arithmatex">\(\text{diag}(J^T J)\)</span> 替换单位矩阵 <span class="arithmatex">\(I\)</span>，即：
-$$ (J^T J + \lambda \cdot \text{diag}(J^T J)) \boldsymbol{\delta} = -J^T \mathbf{r} $$
-这样做的好处是考虑了参数的尺度问题，使得算法对参数的单位不那么敏感，性能更好。</p>
+Marquardt 提出了一个小的改进，用 <span class="arithmatex">\(\text{diag}(J^T J)\)</span> 替换单位矩阵 <span class="arithmatex">\(I\)</span>，即：</p>
+<div class="arithmatex">\[
+(J^T J + \lambda \cdot \text{diag}(J^T J)) \boldsymbol{\delta} = -J^T \mathbf{r}
+\]</div>
+<p>这样做的好处是考虑了参数的尺度问题，使得算法对参数的单位不那么敏感，性能更好。</p>
 <hr />
 <h3 id="6-levenberg-marquardt">6. Levenberg-Marquardt 算法流程总结<a class="headerlink" href="#6-levenberg-marquardt" title="Permanent link">&para;</a></h3>
 <ol>
@@ -6678,19 +6734,19 @@ $$ (J^T J + \lambda \cdot \text{diag}(J^T J)) \boldsymbol{\delta} = -J^T \mathbf
 <p>b.  <strong>求解线性方程组：</strong> 求解 <span class="arithmatex">\((J^T J + \lambda_k I) \boldsymbol{\delta} = -J^T \mathbf{r}\)</span>，得到步长 <span class="arithmatex">\(\boldsymbol{\delta}\)</span>。</p>
 <p>c.  <strong>评估候选点：</strong> 计算候选参数 <span class="arithmatex">\(\boldsymbol{\beta}_{\text{new}} = \boldsymbol{\beta}_k + \boldsymbol{\delta}\)</span> 和对应的新目标函数值 <span class="arithmatex">\(S(\boldsymbol{\beta}_{\text{new}})\)</span>。</p>
 <p>d.  <strong>判断更新：</strong>
-    *   <strong>如果 <span class="arithmatex">\(S(\boldsymbol{\beta}_{\text{new}}) &lt; S(\boldsymbol{\beta}_k)\)</span> (成功的一步):</strong>
+    <em><strong>如果 <span class="arithmatex">\(S(\boldsymbol{\beta}_{\text{new}}) &lt; S(\boldsymbol{\beta}_k)\)</span> (成功的一步):</strong>
         *   接受更新: <span class="arithmatex">\(\boldsymbol{\beta}_{k+1} = \boldsymbol{\beta}_{\text{new}}\)</span>。
-        *   减小阻尼: <span class="arithmatex">\(\lambda_{k+1} = \lambda_k / \nu\)</span>。
+        *减小阻尼: <span class="arithmatex">\(\lambda_{k+1} = \lambda_k / \nu\)</span>。
         *   <span class="arithmatex">\(S_{k+1} = S(\boldsymbol{\beta}_{\text{new}})\)</span>。
-    *   <strong>如果 <span class="arithmatex">\(S(\boldsymbol{\beta}_{\text{new}}) \ge S(\boldsymbol{\beta}_k)\)</span> (失败的一步):</strong>
+    *</em><em>如果 <span class="arithmatex">\(S(\boldsymbol{\beta}_{\text{new}}) \ge S(\boldsymbol{\beta}_k)\)</span> (失败的一步):</em>*
         *   拒绝更新: <span class="arithmatex">\(\boldsymbol{\beta}_{k+1} = \boldsymbol{\beta}_k\)</span>。
-        *   增大阻尼: <span class="arithmatex">\(\lambda_{k+1} = \lambda_k \cdot \nu\)</span>。
+        *增大阻尼: <span class="arithmatex">\(\lambda_{k+1} = \lambda_k \cdot \nu\)</span>。
         *   <span class="arithmatex">\(S_{k+1} = S_k\)</span>。</p>
 <p>e.  <strong>检查收敛条件：</strong> 检查 <span class="arithmatex">\(\|\boldsymbol{\delta}\|\)</span>、<span class="arithmatex">\(\|J^T \mathbf{r}\|\)</span> 或 <span class="arithmatex">\(|S_{k+1} - S_k|\)</span> 是否小于预设的阈值。如果满足，则停止迭代；否则，返回步骤 (a) 继续下一次迭代。</p>
 </li>
 </ol>
 <p>这个详尽的推导和解释涵盖了 LM 算法的背景、核心数学原理、与基础方法的联系以及实际的算法流程。希望对你有所帮助！</p>
-<div class='document-dates-plugin-wrapper document-dates-bottom'><div class='document-dates-plugin' locale='zh'><div class='dd-left'><span class='dd-item' data-tippy-content data-tippy-raw='2025-12-12'><span class='material-icons' data-icon='doc_created'></span><time datetime='2025-12-12T06:47:51+00:00'>2025-12-12</time></span><span class='dd-item' data-tippy-content data-tippy-raw='2025-12-12'><span class='material-icons' data-icon='doc_updated'></span><time datetime='2025-12-12T06:47:51+00:00'>2025-12-12</time></span></div><div class='dd-right'><span class='material-icons' data-icon='doc_author'></span><div class='author-group'><div class='avatar-wrapper' data-name='Gongzihang6' data-tippy-content data-tippy-raw='<a href="mailto:601049742@qq.com">Gongzihang6</a>'><span class='avatar-text'></span><img class='avatar' data-src='' data-email='601049742@qq.com' /></div></div></div></div></div>
+<div class='document-dates-plugin-wrapper document-dates-bottom'><div class='document-dates-plugin' locale='zh'><div class='dd-left'><span class='dd-item' data-tippy-content data-tippy-raw='2025-12-12'><span class='material-icons' data-icon='doc_created'></span><time datetime='2025-12-12T06:47:51+00:00'>2025-12-12</time></span><span class='dd-item' data-tippy-content data-tippy-raw='2026-06-01'><span class='material-icons' data-icon='doc_updated'></span><time datetime='2026-06-01T13:50:49+00:00'>2026-06-01</time></span></div><div class='dd-right'><span class='material-icons' data-icon='doc_author'></span><div class='author-group'><div class='avatar-wrapper' data-name='Gongzihang6' data-tippy-content data-tippy-raw='<a href="mailto:601049742@qq.com">Gongzihang6</a>'><span class='avatar-text'></span><img class='avatar' data-src='' data-email='601049742@qq.com' /></div></div></div></div></div>
 <!--
   Copyright (c) 2016-2023 Martin Donath <martin.donath@squidfunk.com>
 

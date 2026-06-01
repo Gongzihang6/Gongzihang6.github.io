@@ -57,15 +57,15 @@
     
       <link rel="stylesheet" href="../../../../assets/document_dates/fonts/material-icons.css">
     
-      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/shift-away.css">
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/material.css">
     
-      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/tippy.css">
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/shift-away.css">
     
       <link rel="stylesheet" href="../../../../assets/document_dates/tippy/light.css">
     
-      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/backdrop.css">
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/tippy.css">
     
-      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/material.css">
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/backdrop.css">
     
       <link rel="stylesheet" href="../../../../assets/document_dates/tippy/scale.css">
     
@@ -6403,7 +6403,7 @@
 
 <div class="admonition info">
 <p class="admonition-title">💾 AI智能摘要 (DeepSeek)</p>
-<p>牛顿法是一种用于求解无约束优化问题的迭代算法，通过二阶泰勒展开近似目标函数，利用梯度向量和海塞矩阵快速收敛到极小点。其核心迭代公式通过求解海塞矩阵逆与梯度向量的乘积更新参数，具有二次收敛速度但计算复杂度高。拟牛顿法通过近似海塞矩阵简化计算，适用于大规模优化问题。该方法广泛应用于机器学习、工程优化等领域。</p>
+<p>牛顿法是一种快速收敛的迭代算法，用于求解无约束最优化问题。它通过二阶泰勒展开近似目标函数，利用海塞矩阵及其逆矩阵确定迭代方向。虽然计算精度高，但海塞矩阵求逆复杂度较大。拟牛顿法通过正定矩阵近似海塞矩阵，降低了计算成本。该方法适用于具有二阶连续偏导数的函数，在梯度为零处寻找极小值点，广泛应用于机器学习优化等领域。</p>
 </div>
 <div class="admonition info">
 <p class="admonition-title">📖 阅读信息</p>
@@ -6429,19 +6429,19 @@ H(x) = \left [ \frac{\partial^2 f}{\partial x_i \partial x_j} \right]_{n \times 
 <div class="arithmatex">\[
 \nabla f(x) = 0 \tag{B.4}
 \]</div>
-<p>每次迭代中从点x<sup _k_="(k)">{(k)}开始，求目标函数的极小点（这里指的是目标函数在x</sup>附近的近似B.2的极小点，也就是x<sup _k_1_="(k+1)">{(k+1)}），作为第k+1次迭代值x</sup>满足：
-$$
+<p>每次迭代中从点<span class="arithmatex">\(x^{(k)}\)</span>开始，求目标函数的极小点（这里指的是目标函数在<span class="arithmatex">\(x^{(k)}\)</span>附近的近似B.2的极小点，也就是<span class="arithmatex">\(x^{(k+1)}\)</span>），作为第<span class="arithmatex">\(k+1\)</span>次迭代值<span class="arithmatex">\(x^{(k+1)}\)</span>，具体的，假设<span class="arithmatex">\(x^{(k+1)}\)</span>满足：</p>
+<div class="arithmatex">\[
 \nabla f(x^{(k+1)})=0 \tag{B.5}
-$$
-由式B.2，对x求导，得到目标函数的近似B.2的一阶导数，得到
-$$
+\]</div>
+<p>由式B.2，对<span class="arithmatex">\(x\)</span>求导，得到目标函数的近似B.2的一阶导数，得到</p>
+<div class="arithmatex">\[
 \nabla f(x)=g_k+H_k(x-x^{(k)}) \tag{B.6}
-$$
-其中H_k=H(x}，具体的，假设x^{(k+1)<sup _k_="(k)">{(k)})，即f(x)在点x</sup>处为0，得到：
-$$
-g_k+H_k(x}处的海塞矩阵值，令上面的一阶导数在x^{(k+1)<sup _k_="(k)">{(k+1)}-x</sup>
-$$
-因此，})=0    \tag{B.7</p>
+\]</div>
+<p>其中<span class="arithmatex">\(H_k=H(x^{(k)})\)</span>，即<span class="arithmatex">\(f(x)\)</span>在点<span class="arithmatex">\(x^{(k)}\)</span>处的海塞矩阵值，令上面的一阶导数在<span class="arithmatex">\(x^{(k+1)}\)</span>处为0，得到：</p>
+<div class="arithmatex">\[
+g_k+H_k(x^{(k+1)}-x^{(k)})=0 \tag{B.7}
+\]</div>
+<p>因此，</p>
 <div class="arithmatex">\[
 x^{(k+1)} = x^{(k)} - H_k^{-1} g_k \tag{B.8}
 \]</div>
@@ -6460,13 +6460,13 @@ H_k p_k = -g_k \tag{B.10}
 <p>(1) 取初始点 <span class="arithmatex">\(x^{(0)}\)</span>，置 <span class="arithmatex">\(k = 0\)</span>。</p>
 <p>(2) 计算 <span class="arithmatex">\(g_k = g(x^{(k)})\)</span>。</p>
 <p>(3) 若 <span class="arithmatex">\(\|g_k\| &lt; \varepsilon\)</span>，则停止计算，得近似解 <span class="arithmatex">\(x^* = x^{(k)}\)</span>。</p>
-<p>(4) 计算 <span class="arithmatex">\(H_k = H(x^{(k)})\)</span>，并求 <span class="arithmatex">\(p_k\)</span>
-$$
+<p>(4) 计算 <span class="arithmatex">\(H_k = H(x^{(k)})\)</span>，并求 <span class="arithmatex">\(p_k\)</span></p>
+<div class="arithmatex">\[
 H_k p_k = -g_k
-$$</p>
+\]</div>
 <p>(5) 置 <span class="arithmatex">\(x^{(k+1)} = x^{(k)} + p_k\)</span>。</p>
 <h2 id="_2">拟牛顿法<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<div class='document-dates-plugin-wrapper document-dates-bottom'><div class='document-dates-plugin' locale='zh'><div class='dd-left'><span class='dd-item' data-tippy-content data-tippy-raw='2025-12-12'><span class='material-icons' data-icon='doc_created'></span><time datetime='2025-12-12T06:47:51+00:00'>2025-12-12</time></span><span class='dd-item' data-tippy-content data-tippy-raw='2025-12-12'><span class='material-icons' data-icon='doc_updated'></span><time datetime='2025-12-12T06:47:51+00:00'>2025-12-12</time></span></div><div class='dd-right'><span class='material-icons' data-icon='doc_author'></span><div class='author-group'><div class='avatar-wrapper' data-name='Gongzihang6' data-tippy-content data-tippy-raw='<a href="mailto:601049742@qq.com">Gongzihang6</a>'><span class='avatar-text'></span><img class='avatar' data-src='' data-email='601049742@qq.com' /></div></div></div></div></div>
+<div class='document-dates-plugin-wrapper document-dates-bottom'><div class='document-dates-plugin' locale='zh'><div class='dd-left'><span class='dd-item' data-tippy-content data-tippy-raw='2025-12-12'><span class='material-icons' data-icon='doc_created'></span><time datetime='2025-12-12T06:47:51+00:00'>2025-12-12</time></span><span class='dd-item' data-tippy-content data-tippy-raw='2026-06-01'><span class='material-icons' data-icon='doc_updated'></span><time datetime='2026-06-01T13:50:49+00:00'>2026-06-01</time></span></div><div class='dd-right'><span class='material-icons' data-icon='doc_author'></span><div class='author-group'><div class='avatar-wrapper' data-name='Gongzihang6' data-tippy-content data-tippy-raw='<a href="mailto:601049742@qq.com">Gongzihang6</a>'><span class='avatar-text'></span><img class='avatar' data-src='' data-email='601049742@qq.com' /></div></div></div></div></div>
 <!--
   Copyright (c) 2016-2023 Martin Donath <martin.donath@squidfunk.com>
 

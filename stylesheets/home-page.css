@@ -215,6 +215,9 @@
   min-height: 230px;
   max-width: none;
   border-radius: 22px;
+  /* 如果是背景图：*/
+  background-size: cover !important;
+  background-position: center !important;
 }
 
 .home-panel--profile {
