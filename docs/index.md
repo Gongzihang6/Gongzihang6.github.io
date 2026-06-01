@@ -138,8 +138,8 @@ comments: true
 
   .avatar-glow {
     position: relative;
-    width: 172px;
-    height: 172px;
+    width: 250px;
+    height: 250px;
     margin: 0 auto;
     animation: float-avatar 5.8s ease-in-out infinite;
   }
@@ -170,9 +170,11 @@ comments: true
   }
 
   .flip-container {
-    width: 172px;
-    height: 172px;
+    width: 250px;
+    height: 250px;
     perspective: 1200px;
+    position: relative; 
+    z-index: 2;
   }
 
   .image-container {
@@ -322,7 +324,7 @@ comments: true
 
   .home-btn--primary {
     background: linear-gradient(135deg, #4a6cfd 0%, #6f93ff 100%);
-    color: #fff;
+    color: #fff !important;
     box-shadow: 0 12px 26px rgba(74, 108, 253, 0.22);
   }
 
@@ -692,9 +694,9 @@ comments: true
   .contact-board {
     margin-top: 1rem;
     padding: 1.25rem 1.25rem 1.3rem;
-    max-width: 68vw;
+    /* max-width: 68vw;
     margin-left: auto;
-    margin-right: auto;
+    margin-right: auto; */
   }
 
   .contact-board .card-subtitle {
@@ -850,18 +852,18 @@ comments: true
     .contact-pills {
       justify-content: center;
     }
-
+    
     .profile-stack {
       justify-items: center;
       text-align: center;
     }
-
+    
     .top-row {
       grid-template-columns: 1fr;
       justify-items: center;
       text-align: center;
     }
-
+    
     .intro-copy,
     .bio-card {
       text-align: left;
@@ -876,7 +878,7 @@ comments: true
     .home-shell {
       padding-top: 0;
     }
-
+    
     .profile-panel,
     .github-card,
     .reading-card,
@@ -885,22 +887,22 @@ comments: true
       padding-right: 1rem;
       border-radius: 24px;
     }
-
+    
     .dashboard-grid,
     .contact-grid {
       grid-template-columns: 1fr;
     }
-
+    
     .avatar-glow,
     .flip-container {
       width: 150px;
       height: 150px;
     }
-
+    
     .intro-copy h1 {
       font-size: 2.2rem;
     }
-
+    
     #jinrishici-container {
       font-size: 1.16rem;
     }
@@ -928,7 +930,7 @@ comments: true
             <div id="jinrishici-container">正在载入今日诗词...</div>
           </div>
         </div>
-
+    
         <div class="intro-copy">
           <span class="eyebrow">GZH · Research / Code / Writing</span>
           <h1>gzh</h1>
@@ -936,7 +938,7 @@ comments: true
             专注计算机视觉、三维感知与工程实现，持续记录技术学习、科研笔记和折腾过程。
           </p>
         </div>
-
+    
         <div class="tag-cloud">
           <span>SLAM</span>
           <span>3D 视觉</span>
@@ -944,20 +946,20 @@ comments: true
           <span>工程复盘</span>
           <span>诗词与阅读</span>
         </div>
-
+    
         <div class="hero-actions">
           <a class="home-btn home-btn--primary" href="https://github.com/Gongzihang6" target="_blank" rel="noopener">访问 GitHub</a>
           <a class="home-btn" href="about/files/slam-resume.pdf" target="_blank" rel="noopener">下载简历</a>
         </div>
-
+    
         <div class="bio-card">
           <div class="section-kicker">个人简介</div>
-          <p>偶发强迫症，长期热衷于技术、数学与把东西真正做出来这件事。偏爱能反复打磨的工作，也愿意把学习过程整理成别人能直接使用的文字。</p>
-          <p>这里会持续沉淀视觉感知、算法理解、工具实践，以及一些不那么功利但能长期滋养人的内容。</p>
+          <p>      偶发强迫症，长期热衷于技术、数学与把东西真正做出来这件事。偏爱能反复打磨的工作，也愿意把学习过程整理成别人能直接使用的文字。</p>
+          <p>      这里会持续沉淀视觉感知、算法理解、工具实践，以及一些不那么功利但能长期滋养人的内容。</p>
         </div>
       </div>
     </div>
-
+    
     <div class="dashboard-panel">
       <div class="github-card surface-card">
         <div class="card-head">
@@ -975,13 +977,13 @@ comments: true
             <em>多</em>
           </div>
         </div>
-
+    
         <div class="github-chart-wrap">
           <div class="github-chart" id="github-chart" aria-label="GitHub contribution chart"></div>
           <div class="github-tooltip" id="github-tooltip"></div>
         </div>
       </div>
-
+    
       <div class="dashboard-grid">
         <div class="reading-card surface-card">
           <h3>推荐文章</h3>
@@ -1008,7 +1010,7 @@ comments: true
             </li>
           </ul>
         </div>
-
+    
         <div class="reading-card surface-card">
           <h3>继续阅读</h3>
           <ul class="reading-list">
@@ -1048,20 +1050,20 @@ comments: true
         <h3>微信</h3>
         <p>扫码即可添加，适合日常交流。</p>
       </div>
-
+    
       <div class="contact-card">
         <img src="https://cdn.jsdelivr.net/gh/Gongzihang6/Pictures@main/Medias/medias%2F2025%2F06%2FQQ%E4%BA%8C%E7%BB%B4%E7%A0%81.jpg" alt="QQ QR code">
         <h3>QQ</h3>
         <p>如果你更习惯 QQ，也可以直接扫码。</p>
       </div>
-
+    
       <div class="contact-card">
         <h3>Email</h3>
         <p>适合正式沟通、项目合作和较长的问题描述。</p>
         <a class="home-btn home-btn--primary" href="mailto:zihanggong24@gmail.com?subject=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%9D%A5%E8%87%AA%E4%BD%A0%E7%9A%84%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99" rel="noopener">发送邮件</a>
         <div class="mail-code">zihanggong24@gmail.com</div>
       </div>
-
+    
       <div class="contact-card">
         <h3>社交账号</h3>
         <p>更适合看动态、项目和持续输出。</p>
@@ -1100,7 +1102,7 @@ comments: true
     if (tooltip && tooltip.parentElement !== document.body) {
       document.body.appendChild(tooltip);
     }
-
+    
     function formatDate(dateText) {
       var date = new Date(dateText + "T00:00:00");
       if (Number.isNaN(date.getTime())) {
@@ -1108,7 +1110,7 @@ comments: true
       }
       return date.getFullYear() + "年" + (date.getMonth() + 1) + "月" + date.getDate() + "日";
     }
-
+    
     function levelClass(count) {
       if (!count) return "is-zero";
       if (count <= 2) return "is-l1";
@@ -1116,33 +1118,33 @@ comments: true
       if (count <= 9) return "is-l3";
       return "is-l4";
     }
-
+    
     function renderError() {
       chartContainer.innerHTML = '<p style="margin:0;color:#5f718f;">贡献图暂时加载失败，请稍后刷新重试。</p>';
       if (totalNode) {
         totalNode.textContent = "--";
       }
     }
-
+    
     function bindTooltip(nodes) {
       nodes.forEach(function(cell) {
         cell.setAttribute("type", "button");
-
+    
         function showTooltip() {
           var date = cell.getAttribute("data-date");
           var countText = cell.getAttribute("data-count") || "0";
           tooltip.textContent = formatDate(date) + "：" + countText + " 次贡献";
           tooltip.classList.add("is-visible");
-
+    
           var rect = cell.getBoundingClientRect();
           tooltip.style.left = rect.left + rect.width / 2 + "px";
           tooltip.style.top = rect.top + "px";
         }
-
+    
         function hideTooltip() {
           tooltip.classList.remove("is-visible");
         }
-
+    
         cell.addEventListener("mouseenter", showTooltip);
         cell.addEventListener("mousemove", showTooltip);
         cell.addEventListener("mouseleave", hideTooltip);
@@ -1150,40 +1152,40 @@ comments: true
         cell.addEventListener("blur", hideTooltip);
       });
     }
-
+    
     function renderCalendar(contributions) {
       if (!Array.isArray(contributions) || !contributions.length) {
         renderError();
         return;
       }
-
+    
       var sorted = contributions.slice().sort(function(a, b) {
         return a.date.localeCompare(b.date);
       });
-
+    
       var firstDate = new Date(sorted[0].date + "T00:00:00");
       var startDate = new Date(firstDate);
       startDate.setDate(firstDate.getDate() - firstDate.getDay());
-
+    
       var dataMap = new Map();
       var total = 0;
       sorted.forEach(function(item) {
         dataMap.set(item.date, item);
         total += Number(item.count || 0);
       });
-
+    
       var monthLabels = [];
       var cells = [];
       var current = new Date(startDate);
       var monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
+    
       for (var week = 0; week < 53; week++) {
         if (week === 0 || current.getDate() <= 7) {
           monthLabels.push("<span>" + monthNames[current.getMonth()] + "</span>");
         } else {
           monthLabels.push("<span></span>");
         }
-
+    
         for (var day = 0; day < 7; day++) {
           var dateText = current.toISOString().slice(0, 10);
           var entry = dataMap.get(dateText);
@@ -1192,22 +1194,22 @@ comments: true
           current.setDate(current.getDate() + 1);
         }
       }
-
+    
       var weekdays = ["", "Mon", "", "Wed", "", "Fri", ""].map(function(day) {
         return "<span>" + day + "</span>";
       }).join("");
-
+    
       chartContainer.innerHTML =
         '<div class="github-calendar-head"><div class="github-months">' + monthLabels.join("") + '</div></div>' +
         '<div class="github-calendar"><div class="github-weekdays">' + weekdays + '</div><div class="github-grid">' + cells.join("") + "</div></div>";
-
+    
       if (totalNode) {
         totalNode.textContent = String(total);
       }
-
+    
       bindTooltip(chartContainer.querySelectorAll(".contrib-cell"));
     }
-
+    
     fetch("https://github-contributions-api.jogruber.de/v4/" + username + "?y=last")
       .then(function(res) {
         if (!res.ok) throw new Error("request failed");
