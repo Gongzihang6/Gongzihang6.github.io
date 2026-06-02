@@ -947,35 +947,171 @@ filter: progid:DXImageTransform.Microsoft.BasicImage(grayscale=1);
 
 
 
-/* docs/stylesheets/extra.css */
+/* ==========================================================================
+   Code blocks: aligned with gzhSLAM
+   ========================================================================== */
 
-/* 代码块容器相对定位，以便按钮绝对定位 */
-div.highlight {
+code,
+kbd,
+pre {
+  font-family: var(--md-code-font) !important;
+}
+
+.md-typeset .highlight,
+.md-typeset .highlighttable,
+.md-typeset .codehilitetable,
+.md-typeset .code-fold-wrapper {
   position: relative;
 }
 
-/* 折叠按钮的样式 */
+.md-typeset .highlighttable,
+.md-typeset .codehilitetable {
+  display: block;
+  overflow-x: auto;
+  margin-bottom: 1em;
+  background-color: #fafafa;
+  border: 2px solid #e0e0e0;
+  border-spacing: 0;
+  border-collapse: collapse;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+.md-typeset table.highlighttable tr td,
+.md-typeset table.codehilitetable tr td {
+  vertical-align: top !important;
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+  border: none !important;
+  line-height: 1.6 !important;
+}
+
+.md-typeset table.highlighttable tr td.linenos pre,
+.md-typeset table.highlighttable tr td.code pre,
+.md-typeset table.highlighttable tr td.code pre code,
+.md-typeset table.highlighttable tr td.code span,
+.md-typeset table.codehilitetable tr td.linenos pre,
+.md-typeset table.codehilitetable tr td.code pre,
+.md-typeset table.codehilitetable tr td.code pre code,
+.md-typeset table.codehilitetable tr td.code span {
+  display: inline-block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: var(--md-code-font) !important;
+  font-size: 0.96em !important;
+  font-weight: 500 !important;
+  line-height: 1.6 !important;
+  vertical-align: baseline !important;
+}
+
+.md-typeset table.highlighttable tr td.linenos,
+.md-typeset table.codehilitetable tr td.linenos {
+  width: auto !important;
+  min-width: 30px;
+  padding-right: 10px !important;
+  padding-left: 10px !important;
+  text-align: right;
+  background-color: transparent !important;
+  border-right: 2px solid #eee !important;
+}
+
+.md-typeset table.highlighttable tr td.linenos pre,
+.md-typeset table.codehilitetable tr td.linenos pre {
+  color: #b0bec5;
+}
+
+.md-typeset table.highlighttable tr td.code,
+.md-typeset table.codehilitetable tr td.code {
+  width: 100%;
+  padding-left: 16px !important;
+}
+
+.md-typeset pre > code {
+  padding: 12px;
+  color: #24292e;
+  font-family: var(--md-code-font) !important;
+  font-size: 0.96em;
+  font-weight: 500;
+  line-height: 1.6;
+  background-color: #fafafa;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+.md-typeset table.highlighttable pre > code,
+.md-typeset table.codehilitetable pre > code {
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  white-space: pre;
+}
+
+.md-typeset .k,
+.md-typeset .kd,
+.md-typeset .kp,
+.md-typeset .kr,
+.md-typeset .kt {
+  color: #d73a49;
+  font-weight: bold;
+}
+
+.md-typeset .nf,
+.md-typeset .nc {
+  color: #6f42c1;
+  font-weight: 600;
+}
+
+.md-typeset .s,
+.md-typeset .s1,
+.md-typeset .s2 {
+  color: #22863a;
+}
+
+.md-typeset .c,
+.md-typeset .c1,
+.md-typeset .cs,
+.md-typeset .cm {
+  color: #6a737d;
+  font-style: italic;
+}
+
+.md-typeset .m,
+.md-typeset .mi,
+.md-typeset .cp {
+  color: #005cc5;
+}
+
+.md-typeset .cp {
+  font-weight: bold;
+}
+
+/* Code folding */
 .code-fold-button {
   position: absolute;
-  top: 0.5em;
-  right: 0.5em;
-  z-index: 1; /* 确保在代码之上 */
-  padding: 0.25em 0.5em;
-  border: 1px solid var(--md-code-fg-color--light);
-  border-radius: 4px;
-  background-color: var(--md-code-bg-color);
-  color: var(--md-code-fg-color);
-  font-size: 0.65rem;
-  font-weight: bold;
-  cursor: pointer;
+  top: 0.55em;
+  right: 0.55em;
+  z-index: 5;
   display: flex;
   align-items: center;
   gap: 0.3em;
-  opacity: 0.7;
+  padding: 0.25em 0.5em;
+  color: #24292e;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1;
+  background-color: #fafafa;
+  border: 1px solid #d0d7de;
+  border-radius: 4px;
+  opacity: 0.78;
+  cursor: pointer;
   transition: opacity 0.2s ease-in-out;
 }
 
-.code-fold-button:hover {
+.code-fold-button:hover,
+.code-fold-button:focus-visible {
   opacity: 1;
 }
 
@@ -985,31 +1121,40 @@ div.highlight {
   fill: currentColor;
 }
 
-/* 折叠状态下的样式 */
-.code-collapsed > .highlight-toolbar, /* 隐藏复制按钮等工具栏 */
-.code-collapsed > pre {
-  max-height: 200px; /* 限制代码块的高度 */
+.code-fold-button .button-text {
+  display: none;
+}
+
+.code-fold-button:hover .button-text,
+.code-fold-button:focus-visible .button-text {
+  display: inline-block;
+}
+
+.code-collapsed > pre,
+.code-collapsed > table.highlighttable pre,
+.code-collapsed > table.codehilitetable pre,
+.code-collapsed table.highlighttable pre,
+.code-collapsed table.codehilitetable pre,
+table.highlighttable.code-collapsed pre,
+table.codehilitetable.code-collapsed pre {
+  max-height: 200px;
   overflow: hidden;
-  /* 添加一个渐变蒙版，提示下面还有内容 */
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    black 50%,
-    transparent 100%
-  );
+  -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
   mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+  transition: max-height 0.3s ease-out;
 }
 
-.code-collapsed > pre {
-  transition: max-height 0.3s ease-out; /* 平滑展开动画 */
+.highlight:not(.code-collapsed) > pre,
+.code-fold-wrapper:not(.code-collapsed) > table.highlighttable pre,
+.code-fold-wrapper:not(.code-collapsed) > table.codehilitetable pre,
+.highlight:not(.code-collapsed) table.highlighttable pre,
+.highlight:not(.code-collapsed) table.codehilitetable pre,
+table.highlighttable:not(.code-collapsed) pre,
+table.codehilitetable:not(.code-collapsed) pre {
+  max-height: 10000px;
+  transition: max-height 0.5s ease-in;
 }
 
-/* 展开状态下的样式 */
-div.highlight:not(.code-collapsed) > pre {
-  max-height: 10000px; /* 一个足够大的值来显示所有内容 */
-  transition: max-height 0.5s ease-in; /* 平滑折叠动画 */
-}
-
-/* 根据折叠状态显示不同的图标和文字 */
 .code-collapsed .code-fold-button .icon-collapse,
 .code-collapsed .code-fold-button .button-text {
   display: inline-block;
@@ -1018,28 +1163,13 @@ div.highlight:not(.code-collapsed) > pre {
 .code-collapsed .code-fold-button .icon-expand {
   display: none;
 }
-.code-fold-button .button-text {
-  display: none;
-}
-.code-fold-button:hover .button-text {
+
+.code-fold-target:not(.code-collapsed) .code-fold-button .icon-expand {
   display: inline-block;
 }
 
-
-div.highlight:not(.code-collapsed) .code-fold-button .icon-expand {
-  display: inline-block;
-}
-
-div.highlight:not(.code-collapsed) .code-fold-button .icon-collapse {
+.code-fold-target:not(.code-collapsed) .code-fold-button .icon-collapse {
   display: none;
-}
-
-div.highlight:not(.code-collapsed) .code-fold-button .button-text {
-    display: none;
-}
-
-div.highlight:not(.code-collapsed) .code-fold-button:hover .button-text {
-    display: inline-block;
 }
 
 
