@@ -6679,8 +6679,8 @@ CMD 是 Windows NT 系统家族（包括 Windows 2000, XP, 7, 10, 11）的默认
 *   <strong>管道 (<code>|</code>)</strong>：CMD 的管道作用是将<strong>前一个命令的文本输出</strong>作为<strong>后一个命令的文本输入</strong>。</p>
 <p><strong>示例：</strong>
 你想查找当前目录下所有的 <code>.txt</code> 文件。
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Batchfile</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="k">dir</span> <span class="p">|</span> findstr <span class="s2">&quot;.txt&quot;</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">dir</span> <span class="p">|</span> findstr <span class="s2">&quot;.txt&quot;</span>
+</code></pre></div>
 *   <code>dir</code> 命令输出一个包含文件列表的<strong>长字符串</strong>。
 *   <code>|</code> 将这个长字符串传递给 <code>findstr</code>。
 *   <code>findstr</code> 在这个字符串中逐行查找包含 <code>.txt</code> 的行，并输出。</p>
@@ -6715,8 +6715,8 @@ PowerShell 由微软于 2006 年首次发布，其初衷是解决 CMD 和 VBScri
 *   <strong>管道 (<code>|</code>)</strong>：PowerShell 的管道传递的是<strong>完整的对象</strong>，而不是文本。</p>
 <p><strong>示例：</strong>
 你想找到占用 CPU 时间超过 100 秒的进程，并停止它们。
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">PowerShell</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="nb">Get-Process</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span><span class="nv">$_</span><span class="p">.</span><span class="n">CPU</span> <span class="o">-gt</span> <span class="n">100</span><span class="p">}</span> <span class="p">|</span> <span class="nb">Stop-Process</span> <span class="n">-WhatIf</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">Get-Process</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span><span class="nv">$_</span><span class="p">.</span><span class="n">CPU</span> <span class="o">-gt</span> <span class="n">100</span><span class="p">}</span> <span class="p">|</span> <span class="nb">Stop-Process</span> <span class="n">-WhatIf</span>
+</code></pre></div>
 *   <code>Get-Process</code>：输出一个<strong>进程对象的集合（Array of Objects）</strong>。每个对象都有 <code>.Name</code>, <code>.Id</code>, <code>.CPU</code>, <code>.Memory</code> 等属性。
 *   <code>|</code>：将这些<strong>进程对象</strong>一个一个地传递给下一个命令。
 *   <code>Where-Object</code>：对每个接收到的<strong>对象</strong>进行筛选。<code>$_.CPU</code> 直接访问了对象的 <code>CPU</code> 属性，判断其是否大于 100。
@@ -6767,12 +6767,12 @@ Bash 是当今最流行、最具代表性的 Linux Shell。它的功能强大，
 <p><strong>(2) 与 PowerShell 的核心对比：</strong>
 *   <strong>管道</strong>：Bash 传递<strong>文本流</strong>，PowerShell 传递<strong>对象</strong>。
     *   <strong>Bash 示例</strong>：获取占用内存最多的 5 个进程。
-        <div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Bash</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>ps<span class="w"> </span>aux<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-rnk<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">5</span>
-</code></pre></div></td></tr></table></div>
+        <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ps<span class="w"> </span>aux<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-rnk<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">5</span>
+</code></pre></div>
         这里需要用户知道 <code>ps aux</code> 输出的第 4 列 (<code>%MEM</code>) 是内存，然后用 <code>sort</code> 对这一列进行文本排序。这种方式<strong>依赖于 <code>ps</code> 命令的输出格式</strong>，如果系统更新后格式变了，脚本就可能失效。
     *   <strong>PowerShell 示例</strong>：
-        <div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">PowerShell</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="nb">Get-Process</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">WorkingSet</span> <span class="n">-Descending</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">5</span>
-</code></pre></div></td></tr></table></div>
+        <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">Get-Process</span> <span class="p">|</span> <span class="nb">Sort-Object</span> <span class="n">-Property</span> <span class="n">WorkingSet</span> <span class="n">-Descending</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">5</span>
+</code></pre></div>
         这里 <code>Sort-Object</code> 直接操作对象的 <code>WorkingSet</code> (内存) 属性，<strong>不关心 <code>Get-Process</code> 的显示格式</strong>，因此更加健壮。</p>
 <p><strong>(3) 优缺点：</strong>
 *   <strong>优点</strong>：

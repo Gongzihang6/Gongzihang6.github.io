@@ -7342,14 +7342,11 @@
 </ol>
 </li>
 </ul>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">HTML</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
-<span class="normal"><a href="#__codelineno-0-2">2</a></span>
-<span class="normal"><a href="#__codelineno-0-3">3</a></span>
-<span class="normal"><a href="#__codelineno-0-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="p">&lt;</span><span class="nt">template</span> <span class="na">v-if</span><span class="o">=</span><span class="s">&quot;isLoggedIn&quot;</span><span class="p">&gt;</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2"></a>    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>欢迎回来！<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3"></a>    <span class="p">&lt;</span><span class="nt">el-button</span><span class="p">&gt;</span>退出<span class="p">&lt;/</span><span class="nt">el-button</span><span class="p">&gt;</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="p">&lt;/</span><span class="nt">template</span><span class="p">&gt;</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">&lt;</span><span class="nt">template</span> <span class="na">v-if</span><span class="o">=</span><span class="s">&quot;isLoggedIn&quot;</span><span class="p">&gt;</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>欢迎回来！<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="p">&lt;</span><span class="nt">el-button</span><span class="p">&gt;</span>退出<span class="p">&lt;/</span><span class="nt">el-button</span><span class="p">&gt;</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">&lt;/</span><span class="nt">template</span><span class="p">&gt;</span>
+</code></pre></div>
 <ol>
 <li>
 <p><strong>用于插槽 (Slot)</strong>: 这是它在 Element Plus 中最常见的用法。当使用具名插槽或作用域插槽时，必须使用 <code>&lt;template&gt;</code> 标签，并通过 <code>v-slot</code> 指令（可简写为 <code>#</code>）来指定插槽。</p>
@@ -7358,37 +7355,24 @@
 <p><strong>示例 (el-table-column)</strong>:</p>
 </li>
 </ol>
-<p><div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">HTML</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
-<span class="normal"><a href="#__codelineno-1-2">2</a></span>
-<span class="normal"><a href="#__codelineno-1-3">3</a></span>
-<span class="normal"><a href="#__codelineno-1-4">4</a></span>
-<span class="normal"><a href="#__codelineno-1-5">5</a></span>
-<span class="normal"><a href="#__codelineno-1-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="p">&lt;</span><span class="nt">el-table-column</span> <span class="na">label</span><span class="o">=</span><span class="s">&quot;操作&quot;</span><span class="p">&gt;</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2"></a>  <span class="p">&lt;</span><span class="nt">template</span> <span class="err">#</span><span class="na">default</span><span class="o">=</span><span class="s">&quot;scope&quot;</span><span class="p">&gt;</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3"></a>    <span class="p">&lt;</span><span class="nt">el-button</span> <span class="err">@</span><span class="na">click</span><span class="o">=</span><span class="s">&quot;handleEdit(scope.row)&quot;</span><span class="p">&gt;</span>编辑<span class="p">&lt;/</span><span class="nt">el-button</span><span class="p">&gt;</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4"></a>    <span class="p">&lt;</span><span class="nt">el-button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;danger&quot;</span> <span class="err">@</span><span class="na">click</span><span class="o">=</span><span class="s">&quot;handleDelete(scope.row)&quot;</span><span class="p">&gt;</span>删除<span class="p">&lt;/</span><span class="nt">el-button</span><span class="p">&gt;</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5"></a>  <span class="p">&lt;/</span><span class="nt">template</span><span class="p">&gt;</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6"></a><span class="p">&lt;/</span><span class="nt">el-table-column</span><span class="p">&gt;</span>
-</code></pre></div></td></tr></table></div>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">&lt;</span><span class="nt">el-table-column</span> <span class="na">label</span><span class="o">=</span><span class="s">&quot;操作&quot;</span><span class="p">&gt;</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  <span class="p">&lt;</span><span class="nt">template</span> <span class="err">#</span><span class="na">default</span><span class="o">=</span><span class="s">&quot;scope&quot;</span><span class="p">&gt;</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="p">&lt;</span><span class="nt">el-button</span> <span class="err">@</span><span class="na">click</span><span class="o">=</span><span class="s">&quot;handleEdit(scope.row)&quot;</span><span class="p">&gt;</span>编辑<span class="p">&lt;/</span><span class="nt">el-button</span><span class="p">&gt;</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="p">&lt;</span><span class="nt">el-button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;danger&quot;</span> <span class="err">@</span><span class="na">click</span><span class="o">=</span><span class="s">&quot;handleDelete(scope.row)&quot;</span><span class="p">&gt;</span>删除<span class="p">&lt;/</span><span class="nt">el-button</span><span class="p">&gt;</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>  <span class="p">&lt;/</span><span class="nt">template</span><span class="p">&gt;</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">&lt;/</span><span class="nt">el-table-column</span><span class="p">&gt;</span>
+</code></pre></div>
 ​    - <strong>示例 (el-dialog)</strong>:</p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">HTML</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
-<span class="normal"><a href="#__codelineno-2-2">2</a></span>
-<span class="normal"><a href="#__codelineno-2-3">3</a></span>
-<span class="normal"><a href="#__codelineno-2-4">4</a></span>
-<span class="normal"><a href="#__codelineno-2-5">5</a></span>
-<span class="normal"><a href="#__codelineno-2-6">6</a></span>
-<span class="normal"><a href="#__codelineno-2-7">7</a></span>
-<span class="normal"><a href="#__codelineno-2-8">8</a></span>
-<span class="normal"><a href="#__codelineno-2-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="p">&lt;</span><span class="nt">el-dialog</span><span class="p">&gt;</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2"></a><span class="cm">&lt;!-- 默认插槽内容 --&gt;</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>这是对话框主体<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4"></a><span class="cm">&lt;!-- footer 插槽 --&gt;</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5"></a><span class="p">&lt;</span><span class="nt">template</span> <span class="err">#</span><span class="na">footer</span><span class="p">&gt;</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6"></a><span class="p">&lt;</span><span class="nt">el-button</span> <span class="err">@</span><span class="na">click</span><span class="o">=</span><span class="s">&quot;dialogVisible = false&quot;</span><span class="p">&gt;</span>取消<span class="p">&lt;/</span><span class="nt">el-button</span><span class="p">&gt;</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7"></a><span class="p">&lt;</span><span class="nt">el-button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;primary&quot;</span> <span class="err">@</span><span class="na">click</span><span class="o">=</span><span class="s">&quot;submitForm&quot;</span><span class="p">&gt;</span>确认<span class="p">&lt;/</span><span class="nt">el-button</span><span class="p">&gt;</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8"></a><span class="p">&lt;/</span><span class="nt">template</span><span class="p">&gt;</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9"></a><span class="p">&lt;/</span><span class="nt">el-dialog</span><span class="p">&gt;</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">&lt;</span><span class="nt">el-dialog</span><span class="p">&gt;</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="cm">&lt;!-- 默认插槽内容 --&gt;</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>这是对话框主体<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="cm">&lt;!-- footer 插槽 --&gt;</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">&lt;</span><span class="nt">template</span> <span class="err">#</span><span class="na">footer</span><span class="p">&gt;</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="p">&lt;</span><span class="nt">el-button</span> <span class="err">@</span><span class="na">click</span><span class="o">=</span><span class="s">&quot;dialogVisible = false&quot;</span><span class="p">&gt;</span>取消<span class="p">&lt;/</span><span class="nt">el-button</span><span class="p">&gt;</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">&lt;</span><span class="nt">el-button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;primary&quot;</span> <span class="err">@</span><span class="na">click</span><span class="o">=</span><span class="s">&quot;submitForm&quot;</span><span class="p">&gt;</span>确认<span class="p">&lt;/</span><span class="nt">el-button</span><span class="p">&gt;</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="p">&lt;/</span><span class="nt">template</span><span class="p">&gt;</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="p">&lt;/</span><span class="nt">el-dialog</span><span class="p">&gt;</span>
+</code></pre></div>
 <h3 id="_2">总结<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>布局</strong>: <code>el-row</code> 和 <code>el-col</code> 搭建页面骨架。</li>
@@ -7455,16 +7439,12 @@
 </ol>
 <p><strong><code>v-model</code> 的本质</strong></p>
 <p>实际上，<code>v-model</code> 是一个<strong>语法糖</strong>。在 Vue 3 中，<code>v-model="dialogVisible"</code> 等同于下面两句代码的结合：</p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">HTML</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
-<span class="normal"><a href="#__codelineno-3-2">2</a></span>
-<span class="normal"><a href="#__codelineno-3-3">3</a></span>
-<span class="normal"><a href="#__codelineno-3-4">4</a></span>
-<span class="normal"><a href="#__codelineno-3-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="p">&lt;</span><span class="nt">el-dialog</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2"></a>  <span class="na">:model-value</span><span class="o">=</span><span class="s">&quot;dialogVisible&quot;</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3"></a>  <span class="err">@</span><span class="na">update:model-value</span><span class="o">=</span><span class="s">&quot;dialogVisible = $event&quot;</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4"></a><span class="p">&gt;</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5"></a><span class="p">&lt;/</span><span class="nt">el-dialog</span><span class="p">&gt;</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">&lt;</span><span class="nt">el-dialog</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>  <span class="na">:model-value</span><span class="o">=</span><span class="s">&quot;dialogVisible&quot;</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>  <span class="err">@</span><span class="na">update:model-value</span><span class="o">=</span><span class="s">&quot;dialogVisible = $event&quot;</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">&gt;</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">&lt;/</span><span class="nt">el-dialog</span><span class="p">&gt;</span>
+</code></pre></div>
 <ul>
 <li><code>:model-value="dialogVisible"</code>：通过 <code>props</code> 把 <code>dialogVisible</code> 的值传给子组件。（数据 -&gt; 视图）</li>
 <li><code>@update:model-value="dialogVisible = $event"</code>：监听子组件触发的 <code>update:model-value</code> 事件，并将返回的值 (<code>$event</code>) 赋给 <code>dialogVisible</code>。（视图 -&gt; 数据）</li>
@@ -7549,24 +7529,16 @@
 </ul>
 <p><strong>示例：<code>el-card</code></strong></p>
 <p><code>el-card</code> 组件的主体内容区域就是一个默认插槽。</p>
-<p><div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">HTML</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span>
-<span class="normal"><a href="#__codelineno-4-2">2</a></span>
-<span class="normal"><a href="#__codelineno-4-3">3</a></span>
-<span class="normal"><a href="#__codelineno-4-4">4</a></span>
-<span class="normal"><a href="#__codelineno-4-5">5</a></span>
-<span class="normal"><a href="#__codelineno-4-6">6</a></span>
-<span class="normal"><a href="#__codelineno-4-7">7</a></span>
-<span class="normal"><a href="#__codelineno-4-8">8</a></span>
-<span class="normal"><a href="#__codelineno-4-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="p">&lt;</span><span class="nt">el-card</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;box-card&quot;</span><span class="p">&gt;</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2"></a>  <span class="cm">&lt;!-- 👇 下面这整块内容，都会被填充到 el-card 的默认插槽位置 --&gt;</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3"></a>  <span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4"></a>    <span class="p">&lt;</span><span class="nt">h3</span><span class="p">&gt;</span>这是一个自定义标题<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5"></a>    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>这是一段自定义的段落内容。<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6"></a>    <span class="p">&lt;</span><span class="nt">el-button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;primary&quot;</span><span class="p">&gt;</span>一个按钮<span class="p">&lt;/</span><span class="nt">el-button</span><span class="p">&gt;</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7"></a>  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8"></a>  <span class="cm">&lt;!-- 👆 上面这整块内容，都会被填充到 el-card 的默认插槽位置 --&gt;</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9"></a><span class="p">&lt;/</span><span class="nt">el-card</span><span class="p">&gt;</span>
-</code></pre></div></td></tr></table></div>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">&lt;</span><span class="nt">el-card</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;box-card&quot;</span><span class="p">&gt;</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  <span class="cm">&lt;!-- 👇 下面这整块内容，都会被填充到 el-card 的默认插槽位置 --&gt;</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>  <span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="p">&lt;</span><span class="nt">h3</span><span class="p">&gt;</span>这是一个自定义标题<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>这是一段自定义的段落内容。<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="p">&lt;</span><span class="nt">el-button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;primary&quot;</span><span class="p">&gt;</span>一个按钮<span class="p">&lt;/</span><span class="nt">el-button</span><span class="p">&gt;</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>  <span class="cm">&lt;!-- 👆 上面这整块内容，都会被填充到 el-card 的默认插槽位置 --&gt;</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="p">&lt;/</span><span class="nt">el-card</span><span class="p">&gt;</span>
+</code></pre></div>
 在这个例子里，<code>el-card</code> 提供了卡片的边框和阴影，而里面的 <code>h3</code>, <code>p</code>, <code>el-button</code> 是我们自己定义的，它们被“塞”进了卡片的身体里。</p>
 <h4 id="2-named-slot">2. 具名插槽 (Named Slot)<a class="headerlink" href="#2-named-slot" title="Permanent link">&para;</a></h4>
 <p>当一个组件需要预留<strong>多个</strong>“坑”时，就需要给每个“坑”起个名字来区分，这就是具名插槽。</p>
@@ -7577,34 +7549,21 @@
 </ul>
 <p><strong>示例：<code>el-dialog</code></strong></p>
 <p><code>el-dialog</code> 是一个绝佳的例子，它通常有三个区域：头部（header）、身体（默认插槽）和底部（footer）。其中 <code>header</code> 和 <code>footer</code> 就是具名插槽。</p>
-<p><div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">HTML</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-5-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-5-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-5-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-5-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-5-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-5-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-5-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-5-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-5-10">10</a></span>
-<span class="normal"><a href="#__codelineno-5-11">11</a></span>
-<span class="normal"><a href="#__codelineno-5-12">12</a></span>
-<span class="normal"><a href="#__codelineno-5-13">13</a></span>
-<span class="normal"><a href="#__codelineno-5-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="p">&lt;</span><span class="nt">el-dialog</span> <span class="na">v-model</span><span class="o">=</span><span class="s">&quot;dialogVisible&quot;</span> <span class="na">title</span><span class="o">=</span><span class="s">&quot;提示&quot;</span><span class="p">&gt;</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2"></a>
-<a id="__codelineno-5-3" name="__codelineno-5-3"></a>  <span class="cm">&lt;!-- 这部分内容会进入默认插槽 --&gt;</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4"></a>  <span class="p">&lt;</span><span class="nt">span</span><span class="p">&gt;</span>这是一段信息<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5"></a>
-<a id="__codelineno-5-6" name="__codelineno-5-6"></a>  <span class="cm">&lt;!-- 👇 使用 #footer 来指定内容要填充到名为 &quot;footer&quot; 的插槽中 --&gt;</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7"></a>  <span class="p">&lt;</span><span class="nt">template</span> <span class="err">#</span><span class="na">footer</span><span class="p">&gt;</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8"></a>    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;dialog-footer&quot;</span><span class="p">&gt;</span>
-<a id="__codelineno-5-9" name="__codelineno-5-9"></a>      <span class="p">&lt;</span><span class="nt">el-button</span> <span class="err">@</span><span class="na">click</span><span class="o">=</span><span class="s">&quot;dialogVisible = false&quot;</span><span class="p">&gt;</span>取 消<span class="p">&lt;/</span><span class="nt">el-button</span><span class="p">&gt;</span>
-<a id="__codelineno-5-10" name="__codelineno-5-10"></a>      <span class="p">&lt;</span><span class="nt">el-button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;primary&quot;</span> <span class="err">@</span><span class="na">click</span><span class="o">=</span><span class="s">&quot;dialogVisible = false&quot;</span><span class="p">&gt;</span>确 定<span class="p">&lt;/</span><span class="nt">el-button</span><span class="p">&gt;</span>
-<a id="__codelineno-5-11" name="__codelineno-5-11"></a>    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-<a id="__codelineno-5-12" name="__codelineno-5-12"></a>  <span class="p">&lt;/</span><span class="nt">template</span><span class="p">&gt;</span>
-<a id="__codelineno-5-13" name="__codelineno-5-13"></a>
-<a id="__codelineno-5-14" name="__codelineno-5-14"></a><span class="p">&lt;/</span><span class="nt">el-dialog</span><span class="p">&gt;</span>
-</code></pre></div></td></tr></table></div>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">&lt;</span><span class="nt">el-dialog</span> <span class="na">v-model</span><span class="o">=</span><span class="s">&quot;dialogVisible&quot;</span> <span class="na">title</span><span class="o">=</span><span class="s">&quot;提示&quot;</span><span class="p">&gt;</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>  <span class="cm">&lt;!-- 这部分内容会进入默认插槽 --&gt;</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>  <span class="p">&lt;</span><span class="nt">span</span><span class="p">&gt;</span>这是一段信息<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>  <span class="cm">&lt;!-- 👇 使用 #footer 来指定内容要填充到名为 &quot;footer&quot; 的插槽中 --&gt;</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>  <span class="p">&lt;</span><span class="nt">template</span> <span class="err">#</span><span class="na">footer</span><span class="p">&gt;</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;dialog-footer&quot;</span><span class="p">&gt;</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>      <span class="p">&lt;</span><span class="nt">el-button</span> <span class="err">@</span><span class="na">click</span><span class="o">=</span><span class="s">&quot;dialogVisible = false&quot;</span><span class="p">&gt;</span>取 消<span class="p">&lt;/</span><span class="nt">el-button</span><span class="p">&gt;</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>      <span class="p">&lt;</span><span class="nt">el-button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;primary&quot;</span> <span class="err">@</span><span class="na">click</span><span class="o">=</span><span class="s">&quot;dialogVisible = false&quot;</span><span class="p">&gt;</span>确 定<span class="p">&lt;/</span><span class="nt">el-button</span><span class="p">&gt;</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>  <span class="p">&lt;/</span><span class="nt">template</span><span class="p">&gt;</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="p">&lt;/</span><span class="nt">el-dialog</span><span class="p">&gt;</span>
+</code></pre></div>
 在这个例子里，我们通过 <code>&lt;template #footer&gt;</code> 明确告诉 Vue，这两个按钮应该被放到 <code>el-dialog</code> 组件预留的 <code>footer</code> 位置。如果你不指定，对话框就不会有底部按钮。</p>
 <h4 id="3-scoped-slot">3. 作用域插槽 (Scoped Slot)<a class="headerlink" href="#3-scoped-slot" title="Permanent link">&para;</a></h4>
 <p>这是最强大也是最重要的一种插槽。它不仅让你能填充内容，<strong>还能让你从子组件获取数据</strong>。</p>
@@ -7615,53 +7574,34 @@
 </ul>
 <p><strong>示例：<code>el-table-column</code></strong></p>
 <p>表格的列定义是作用域插槽最经典的用例。<code>el-table</code> 把每一行的数据 <code>row</code> 通过插槽传递给了 <code>el-table-column</code>。</p>
-<p><div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">HTML</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-6-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-6-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-6-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-6-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-6-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-6-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-6-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-6-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-6-10">10</a></span>
-<span class="normal"><a href="#__codelineno-6-11">11</a></span>
-<span class="normal"><a href="#__codelineno-6-12">12</a></span>
-<span class="normal"><a href="#__codelineno-6-13">13</a></span>
-<span class="normal"><a href="#__codelineno-6-14">14</a></span>
-<span class="normal"><a href="#__codelineno-6-15">15</a></span>
-<span class="normal"><a href="#__codelineno-6-16">16</a></span>
-<span class="normal"><a href="#__codelineno-6-17">17</a></span>
-<span class="normal"><a href="#__codelineno-6-18">18</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="p">&lt;</span><span class="nt">el-table</span> <span class="na">:data</span><span class="o">=</span><span class="s">&quot;tableData&quot;</span><span class="p">&gt;</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2"></a>  <span class="p">&lt;</span><span class="nt">el-table-column</span> <span class="na">prop</span><span class="o">=</span><span class="s">&quot;date&quot;</span> <span class="na">label</span><span class="o">=</span><span class="s">&quot;日期&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">el-table-column</span><span class="p">&gt;</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3"></a>  <span class="p">&lt;</span><span class="nt">el-table-column</span> <span class="na">prop</span><span class="o">=</span><span class="s">&quot;name&quot;</span> <span class="na">label</span><span class="o">=</span><span class="s">&quot;姓名&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">el-table-column</span><span class="p">&gt;</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4"></a>
-<a id="__codelineno-6-5" name="__codelineno-6-5"></a>  <span class="cm">&lt;!-- 👇 这里使用了作用域插槽 --&gt;</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6"></a>  <span class="p">&lt;</span><span class="nt">el-table-column</span> <span class="na">label</span><span class="o">=</span><span class="s">&quot;操作&quot;</span><span class="p">&gt;</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7"></a>    <span class="cm">&lt;!-- </span>
-<a id="__codelineno-6-8" name="__codelineno-6-8"></a><span class="cm">      #default=&quot;scope&quot; 的意思是：</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9"></a><span class="cm">      1. 我们要使用这个列的默认插槽。</span>
-<a id="__codelineno-6-10" name="__codelineno-6-10"></a><span class="cm">      2. 子组件(el-table)传给这个插槽的数据，我们用一个名为 &quot;scope&quot; 的对象来接收。</span>
-<a id="__codelineno-6-11" name="__codelineno-6-11"></a><span class="cm">      3. 这个 scope 对象里包含了当前行的数据(scope.row)、当前列(scope.column)等信息。</span>
-<a id="__codelineno-6-12" name="__codelineno-6-12"></a><span class="cm">    --&gt;</span>
-<a id="__codelineno-6-13" name="__codelineno-6-13"></a>    <span class="p">&lt;</span><span class="nt">template</span> <span class="err">#</span><span class="na">default</span><span class="o">=</span><span class="s">&quot;scope&quot;</span><span class="p">&gt;</span>
-<a id="__codelineno-6-14" name="__codelineno-6-14"></a>      <span class="p">&lt;</span><span class="nt">el-button</span> <span class="na">size</span><span class="o">=</span><span class="s">&quot;small&quot;</span> <span class="err">@</span><span class="na">click</span><span class="o">=</span><span class="s">&quot;handleEdit(scope.row)&quot;</span><span class="p">&gt;</span>编辑<span class="p">&lt;/</span><span class="nt">el-button</span><span class="p">&gt;</span>
-<a id="__codelineno-6-15" name="__codelineno-6-15"></a>      <span class="p">&lt;</span><span class="nt">el-button</span> <span class="na">size</span><span class="o">=</span><span class="s">&quot;small&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;danger&quot;</span> <span class="err">@</span><span class="na">click</span><span class="o">=</span><span class="s">&quot;handleDelete(scope.row)&quot;</span><span class="p">&gt;</span>删除<span class="p">&lt;/</span><span class="nt">el-button</span><span class="p">&gt;</span>
-<a id="__codelineno-6-16" name="__codelineno-6-16"></a>    <span class="p">&lt;/</span><span class="nt">template</span><span class="p">&gt;</span>
-<a id="__codelineno-6-17" name="__codelineno-6-17"></a>  <span class="p">&lt;/</span><span class="nt">el-table-column</span><span class="p">&gt;</span>
-<a id="__codelineno-6-18" name="__codelineno-6-18"></a><span class="p">&lt;/</span><span class="nt">el-table</span><span class="p">&gt;</span>
-</code></pre></div></td></tr></table></div>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">&lt;</span><span class="nt">el-table</span> <span class="na">:data</span><span class="o">=</span><span class="s">&quot;tableData&quot;</span><span class="p">&gt;</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>  <span class="p">&lt;</span><span class="nt">el-table-column</span> <span class="na">prop</span><span class="o">=</span><span class="s">&quot;date&quot;</span> <span class="na">label</span><span class="o">=</span><span class="s">&quot;日期&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">el-table-column</span><span class="p">&gt;</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>  <span class="p">&lt;</span><span class="nt">el-table-column</span> <span class="na">prop</span><span class="o">=</span><span class="s">&quot;name&quot;</span> <span class="na">label</span><span class="o">=</span><span class="s">&quot;姓名&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">el-table-column</span><span class="p">&gt;</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>  <span class="cm">&lt;!-- 👇 这里使用了作用域插槽 --&gt;</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>  <span class="p">&lt;</span><span class="nt">el-table-column</span> <span class="na">label</span><span class="o">=</span><span class="s">&quot;操作&quot;</span><span class="p">&gt;</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="cm">&lt;!-- </span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="cm">      #default=&quot;scope&quot; 的意思是：</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="cm">      1. 我们要使用这个列的默认插槽。</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="cm">      2. 子组件(el-table)传给这个插槽的数据，我们用一个名为 &quot;scope&quot; 的对象来接收。</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="cm">      3. 这个 scope 对象里包含了当前行的数据(scope.row)、当前列(scope.column)等信息。</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="cm">    --&gt;</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    <span class="p">&lt;</span><span class="nt">template</span> <span class="err">#</span><span class="na">default</span><span class="o">=</span><span class="s">&quot;scope&quot;</span><span class="p">&gt;</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>      <span class="p">&lt;</span><span class="nt">el-button</span> <span class="na">size</span><span class="o">=</span><span class="s">&quot;small&quot;</span> <span class="err">@</span><span class="na">click</span><span class="o">=</span><span class="s">&quot;handleEdit(scope.row)&quot;</span><span class="p">&gt;</span>编辑<span class="p">&lt;/</span><span class="nt">el-button</span><span class="p">&gt;</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>      <span class="p">&lt;</span><span class="nt">el-button</span> <span class="na">size</span><span class="o">=</span><span class="s">&quot;small&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;danger&quot;</span> <span class="err">@</span><span class="na">click</span><span class="o">=</span><span class="s">&quot;handleDelete(scope.row)&quot;</span><span class="p">&gt;</span>删除<span class="p">&lt;/</span><span class="nt">el-button</span><span class="p">&gt;</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>    <span class="p">&lt;/</span><span class="nt">template</span><span class="p">&gt;</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>  <span class="p">&lt;/</span><span class="nt">el-table-column</span><span class="p">&gt;</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="p">&lt;/</span><span class="nt">el-table</span><span class="p">&gt;</span>
+</code></pre></div>
 在这个例子里：
 -   <code>el-table</code> 负责循环 <code>tableData</code>。
 -   对于每一行数据，它都会通过作用域插槽将该行的数据（例如 <code>{ date: '2023-01-01', name: '张三' }</code>）作为 <code>scope.row</code> 传出来。
 -   我们拿到了 <code>scope.row</code>，就可以在点击“编辑”或“删除”按钮时，准确地知道我们操作的是哪一行数据。</p>
 <p>你也可以使用 ES6 的解构语法让代码更简洁：
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">HTML</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1">1</a></span>
-<span class="normal"><a href="#__codelineno-7-2">2</a></span>
-<span class="normal"><a href="#__codelineno-7-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="p">&lt;</span><span class="nt">template</span> <span class="err">#</span><span class="na">default</span><span class="o">=</span><span class="s">&quot;{ row }&quot;</span><span class="p">&gt;</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2"></a>  <span class="p">&lt;</span><span class="nt">el-button</span> <span class="err">@</span><span class="na">click</span><span class="o">=</span><span class="s">&quot;handleEdit(row)&quot;</span><span class="p">&gt;</span>编辑<span class="p">&lt;/</span><span class="nt">el-button</span><span class="p">&gt;</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3"></a><span class="p">&lt;/</span><span class="nt">template</span><span class="p">&gt;</span>
-</code></pre></div></td></tr></table></div></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">&lt;</span><span class="nt">template</span> <span class="err">#</span><span class="na">default</span><span class="o">=</span><span class="s">&quot;{ row }&quot;</span><span class="p">&gt;</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>  <span class="p">&lt;</span><span class="nt">el-button</span> <span class="err">@</span><span class="na">click</span><span class="o">=</span><span class="s">&quot;handleEdit(row)&quot;</span><span class="p">&gt;</span>编辑<span class="p">&lt;/</span><span class="nt">el-button</span><span class="p">&gt;</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">&lt;/</span><span class="nt">template</span><span class="p">&gt;</span>
+</code></pre></div></p>
 <hr />
 <h3 id="_6">总结<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <table>

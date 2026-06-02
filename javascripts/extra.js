@@ -86,58 +86,89 @@ if (textWrapper && window.anime && typeof window.anime.timeline === "function") 
 // docs/javascripts/extra.js
 
 /**
- * 自动为代码块添加折叠功能
+ * 自动为长代码块添加折叠功能。
  *
- * 策略：
- * 1. 仅为超过 N 行的代码块添加折叠功能，避免为短代码添加不必要的按钮。
- * 2. 默认状态为折叠。
- * 3. 创建一个美观的、可点击的按钮来控制折叠/展开。
+ * MkDocs Material 的代码块有两类常见 DOM：
+ * 1. 普通代码块：div.highlight > pre > code
+ * 2. 表格行号代码块：table.highlighttable/codehilitetable ... pre > code
  */
-document.addEventListener("DOMContentLoaded", () => {
-  const FOLD_THRESHOLD_LINES = 15; // 设置一个阈值，超过15行的代码块才会被折叠
+function setupCodeFolding() {
+  const FOLD_THRESHOLD_LINES = 15;
+  const selector = [
+    "table.highlighttable",
+    "table.codehilitetable",
+    "div.highlight",
+  ].join(",");
+  const processedBlocks = new Set();
 
-  // 获取所有由Material主题渲染的代码块容器
-  const codeBlocks = document.querySelectorAll("div.highlight");
+  document.querySelectorAll(selector).forEach(candidate => {
+    let block = candidate;
 
-  codeBlocks.forEach(block => {
-    // 计算代码行数（通过计算 pre > code 内部的换行符）
-    const codeElement = block.querySelector("pre > code");
-    if (!codeElement) return;
-    
-    // getComputedStyle 可以在隐藏元素上获取样式，但我们用行数更可靠
-    const lines = codeElement.innerHTML.split('\n').length;
-
-    // 如果代码行数小于阈值，则不处理
-    if (lines <= FOLD_THRESHOLD_LINES) {
-      return;
+    if (candidate.matches("table.highlighttable, table.codehilitetable")) {
+      block = candidate.closest("div.highlight") || candidate;
+    } else {
+      const table = candidate.closest("table.highlighttable, table.codehilitetable");
+      if (table && !table.closest("div.highlight")) {
+        block = table;
+      }
     }
 
-    // 默认设置为折叠状态
-    block.classList.add("code-collapsed");
+    if (block.matches("table.highlighttable, table.codehilitetable")) {
+      let wrapper = block.parentElement;
+      if (!wrapper || !wrapper.classList.contains("code-fold-wrapper")) {
+        wrapper = document.createElement("div");
+        wrapper.className = "code-fold-wrapper";
+        block.before(wrapper);
+        wrapper.appendChild(block);
+      }
+      block = wrapper;
+    }
 
-    // 创建折叠/展开按钮
+    if (processedBlocks.has(block)) return;
+    processedBlocks.add(block);
+
+    if (block.dataset.codeFoldReady === "true") return;
+
+    const codeElement = block.querySelector("pre > code");
+    if (!codeElement) return;
+
+    const lines = codeElement.textContent.replace(/\n$/, "").split("\n").length;
+    if (lines <= FOLD_THRESHOLD_LINES) return;
+
+    block.dataset.codeFoldReady = "true";
+    block.classList.add("code-fold-target", "code-collapsed");
+
     const button = document.createElement("button");
-    button.classList.add("code-fold-button");
+    button.type = "button";
+    button.className = "code-fold-button";
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("title", "展开代码");
     button.innerHTML = `
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon-expand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon-expand" aria-hidden="true">
         <path d="M10 4H4c-1.11 0-2 .89-2 2v6h2V6h6V4m10 16h-6v2h6c1.11 0 2-.89 2-2v-6h-2v6M4 20v-6H2v6c0 1.11.89 2 2 2h6v-2H4m10-10V4h-6v2h6v6h2Z"></path>
       </svg>
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon-collapse">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon-collapse" aria-hidden="true">
         <path d="M14 20h6c1.11 0 2-.89 2-2v-6h-2v6h-6v2M4 8V2h6v2H4v6H2V2c0-1.11.89-2 2-2h6v2H4m16 0V2h-6v2h6v6h2V2c0-1.11-.89-2-2-2Z"></path>
       </svg>
       <span class="button-text">展开代码</span>
     `;
 
-    // 将按钮添加到代码块容器的起始位置
     block.prepend(button);
 
-    // 添加点击事件监听器
     button.addEventListener("click", () => {
-      const isCollapsed = block.classList.contains("code-collapsed");
-      block.classList.toggle("code-collapsed");
-      button.querySelector('.button-text').textContent = isCollapsed ? "折叠代码" : "展开代码";
+      const isCollapsed = block.classList.toggle("code-collapsed");
+      const label = isCollapsed ? "展开代码" : "折叠代码";
+      button.setAttribute("aria-expanded", String(!isCollapsed));
+      button.setAttribute("title", label);
+      button.querySelector(".button-text").textContent = label;
     });
   });
-});
+}
+
+document.addEventListener("DOMContentLoaded", setupCodeFolding);
+
+if (typeof document$ !== "undefined") {
+  document$.subscribe(setupCodeFolding);
+}
 
 

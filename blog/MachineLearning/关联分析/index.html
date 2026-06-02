@@ -6795,42 +6795,25 @@
 </li>
 </ol>
 <p><strong>最终的FP-Tree和项头表结构 (文本示意):</strong></p>
-<p><div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Text Only</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-0-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-0-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-0-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-0-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-0-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-0-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-0-10">10</a></span>
-<span class="normal"><a href="#__codelineno-0-11">11</a></span>
-<span class="normal"><a href="#__codelineno-0-12">12</a></span>
-<span class="normal"><a href="#__codelineno-0-13">13</a></span>
-<span class="normal"><a href="#__codelineno-0-14">14</a></span>
-<span class="normal"><a href="#__codelineno-0-15">15</a></span>
-<span class="normal"><a href="#__codelineno-0-16">16</a></span>
-<span class="normal"><a href="#__codelineno-0-17">17</a></span>
-<span class="normal"><a href="#__codelineno-0-18">18</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>项头表 (Header Table)
-<a id="__codelineno-0-2" name="__codelineno-0-2"></a>Item | Sup | Pointer
-<a id="__codelineno-0-3" name="__codelineno-0-3"></a>-------------------------
-<a id="__codelineno-0-4" name="__codelineno-0-4"></a> B   |  3  | -&gt; (B:2) -&gt; (B:1)
-<a id="__codelineno-0-5" name="__codelineno-0-5"></a> C   |  3  | -&gt; (C:1) -&gt; (C:2)
-<a id="__codelineno-0-6" name="__codelineno-0-6"></a> E   |  3  | -&gt; (E:1) -&gt; (E:2) -&gt; (E:1)
-<a id="__codelineno-0-7" name="__codelineno-0-7"></a> A   |  2  | -&gt; (A:1) -&gt; (A:1)
-<a id="__codelineno-0-8" name="__codelineno-0-8"></a>
-<a id="__codelineno-0-9" name="__codelineno-0-9"></a>FP-Tree 结构
-<a id="__codelineno-0-10" name="__codelineno-0-10"></a>      (root)
-<a id="__codelineno-0-11" name="__codelineno-0-11"></a>      /     \
-<a id="__codelineno-0-12" name="__codelineno-0-12"></a>   (C:1)    (B:3)
-<a id="__codelineno-0-13" name="__codelineno-0-13"></a>     |      /   \
-<a id="__codelineno-0-14" name="__codelineno-0-14"></a>   (A:1)  (C:2) (E:1)
-<a id="__codelineno-0-15" name="__codelineno-0-15"></a>          |
-<a id="__codelineno-0-16" name="__codelineno-0-16"></a>         (E:2)
-<a id="__codelineno-0-17" name="__codelineno-0-17"></a>          |
-<a id="__codelineno-0-18" name="__codelineno-0-18"></a>         (A:1)
-</code></pre></div></td></tr></table></div>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>项头表 (Header Table)
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Item | Sup | Pointer
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>-------------------------
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a> B   |  3  | -&gt; (B:2) -&gt; (B:1)
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a> C   |  3  | -&gt; (C:1) -&gt; (C:2)
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a> E   |  3  | -&gt; (E:1) -&gt; (E:2) -&gt; (E:1)
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a> A   |  2  | -&gt; (A:1) -&gt; (A:1)
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>FP-Tree 结构
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>      (root)
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>      /     \
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>   (C:1)    (B:3)
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>     |      /   \
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>   (A:1)  (C:2) (E:1)
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>          |
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>         (E:2)
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>          |
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>         (A:1)
+</code></pre></div>
 <em>(注意：上面是示意图，实际B:2和B:1是同一个节点，计数为3。C:1和C:2也是。为清晰起见，分开表示路径。一个更准确的表示是合并共享前缀的节点)</em></p>
 <hr />
 <p><strong>第二阶段：从FP-Tree中挖掘频繁项集</strong></p>

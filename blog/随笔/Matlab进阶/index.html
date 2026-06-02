@@ -6894,28 +6894,18 @@
 <ul>
 <li>
 <p><strong>创建：</strong> 使用花括号 <code>{}</code> 来创建或访问元胞数组的内容。</p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Matlab</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-0-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-0-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-0-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-0-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-0-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-0-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-0-10">10</a></span>
-<span class="normal"><a href="#__codelineno-0-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="c">% 创建一个 2x2 的元胞数组</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="n">C</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">cell</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="c">% 填充内容</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="n">C</span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">}</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#39;John Doe&#39;</span><span class="p">;</span><span class="w">             </span><span class="c">% 字符串</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="n">C</span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">}</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mi">95</span><span class="p">,</span><span class="w"> </span><span class="mi">88</span><span class="p">,</span><span class="w"> </span><span class="mi">76</span><span class="p">];</span><span class="w">           </span><span class="c">% 数值向量</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="n">C</span><span class="p">{</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">}</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">rand</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span><span class="w">             </span><span class="c">% 3x3 矩阵</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8"></a><span class="n">C</span><span class="p">{</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">}</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">@(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="n">x</span><span class="o">.^</span><span class="mi">2</span><span class="p">;</span><span class="w">              </span><span class="c">% 匿名函数</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9"></a>
-<a id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="c">% 直接创建</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11"></a><span class="n">C_direct</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span><span class="s">&#39;John Doe&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">95</span><span class="p">,</span><span class="w"> </span><span class="mi">88</span><span class="p">,</span><span class="w"> </span><span class="mi">76</span><span class="p">];</span><span class="w"> </span><span class="nb">rand</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="p">@(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="n">x</span><span class="o">.^</span><span class="mi">2</span><span class="p">};</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c">% 创建一个 2x2 的元胞数组</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">C</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">cell</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c">% 填充内容</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">C</span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">}</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#39;John Doe&#39;</span><span class="p">;</span><span class="w">             </span><span class="c">% 字符串</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">C</span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">}</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mi">95</span><span class="p">,</span><span class="w"> </span><span class="mi">88</span><span class="p">,</span><span class="w"> </span><span class="mi">76</span><span class="p">];</span><span class="w">           </span><span class="c">% 数值向量</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">C</span><span class="p">{</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">}</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">rand</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span><span class="w">             </span><span class="c">% 3x3 矩阵</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">C</span><span class="p">{</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">}</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">@(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="n">x</span><span class="o">.^</span><span class="mi">2</span><span class="p">;</span><span class="w">              </span><span class="c">% 匿名函数</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="c">% 直接创建</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">C_direct</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span><span class="s">&#39;John Doe&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">95</span><span class="p">,</span><span class="w"> </span><span class="mi">88</span><span class="p">,</span><span class="w"> </span><span class="mi">76</span><span class="p">];</span><span class="w"> </span><span class="nb">rand</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="p">@(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="n">x</span><span class="o">.^</span><span class="mi">2</span><span class="p">};</span>
+</code></pre></div>
 </li>
 <li>
 <p><strong>访问：</strong></p>
@@ -6923,16 +6913,12 @@
 <li><code>C(i, j)</code>：<strong>索引</strong>，返回的是一个 <strong>1x1 的元胞数组</strong>（一个装着东西的“盒子”）。</li>
 <li><code>C{i, j}</code>：<strong>内容提取</strong>，返回的是元胞中存储的<strong>实际数据</strong>（“盒子”里的东西）。</li>
 </ul>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Matlab</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
-<span class="normal"><a href="#__codelineno-1-2">2</a></span>
-<span class="normal"><a href="#__codelineno-1-3">3</a></span>
-<span class="normal"><a href="#__codelineno-1-4">4</a></span>
-<span class="normal"><a href="#__codelineno-1-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="n">sub_cell</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">C</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w">      </span><span class="c">% 返回 {&#39;John Doe&#39;}，仍然是一个 cell</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">C</span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">}</span><span class="w">          </span><span class="c">% 返回 &#39;John Doe&#39;，是 char 数组</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="n">scores</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">C</span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">}</span><span class="w">        </span><span class="c">% 返回 [95, 88, 76]</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="n">square_func</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">C</span><span class="p">{</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">};</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="n">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">square_func</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="c">% result = 25</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">sub_cell</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">C</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w">      </span><span class="c">% 返回 {&#39;John Doe&#39;}，仍然是一个 cell</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">C</span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">}</span><span class="w">          </span><span class="c">% 返回 &#39;John Doe&#39;，是 char 数组</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">scores</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">C</span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">}</span><span class="w">        </span><span class="c">% 返回 [95, 88, 76]</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">square_func</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">C</span><span class="p">{</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">};</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">square_func</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="c">% result = 25</span>
+</code></pre></div>
 </li>
 </ul>
 <p><strong>1.3 实用函数</strong></p>
@@ -6940,16 +6926,12 @@
 <li><code>celldisp(C)</code>: 递归地显示元胞数组的所有内容。</li>
 <li>
 <p><code>cellfun</code>: 对元胞数组的每个元素应用一个函数（函数式编程思想，见后文）。</p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Matlab</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
-<span class="normal"><a href="#__codelineno-2-2">2</a></span>
-<span class="normal"><a href="#__codelineno-2-3">3</a></span>
-<span class="normal"><a href="#__codelineno-2-4">4</a></span>
-<span class="normal"><a href="#__codelineno-2-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="c">% 示例: 检查每个元胞中数据的类型</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2"></a><span class="n">C</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span><span class="s">&#39;hello&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">123</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">4</span><span class="w"> </span><span class="mi">5</span><span class="p">]};</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="n">class_types</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">cellfun</span><span class="p">(@</span><span class="nb">class</span><span class="p">,</span><span class="w"> </span><span class="n">C</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;UniformOutput&#39;</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4"></a><span class="c">% class_types 将是 {&#39;char&#39;, &#39;double&#39;, &#39;double&#39;}</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5"></a><span class="c">% &#39;UniformOutput&#39;, false 是关键，因为它允许输出是元胞数组（因为类型名是不同长度的字符串）</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c">% 示例: 检查每个元胞中数据的类型</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">C</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span><span class="s">&#39;hello&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">123</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">4</span><span class="w"> </span><span class="mi">5</span><span class="p">]};</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">class_types</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">cellfun</span><span class="p">(@</span><span class="nb">class</span><span class="p">,</span><span class="w"> </span><span class="n">C</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;UniformOutput&#39;</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c">% class_types 将是 {&#39;char&#39;, &#39;double&#39;, &#39;double&#39;}</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c">% &#39;UniformOutput&#39;, false 是关键，因为它允许输出是元胞数组（因为类型名是不同长度的字符串）</span>
+</code></pre></div>
 </li>
 </ul>
 <h4 id="struct"><strong>第二章：结构体 (Struct)——“带名字段的容器”</strong><a class="headerlink" href="#struct" title="Permanent link">&para;</a></h4>
@@ -6958,51 +6940,35 @@
 <ul>
 <li>
 <p><strong>创建：</strong> 使用点 <code>.</code> 操作符或 <code>struct</code> 函数。</p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Matlab</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
-<span class="normal"><a href="#__codelineno-3-2">2</a></span>
-<span class="normal"><a href="#__codelineno-3-3">3</a></span>
-<span class="normal"><a href="#__codelineno-3-4">4</a></span>
-<span class="normal"><a href="#__codelineno-3-5">5</a></span>
-<span class="normal"><a href="#__codelineno-3-6">6</a></span>
-<span class="normal"><a href="#__codelineno-3-7">7</a></span>
-<span class="normal"><a href="#__codelineno-3-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="c">% 方法1: 逐个字段赋值</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2"></a><span class="n">student</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#39;Jane Smith&#39;</span><span class="p">;</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="n">student</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#39;S12345&#39;</span><span class="p">;</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4"></a><span class="n">student</span><span class="p">.</span><span class="n">scores</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">92</span><span class="p">,</span><span class="w"> </span><span class="mi">98</span><span class="p">];</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5"></a><span class="n">student</span><span class="p">.</span><span class="n">is_graduated</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6"></a>
-<a id="__codelineno-3-7" name="__codelineno-3-7"></a><span class="c">% 方法2: 使用 struct 函数</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8"></a><span class="n">student2</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">struct</span><span class="p">(</span><span class="s">&#39;name&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;Peter Jones&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;id&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;S67890&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;scores&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">85</span><span class="p">,</span><span class="w"> </span><span class="mi">88</span><span class="p">,</span><span class="w"> </span><span class="mi">91</span><span class="p">]);</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c">% 方法1: 逐个字段赋值</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">student</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#39;Jane Smith&#39;</span><span class="p">;</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">student</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#39;S12345&#39;</span><span class="p">;</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">student</span><span class="p">.</span><span class="n">scores</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">92</span><span class="p">,</span><span class="w"> </span><span class="mi">98</span><span class="p">];</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">student</span><span class="p">.</span><span class="n">is_graduated</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="c">% 方法2: 使用 struct 函数</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">student2</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">struct</span><span class="p">(</span><span class="s">&#39;name&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;Peter Jones&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;id&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;S67890&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;scores&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mi">85</span><span class="p">,</span><span class="w"> </span><span class="mi">88</span><span class="p">,</span><span class="w"> </span><span class="mi">91</span><span class="p">]);</span>
+</code></pre></div>
 </li>
 <li>
 <p><strong>访问：</strong> 同样使用点 <code>.</code> 操作符。</p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Matlab</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span>
-<span class="normal"><a href="#__codelineno-4-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="nb">disp</span><span class="p">(</span><span class="n">student</span><span class="p">.</span><span class="n">name</span><span class="p">);</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2"></a><span class="n">avg_score</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">mean</span><span class="p">(</span><span class="n">student</span><span class="p">.</span><span class="n">scores</span><span class="p">);</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">disp</span><span class="p">(</span><span class="n">student</span><span class="p">.</span><span class="n">name</span><span class="p">);</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">avg_score</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">mean</span><span class="p">(</span><span class="n">student</span><span class="p">.</span><span class="n">scores</span><span class="p">);</span>
+</code></pre></div>
 </li>
 </ul>
 <p><strong>2.2 结构体数组</strong></p>
 <p>当您有多个具有相同结构的对象时（例如一个班级的学生），可以使用结构体数组。</p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Matlab</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
-<span class="normal"><a href="#__codelineno-5-2">2</a></span>
-<span class="normal"><a href="#__codelineno-5-3">3</a></span>
-<span class="normal"><a href="#__codelineno-5-4">4</a></span>
-<span class="normal"><a href="#__codelineno-5-5">5</a></span>
-<span class="normal"><a href="#__codelineno-5-6">6</a></span>
-<span class="normal"><a href="#__codelineno-5-7">7</a></span>
-<span class="normal"><a href="#__codelineno-5-8">8</a></span>
-<span class="normal"><a href="#__codelineno-5-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="c">% 创建一个 1x2 的结构体数组</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="n">students</span><span class="p">(</span><span class="mi">1</span><span class="p">).</span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#39;Jane Smith&#39;</span><span class="p">;</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="n">students</span><span class="p">(</span><span class="mi">1</span><span class="p">).</span><span class="n">id</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#39;S12345&#39;</span><span class="p">;</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4"></a><span class="n">students</span><span class="p">(</span><span class="mi">2</span><span class="p">).</span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#39;Peter Jones&#39;</span><span class="p">;</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="n">students</span><span class="p">(</span><span class="mi">2</span><span class="p">).</span><span class="n">id</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#39;S67890&#39;</span><span class="p">;</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6"></a>
-<a id="__codelineno-5-7" name="__codelineno-5-7"></a><span class="c">% 访问</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8"></a><span class="n">all_names</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span><span class="n">students</span><span class="p">.</span><span class="n">name</span><span class="p">}</span><span class="w">     </span><span class="c">% 返回一个元胞数组 {&#39;Jane Smith&#39;, &#39;Peter Jones&#39;}</span>
-<a id="__codelineno-5-9" name="__codelineno-5-9"></a><span class="n">peter_id</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">students</span><span class="p">(</span><span class="mi">2</span><span class="p">).</span><span class="n">id</span><span class="p">;</span><span class="w">      </span><span class="c">% 返回 &#39;S67890&#39;</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c">% 创建一个 1x2 的结构体数组</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">students</span><span class="p">(</span><span class="mi">1</span><span class="p">).</span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#39;Jane Smith&#39;</span><span class="p">;</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">students</span><span class="p">(</span><span class="mi">1</span><span class="p">).</span><span class="n">id</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#39;S12345&#39;</span><span class="p">;</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">students</span><span class="p">(</span><span class="mi">2</span><span class="p">).</span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#39;Peter Jones&#39;</span><span class="p">;</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">students</span><span class="p">(</span><span class="mi">2</span><span class="p">).</span><span class="n">id</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#39;S67890&#39;</span><span class="p">;</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="c">% 访问</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="n">all_names</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span><span class="n">students</span><span class="p">.</span><span class="n">name</span><span class="p">}</span><span class="w">     </span><span class="c">% 返回一个元胞数组 {&#39;Jane Smith&#39;, &#39;Peter Jones&#39;}</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="n">peter_id</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">students</span><span class="p">(</span><span class="mi">2</span><span class="p">).</span><span class="n">id</span><span class="p">;</span><span class="w">      </span><span class="c">% 返回 &#39;S67890&#39;</span>
+</code></pre></div>
 <p><strong>2.3 常用函数</strong></p>
 <ul>
 <li><code>fieldnames(S)</code>: 返回一个包含所有字段名的元胞数组。</li>
@@ -7012,86 +6978,55 @@
 <h4 id="table-timetable"><strong>第三章：表格 (Table) 和 时序表 (Timetable)——现代数据分析利器</strong><a class="headerlink" href="#table-timetable" title="Permanent link">&para;</a></h4>
 <p><code>Table</code> 是 MATLAB R2013b 引入的，是进行列式数据分析的黄金标准。它像一个电子表格，每列可以有不同的数据类型，但必须有相同的行数。<code>Timetable</code> 是 <code>Table</code> 的一种特殊形式，其行由时间戳索引。</p>
 <p><strong>3.1 创建 Table</strong></p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Matlab</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-6-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-6-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-6-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-6-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-6-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-6-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-6-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-6-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-6-10">10</a></span>
-<span class="normal"><a href="#__codelineno-6-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="c">% 从独立变量创建</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2"></a><span class="n">Name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span><span class="s">&#39;John&#39;</span><span class="p">;</span><span class="w"> </span><span class="s">&#39;Mary&#39;</span><span class="p">;</span><span class="w"> </span><span class="s">&#39;Peter&#39;</span><span class="p">};</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="n">Age</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mi">38</span><span class="p">;</span><span class="w"> </span><span class="mi">29</span><span class="p">;</span><span class="w"> </span><span class="mi">42</span><span class="p">];</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4"></a><span class="n">Smoker</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="nb">true</span><span class="p">;</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span><span class="w"> </span><span class="nb">true</span><span class="p">];</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5"></a><span class="n">BloodPressure</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mi">124</span><span class="w"> </span><span class="mi">93</span><span class="p">;</span><span class="w"> </span><span class="n">109</span><span class="w"> </span><span class="s">77</span><span class="p">;</span><span class="w"> </span><span class="n">125</span><span class="w"> </span><span class="s">83]</span><span class="p">;</span><span class="w"> </span><span class="c">% Nx2 数组</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6"></a>
-<a id="__codelineno-6-7" name="__codelineno-6-7"></a><span class="n">T</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">table</span><span class="p">(</span><span class="n">Name</span><span class="p">,</span><span class="w"> </span><span class="n">Age</span><span class="p">,</span><span class="w"> </span><span class="n">Smoker</span><span class="p">,</span><span class="w"> </span><span class="n">BloodPressure</span><span class="p">);</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8"></a>
-<a id="__codelineno-6-9" name="__codelineno-6-9"></a><span class="c">% 为变量命名</span>
-<a id="__codelineno-6-10" name="__codelineno-6-10"></a><span class="n">T</span><span class="p">.</span><span class="n">Properties</span><span class="p">.</span><span class="n">VariableNames</span><span class="w"> </span><span class="c">% 查看变量名</span>
-<a id="__codelineno-6-11" name="__codelineno-6-11"></a><span class="n">T</span><span class="p">.</span><span class="n">Properties</span><span class="p">.</span><span class="n">VariableNames</span><span class="p">{</span><span class="mi">4</span><span class="p">}</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#39;BP_Systolic_Diastolic&#39;</span><span class="p">;</span><span class="w"> </span><span class="c">% 重命名</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c">% 从独立变量创建</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">Name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span><span class="s">&#39;John&#39;</span><span class="p">;</span><span class="w"> </span><span class="s">&#39;Mary&#39;</span><span class="p">;</span><span class="w"> </span><span class="s">&#39;Peter&#39;</span><span class="p">};</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">Age</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mi">38</span><span class="p">;</span><span class="w"> </span><span class="mi">29</span><span class="p">;</span><span class="w"> </span><span class="mi">42</span><span class="p">];</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">Smoker</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="nb">true</span><span class="p">;</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span><span class="w"> </span><span class="nb">true</span><span class="p">];</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">BloodPressure</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mi">124</span><span class="w"> </span><span class="mi">93</span><span class="p">;</span><span class="w"> </span><span class="n">109</span><span class="w"> </span><span class="s">77</span><span class="p">;</span><span class="w"> </span><span class="n">125</span><span class="w"> </span><span class="s">83]</span><span class="p">;</span><span class="w"> </span><span class="c">% Nx2 数组</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="n">T</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">table</span><span class="p">(</span><span class="n">Name</span><span class="p">,</span><span class="w"> </span><span class="n">Age</span><span class="p">,</span><span class="w"> </span><span class="n">Smoker</span><span class="p">,</span><span class="w"> </span><span class="n">BloodPressure</span><span class="p">);</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="c">% 为变量命名</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="n">T</span><span class="p">.</span><span class="n">Properties</span><span class="p">.</span><span class="n">VariableNames</span><span class="w"> </span><span class="c">% 查看变量名</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="n">T</span><span class="p">.</span><span class="n">Properties</span><span class="p">.</span><span class="n">VariableNames</span><span class="p">{</span><span class="mi">4</span><span class="p">}</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#39;BP_Systolic_Diastolic&#39;</span><span class="p">;</span><span class="w"> </span><span class="c">% 重命名</span>
+</code></pre></div>
 <p><strong>3.2 访问与索引</strong></p>
 <p><code>Table</code> 提供了极其灵活的索引方式。</p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Matlab</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-7-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-7-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-7-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-7-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-7-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-7-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-7-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-7-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-7-10">10</a></span>
-<span class="normal"><a href="#__codelineno-7-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="c">% 使用点(.)表示法访问列 (返回该列的数据)</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2"></a><span class="n">ages</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">T</span><span class="p">.</span><span class="n">Age</span><span class="p">;</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3"></a>
-<a id="__codelineno-7-4" name="__codelineno-7-4"></a><span class="c">% 使用花括号{}访问列 (同样返回数据)</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5"></a><span class="n">names</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">T</span><span class="p">{:,</span><span class="w"> </span><span class="s">&#39;Name&#39;</span><span class="p">};</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6"></a>
-<a id="__codelineno-7-7" name="__codelineno-7-7"></a><span class="c">% 使用圆括号()索引 (返回一个子 Table)</span>
-<a id="__codelineno-7-8" name="__codelineno-7-8"></a><span class="n">sub_T</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">T</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="s">&#39;Name&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;Age&#39;</span><span class="p">});</span>
-<a id="__codelineno-7-9" name="__codelineno-7-9"></a>
-<a id="__codelineno-7-10" name="__codelineno-7-10"></a><span class="c">% 逻辑索引</span>
-<a id="__codelineno-7-11" name="__codelineno-7-11"></a><span class="n">non_smokers_table</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">T</span><span class="p">(</span><span class="n">T</span><span class="p">.</span><span class="n">Smoker</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="p">:);</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c">% 使用点(.)表示法访问列 (返回该列的数据)</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">ages</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">T</span><span class="p">.</span><span class="n">Age</span><span class="p">;</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="c">% 使用花括号{}访问列 (同样返回数据)</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">names</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">T</span><span class="p">{:,</span><span class="w"> </span><span class="s">&#39;Name&#39;</span><span class="p">};</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="c">% 使用圆括号()索引 (返回一个子 Table)</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="n">sub_T</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">T</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="s">&#39;Name&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;Age&#39;</span><span class="p">});</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="c">% 逻辑索引</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="n">non_smokers_table</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">T</span><span class="p">(</span><span class="n">T</span><span class="p">.</span><span class="n">Smoker</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="p">:);</span>
+</code></pre></div>
 <p><strong>3.3 表格操作</strong></p>
 <ul>
 <li><code>join</code>: 合并两个有共同键的表格。</li>
 <li><code>sortrows</code>: 按一列或多列排序。</li>
 <li><code>groupsummary</code>: 分组聚合，极其强大。</li>
 </ul>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Matlab</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1">1</a></span>
-<span class="normal"><a href="#__codelineno-8-2">2</a></span>
-<span class="normal"><a href="#__codelineno-8-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="c">% 示例: 按吸烟状况计算平均年龄</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2"></a><span class="n">stats</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">groupsummary</span><span class="p">(</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;Smoker&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;mean&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;Age&#39;</span><span class="p">);</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3"></a><span class="c">% stats 将是一个新表，显示吸烟者和非吸烟者的平均年龄</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c">% 示例: 按吸烟状况计算平均年龄</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">stats</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">groupsummary</span><span class="p">(</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;Smoker&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;mean&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;Age&#39;</span><span class="p">);</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c">% stats 将是一个新表，显示吸烟者和非吸烟者的平均年龄</span>
+</code></pre></div>
 <p><strong>3.4 Timetable</strong></p>
 <p><code>Timetable</code> 专为时间序列数据设计，自动对齐数据。</p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Matlab</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-9-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-9-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-9-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-9-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-9-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-9-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-9-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-9-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-9-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a><span class="n">Time</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">datetime</span><span class="p">(</span><span class="mi">2023</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">hours</span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="mi">2</span><span class="p">)</span><span class="o">&#39;</span><span class="p">;</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2"></a><span class="n">Temp</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mf">25.1</span><span class="p">;</span><span class="w"> </span><span class="mf">25.3</span><span class="p">;</span><span class="w"> </span><span class="mf">25.0</span><span class="p">];</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3"></a><span class="n">Humidity</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mi">60</span><span class="p">;</span><span class="w"> </span><span class="mi">62</span><span class="p">;</span><span class="w"> </span><span class="mi">61</span><span class="p">];</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4"></a><span class="n">TT</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">timetable</span><span class="p">(</span><span class="n">Time</span><span class="p">,</span><span class="w"> </span><span class="n">Temp</span><span class="p">,</span><span class="w"> </span><span class="n">Humidity</span><span class="p">);</span>
-<a id="__codelineno-9-5" name="__codelineno-9-5"></a>
-<a id="__codelineno-9-6" name="__codelineno-9-6"></a><span class="c">% 选择特定时间范围</span>
-<a id="__codelineno-9-7" name="__codelineno-9-7"></a><span class="n">TT_morning</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">TT</span><span class="p">(</span><span class="nb">timerange</span><span class="p">(</span><span class="s">&#39;00:00&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;01:30&#39;</span><span class="p">),</span><span class="w"> </span><span class="p">:);</span>
-<a id="__codelineno-9-8" name="__codelineno-9-8"></a>
-<a id="__codelineno-9-9" name="__codelineno-9-9"></a><span class="c">% 重新采样数据 (例如，从小时数据到30分钟数据，并进行线性插值)</span>
-<a id="__codelineno-9-10" name="__codelineno-9-10"></a><span class="n">TT_resampled</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">retime</span><span class="p">(</span><span class="n">TT</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;regular&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;linear&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;TimeStep&#39;</span><span class="p">,</span><span class="w"> </span><span class="nb">minutes</span><span class="p">(</span><span class="mi">30</span><span class="p">));</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">Time</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">datetime</span><span class="p">(</span><span class="mi">2023</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">hours</span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="mi">2</span><span class="p">)</span><span class="o">&#39;</span><span class="p">;</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">Temp</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mf">25.1</span><span class="p">;</span><span class="w"> </span><span class="mf">25.3</span><span class="p">;</span><span class="w"> </span><span class="mf">25.0</span><span class="p">];</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">Humidity</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mi">60</span><span class="p">;</span><span class="w"> </span><span class="mi">62</span><span class="p">;</span><span class="w"> </span><span class="mi">61</span><span class="p">];</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="n">TT</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">timetable</span><span class="p">(</span><span class="n">Time</span><span class="p">,</span><span class="w"> </span><span class="n">Temp</span><span class="p">,</span><span class="w"> </span><span class="n">Humidity</span><span class="p">);</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="c">% 选择特定时间范围</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="n">TT_morning</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">TT</span><span class="p">(</span><span class="nb">timerange</span><span class="p">(</span><span class="s">&#39;00:00&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;01:30&#39;</span><span class="p">),</span><span class="w"> </span><span class="p">:);</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="c">% 重新采样数据 (例如，从小时数据到30分钟数据，并进行线性插值)</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="n">TT_resampled</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">retime</span><span class="p">(</span><span class="n">TT</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;regular&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;linear&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;TimeStep&#39;</span><span class="p">,</span><span class="w"> </span><span class="nb">minutes</span><span class="p">(</span><span class="mi">30</span><span class="p">));</span>
+</code></pre></div>
 <hr />
 <h3 id="_3"><strong>第二部分：高级编程范式</strong><a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <h4 id="_4"><strong>第五章：函数式编程思想</strong><a class="headerlink" href="#_4" title="Permanent link">&para;</a></h4>
@@ -7102,301 +7037,164 @@
 <li><code>cellfun</code>: 对<strong>元胞数组</strong>的每个元素应用函数。</li>
 <li><code>structfun</code>: 对<strong>结构体</strong>的每个字段应用函数。</li>
 </ul>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Matlab</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-10-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-10-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-10-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-10-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-10-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-10-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-10-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-10-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-10-10">10</a></span>
-<span class="normal"><a href="#__codelineno-10-11">11</a></span>
-<span class="normal"><a href="#__codelineno-10-12">12</a></span>
-<span class="normal"><a href="#__codelineno-10-13">13</a></span>
-<span class="normal"><a href="#__codelineno-10-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="c">% arrayfun 示例: 计算一个数组中每个元素的 sin(x)/x</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2"></a><span class="n">x</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="mi">5</span><span class="p">;</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3"></a><span class="c">% 避免循环:</span>
-<a id="__codelineno-10-4" name="__codelineno-10-4"></a><span class="c">% y = zeros(size(x));</span>
-<a id="__codelineno-10-5" name="__codelineno-10-5"></a><span class="c">% for i = 1:length(x)</span>
-<a id="__codelineno-10-6" name="__codelineno-10-6"></a><span class="c">%     y(i) = sin(x(i))/x(i);</span>
-<a id="__codelineno-10-7" name="__codelineno-10-7"></a><span class="c">% end</span>
-<a id="__codelineno-10-8" name="__codelineno-10-8"></a><span class="c">% 使用 arrayfun:</span>
-<a id="__codelineno-10-9" name="__codelineno-10-9"></a><span class="n">my_func</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">@(</span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="nb">sin</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="o">/</span><span class="n">t</span><span class="p">;</span>
-<a id="__codelineno-10-10" name="__codelineno-10-10"></a><span class="n">y</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">arrayfun</span><span class="p">(</span><span class="n">my_func</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span>
-<a id="__codelineno-10-11" name="__codelineno-10-11"></a>
-<a id="__codelineno-10-12" name="__codelineno-10-12"></a><span class="c">% cellfun 示例: 获取一个元胞数组中每个字符串的长度</span>
-<a id="__codelineno-10-13" name="__codelineno-10-13"></a><span class="n">C</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span><span class="s">&#39;apple&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;banana&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;kiwi&#39;</span><span class="p">};</span>
-<a id="__codelineno-10-14" name="__codelineno-10-14"></a><span class="n">lengths</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">cellfun</span><span class="p">(@</span><span class="nb">length</span><span class="p">,</span><span class="w"> </span><span class="n">C</span><span class="p">);</span><span class="w"> </span><span class="c">% lengths = [5, 6, 4]</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c">% arrayfun 示例: 计算一个数组中每个元素的 sin(x)/x</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">x</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="mi">5</span><span class="p">;</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="c">% 避免循环:</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="c">% y = zeros(size(x));</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="c">% for i = 1:length(x)</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="c">%     y(i) = sin(x(i))/x(i);</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="c">% end</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="c">% 使用 arrayfun:</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="n">my_func</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">@(</span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="nb">sin</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="o">/</span><span class="n">t</span><span class="p">;</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="n">y</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">arrayfun</span><span class="p">(</span><span class="n">my_func</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="c">% cellfun 示例: 获取一个元胞数组中每个字符串的长度</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="n">C</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span><span class="s">&#39;apple&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;banana&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;kiwi&#39;</span><span class="p">};</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="n">lengths</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">cellfun</span><span class="p">(@</span><span class="nb">length</span><span class="p">,</span><span class="w"> </span><span class="n">C</span><span class="p">);</span><span class="w"> </span><span class="c">% lengths = [5, 6, 4]</span>
+</code></pre></div>
 <p><strong>5.2 函数句柄的深入应用</strong></p>
 <p>函数句柄 (<code>@</code>) 不仅可以创建匿名函数，还可以指向任何已有的函数，使其可以像变量一样被传递。</p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Matlab</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-11-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-11-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-11-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-11-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-11-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-11-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-11-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-11-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-11-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1"></a><span class="k">function</span><span class="w"> </span><span class="nf">plotter</span><span class="p">(</span>plot_func, data<span class="p">)</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2"></a><span class="w">    </span><span class="c">% 此函数接受另一个函数作为输入</span>
-<a id="__codelineno-11-3" name="__codelineno-11-3"></a><span class="w">    </span><span class="nb">figure</span><span class="p">;</span>
-<a id="__codelineno-11-4" name="__codelineno-11-4"></a><span class="w">    </span><span class="n">plot_func</span><span class="p">(</span><span class="n">data</span><span class="p">);</span>
-<a id="__codelineno-11-5" name="__codelineno-11-5"></a><span class="w">    </span><span class="nb">title</span><span class="p">([</span><span class="s">&#39;Plot using &#39;</span><span class="p">,</span><span class="w"> </span><span class="nb">func2str</span><span class="p">(</span><span class="n">plot_func</span><span class="p">)]);</span>
-<a id="__codelineno-11-6" name="__codelineno-11-6"></a><span class="k">end</span>
-<a id="__codelineno-11-7" name="__codelineno-11-7"></a>
-<a id="__codelineno-11-8" name="__codelineno-11-8"></a><span class="n">x</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="mi">10</span><span class="p">;</span>
-<a id="__codelineno-11-9" name="__codelineno-11-9"></a><span class="n">plotter</span><span class="p">(@</span><span class="nb">bar</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span><span class="w">   </span><span class="c">% 传递 bar 函数</span>
-<a id="__codelineno-11-10" name="__codelineno-11-10"></a><span class="n">plotter</span><span class="p">(@</span><span class="nb">stem</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span><span class="w">  </span><span class="c">% 传递 stem 函数</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">function</span><span class="w"> </span><span class="nf">plotter</span><span class="p">(</span>plot_func, data<span class="p">)</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="c">% 此函数接受另一个函数作为输入</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="nb">figure</span><span class="p">;</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">    </span><span class="n">plot_func</span><span class="p">(</span><span class="n">data</span><span class="p">);</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">    </span><span class="nb">title</span><span class="p">([</span><span class="s">&#39;Plot using &#39;</span><span class="p">,</span><span class="w"> </span><span class="nb">func2str</span><span class="p">(</span><span class="n">plot_func</span><span class="p">)]);</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="k">end</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="n">x</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="mi">10</span><span class="p">;</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="n">plotter</span><span class="p">(@</span><span class="nb">bar</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span><span class="w">   </span><span class="c">% 传递 bar 函数</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="n">plotter</span><span class="p">(@</span><span class="nb">stem</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span><span class="w">  </span><span class="c">% 传递 stem 函数</span>
+</code></pre></div>
 <h4 id="oop"><strong>第六章：面向对象编程 (OOP)</strong><a class="headerlink" href="#oop" title="Permanent link">&para;</a></h4>
 <p>当您的项目变得复杂，包含多种相互作用的“对象”（如模拟中的车辆、传感器、环境），OOP 可以帮助您组织代码，提高复用性和可维护性。</p>
 <p><strong>6.1 <code>classdef</code>：定义一个类</strong></p>
 <p>一个类是创建对象的蓝图。在 MATLAB 中，类定义在一个 <code>classdef</code> ... <code>end</code> 块中。文件名通常与类名相同。</p>
 <p><strong>文件 <code>BankAccount.m</code>:</strong></p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Matlab</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-12-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-12-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-12-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-12-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-12-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-12-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-12-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-12-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-12-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-12-10">10</a></span>
-<span class="normal"><a href="#__codelineno-12-11">11</a></span>
-<span class="normal"><a href="#__codelineno-12-12">12</a></span>
-<span class="normal"><a href="#__codelineno-12-13">13</a></span>
-<span class="normal"><a href="#__codelineno-12-14">14</a></span>
-<span class="normal"><a href="#__codelineno-12-15">15</a></span>
-<span class="normal"><a href="#__codelineno-12-16">16</a></span>
-<span class="normal"><a href="#__codelineno-12-17">17</a></span>
-<span class="normal"><a href="#__codelineno-12-18">18</a></span>
-<span class="normal"><a href="#__codelineno-12-19">19</a></span>
-<span class="normal"><a href="#__codelineno-12-20">20</a></span>
-<span class="normal"><a href="#__codelineno-12-21">21</a></span>
-<span class="normal"><a href="#__codelineno-12-22">22</a></span>
-<span class="normal"><a href="#__codelineno-12-23">23</a></span>
-<span class="normal"><a href="#__codelineno-12-24">24</a></span>
-<span class="normal"><a href="#__codelineno-12-25">25</a></span>
-<span class="normal"><a href="#__codelineno-12-26">26</a></span>
-<span class="normal"><a href="#__codelineno-12-27">27</a></span>
-<span class="normal"><a href="#__codelineno-12-28">28</a></span>
-<span class="normal"><a href="#__codelineno-12-29">29</a></span>
-<span class="normal"><a href="#__codelineno-12-30">30</a></span>
-<span class="normal"><a href="#__codelineno-12-31">31</a></span>
-<span class="normal"><a href="#__codelineno-12-32">32</a></span>
-<span class="normal"><a href="#__codelineno-12-33">33</a></span>
-<span class="normal"><a href="#__codelineno-12-34">34</a></span>
-<span class="normal"><a href="#__codelineno-12-35">35</a></span>
-<span class="normal"><a href="#__codelineno-12-36">36</a></span>
-<span class="normal"><a href="#__codelineno-12-37">37</a></span>
-<span class="normal"><a href="#__codelineno-12-38">38</a></span>
-<span class="normal"><a href="#__codelineno-12-39">39</a></span>
-<span class="normal"><a href="#__codelineno-12-40">40</a></span>
-<span class="normal"><a href="#__codelineno-12-41">41</a></span>
-<span class="normal"><a href="#__codelineno-12-42">42</a></span>
-<span class="normal"><a href="#__codelineno-12-43">43</a></span>
-<span class="normal"><a href="#__codelineno-12-44">44</a></span>
-<span class="normal"><a href="#__codelineno-12-45">45</a></span>
-<span class="normal"><a href="#__codelineno-12-46">46</a></span>
-<span class="normal"><a href="#__codelineno-12-47">47</a></span>
-<span class="normal"><a href="#__codelineno-12-48">48</a></span>
-<span class="normal"><a href="#__codelineno-12-49">49</a></span>
-<span class="normal"><a href="#__codelineno-12-50">50</a></span>
-<span class="normal"><a href="#__codelineno-12-51">51</a></span>
-<span class="normal"><a href="#__codelineno-12-52">52</a></span>
-<span class="normal"><a href="#__codelineno-12-53">53</a></span>
-<span class="normal"><a href="#__codelineno-12-54">54</a></span>
-<span class="normal"><a href="#__codelineno-12-55">55</a></span>
-<span class="normal"><a href="#__codelineno-12-56">56</a></span>
-<span class="normal"><a href="#__codelineno-12-57">57</a></span>
-<span class="normal"><a href="#__codelineno-12-58">58</a></span>
-<span class="normal"><a href="#__codelineno-12-59">59</a></span>
-<span class="normal"><a href="#__codelineno-12-60">60</a></span>
-<span class="normal"><a href="#__codelineno-12-61">61</a></span>
-<span class="normal"><a href="#__codelineno-12-62">62</a></span>
-<span class="normal"><a href="#__codelineno-12-63">63</a></span>
-<span class="normal"><a href="#__codelineno-12-64">64</a></span>
-<span class="normal"><a href="#__codelineno-12-65">65</a></span>
-<span class="normal"><a href="#__codelineno-12-66">66</a></span>
-<span class="normal"><a href="#__codelineno-12-67">67</a></span>
-<span class="normal"><a href="#__codelineno-12-68">68</a></span>
-<span class="normal"><a href="#__codelineno-12-69">69</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1"></a><span class="k">classdef</span><span class="w"> </span><span class="n">BankAccount</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nb">handle</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2"></a><span class="w">    </span><span class="c">% BankAccount A simple class to represent a bank account.</span>
-<a id="__codelineno-12-3" name="__codelineno-12-3"></a><span class="w">    </span><span class="c">% &lt; handle 表示这是一个句柄类，对象按引用传递，行为更像其他语言的</span>
-<a id="__codelineno-12-4" name="__codelineno-12-4"></a><span class="w">    </span><span class="c">% 对象。如果不写，则是值类，对象按值传递（复制）。</span>
-<a id="__codelineno-12-5" name="__codelineno-12-5"></a>
-<a id="__codelineno-12-6" name="__codelineno-12-6"></a><span class="w">    </span><span class="k">properties</span><span class="w"> </span><span class="p">(</span><span class="nb">Access</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">public</span><span class="p">)</span>
-<a id="__codelineno-12-7" name="__codelineno-12-7"></a><span class="w">        </span><span class="c">% 公共属性，任何地方都可以访问</span>
-<a id="__codelineno-12-8" name="__codelineno-12-8"></a><span class="w">        </span><span class="n">AccountHolder</span>
-<a id="__codelineno-12-9" name="__codelineno-12-9"></a><span class="w">        </span><span class="n">AccountNumber</span>
-<a id="__codelineno-12-10" name="__codelineno-12-10"></a><span class="w">    </span><span class="k">end</span>
-<a id="__codelineno-12-11" name="__codelineno-12-11"></a>
-<a id="__codelineno-12-12" name="__codelineno-12-12"></a><span class="w">    </span><span class="k">properties</span><span class="w"> </span><span class="p">(</span><span class="nb">Access</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">private</span><span class="p">)</span>
-<a id="__codelineno-12-13" name="__codelineno-12-13"></a><span class="w">        </span><span class="c">% 私有属性，只能被本类的方法访问</span>
-<a id="__codelineno-12-14" name="__codelineno-12-14"></a><span class="w">        </span><span class="n">Balance</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<a id="__codelineno-12-15" name="__codelineno-12-15"></a><span class="w">    </span><span class="k">end</span>
-<a id="__codelineno-12-16" name="__codelineno-12-16"></a>
-<a id="__codelineno-12-17" name="__codelineno-12-17"></a><span class="w">    </span><span class="k">properties</span><span class="w"> </span><span class="p">(</span>Constant<span class="p">)</span>
-<a id="__codelineno-12-18" name="__codelineno-12-18"></a><span class="w">        </span><span class="c">% 常量属性</span>
-<a id="__codelineno-12-19" name="__codelineno-12-19"></a><span class="w">        </span><span class="n">BankName</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#39;MATLAB National Bank&#39;</span><span class="p">;</span>
-<a id="__codelineno-12-20" name="__codelineno-12-20"></a><span class="w">    </span><span class="k">end</span>
-<a id="__codelineno-12-21" name="__codelineno-12-21"></a>
-<a id="__codelineno-12-22" name="__codelineno-12-22"></a><span class="w">    </span><span class="k">methods</span>
-<a id="__codelineno-12-23" name="__codelineno-12-23"></a><span class="w">        </span><span class="c">% --- 构造函数 ---</span>
-<a id="__codelineno-12-24" name="__codelineno-12-24"></a><span class="w">        </span><span class="k">function</span><span class="w"> </span>obj<span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">BankAccount</span><span class="p">(</span>holder, number, initialDeposit<span class="p">)</span>
-<a id="__codelineno-12-25" name="__codelineno-12-25"></a><span class="w">            </span><span class="c">% 构造函数名必须与类名相同</span>
-<a id="__codelineno-12-26" name="__codelineno-12-26"></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="nb">nargin</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="c">% 允许创建空对象</span>
-<a id="__codelineno-12-27" name="__codelineno-12-27"></a><span class="w">                </span><span class="n">obj</span><span class="p">.</span><span class="n">AccountHolder</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">holder</span><span class="p">;</span>
-<a id="__codelineno-12-28" name="__codelineno-12-28"></a><span class="w">                </span><span class="n">obj</span><span class="p">.</span><span class="n">AccountNumber</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">number</span><span class="p">;</span>
-<a id="__codelineno-12-29" name="__codelineno-12-29"></a><span class="w">                </span><span class="n">obj</span><span class="p">.</span><span class="n">Balance</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">initialDeposit</span><span class="p">;</span>
-<a id="__codelineno-12-30" name="__codelineno-12-30"></a><span class="w">            </span><span class="k">end</span>
-<a id="__codelineno-12-31" name="__codelineno-12-31"></a><span class="w">        </span><span class="k">end</span>
-<a id="__codelineno-12-32" name="__codelineno-12-32"></a>
-<a id="__codelineno-12-33" name="__codelineno-12-33"></a><span class="w">        </span><span class="c">% --- 公共方法 ---</span>
-<a id="__codelineno-12-34" name="__codelineno-12-34"></a><span class="w">        </span><span class="k">function</span><span class="w"> </span><span class="nf">deposit</span><span class="p">(</span>obj, amount<span class="p">)</span>
-<a id="__codelineno-12-35" name="__codelineno-12-35"></a><span class="w">            </span><span class="c">% 存款</span>
-<a id="__codelineno-12-36" name="__codelineno-12-36"></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="n">amount</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span>
-<a id="__codelineno-12-37" name="__codelineno-12-37"></a><span class="w">                </span><span class="nb">error</span><span class="p">(</span><span class="s">&#39;Deposit amount must be positive.&#39;</span><span class="p">);</span>
-<a id="__codelineno-12-38" name="__codelineno-12-38"></a><span class="w">            </span><span class="k">end</span>
-<a id="__codelineno-12-39" name="__codelineno-12-39"></a><span class="w">            </span><span class="n">obj</span><span class="p">.</span><span class="n">Balance</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">obj</span><span class="p">.</span><span class="n">Balance</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">amount</span><span class="p">;</span>
-<a id="__codelineno-12-40" name="__codelineno-12-40"></a><span class="w">            </span><span class="nb">disp</span><span class="p">([</span><span class="s">&#39;Deposited: $&#39;</span><span class="p">,</span><span class="w"> </span><span class="nb">num2str</span><span class="p">(</span><span class="n">amount</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;. New Balance: $&#39;</span><span class="p">,</span><span class="w"> </span><span class="nb">num2str</span><span class="p">(</span><span class="n">obj</span><span class="p">.</span><span class="n">Balance</span><span class="p">)]);</span>
-<a id="__codelineno-12-41" name="__codelineno-12-41"></a><span class="w">            </span><span class="n">obj</span><span class="p">.</span><span class="n">logTransaction</span><span class="p">(</span><span class="s">&#39;Deposit&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">amount</span><span class="p">);</span>
-<a id="__codelineno-12-42" name="__codelineno-12-42"></a><span class="w">        </span><span class="k">end</span>
-<a id="__codelineno-12-43" name="__codelineno-12-43"></a>
-<a id="__codelineno-12-44" name="__codelineno-12-44"></a><span class="w">        </span><span class="k">function</span><span class="w"> </span><span class="nf">withdraw</span><span class="p">(</span>obj, amount<span class="p">)</span>
-<a id="__codelineno-12-45" name="__codelineno-12-45"></a><span class="w">            </span><span class="c">% 取款</span>
-<a id="__codelineno-12-46" name="__codelineno-12-46"></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="n">amount</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">obj</span><span class="p">.</span><span class="n">Balance</span>
-<a id="__codelineno-12-47" name="__codelineno-12-47"></a><span class="w">                </span><span class="nb">error</span><span class="p">(</span><span class="s">&#39;Insufficient funds.&#39;</span><span class="p">);</span>
-<a id="__codelineno-12-48" name="__codelineno-12-48"></a><span class="w">            </span><span class="k">end</span>
-<a id="__codelineno-12-49" name="__codelineno-12-49"></a><span class="w">            </span><span class="n">obj</span><span class="p">.</span><span class="n">Balance</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">obj</span><span class="p">.</span><span class="n">Balance</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">amount</span><span class="p">;</span>
-<a id="__codelineno-12-50" name="__codelineno-12-50"></a><span class="w">            </span><span class="nb">disp</span><span class="p">([</span><span class="s">&#39;Withdrew: $&#39;</span><span class="p">,</span><span class="w"> </span><span class="nb">num2str</span><span class="p">(</span><span class="n">amount</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;. New Balance: $&#39;</span><span class="p">,</span><span class="w"> </span><span class="nb">num2str</span><span class="p">(</span><span class="n">obj</span><span class="p">.</span><span class="n">Balance</span><span class="p">)]);</span>
-<a id="__codelineno-12-51" name="__codelineno-12-51"></a><span class="w">            </span><span class="n">obj</span><span class="p">.</span><span class="n">logTransaction</span><span class="p">(</span><span class="s">&#39;Withdrawal&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">amount</span><span class="p">);</span>
-<a id="__codelineno-12-52" name="__codelineno-12-52"></a><span class="w">        </span><span class="k">end</span>
-<a id="__codelineno-12-53" name="__codelineno-12-53"></a>
-<a id="__codelineno-12-54" name="__codelineno-12-54"></a><span class="w">        </span><span class="k">function</span><span class="w"> </span><span class="nf">displayBalance</span><span class="p">(</span>obj<span class="p">)</span>
-<a id="__codelineno-12-55" name="__codelineno-12-55"></a><span class="w">            </span><span class="c">% 显示余额</span>
-<a id="__codelineno-12-56" name="__codelineno-12-56"></a><span class="w">            </span><span class="nb">fprintf</span><span class="p">(</span><span class="s">&#39;Account %s, Holder: %s, Balance: $%.2f\n&#39;</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
-<a id="__codelineno-12-57" name="__codelineno-12-57"></a><span class="w">                </span><span class="n">obj</span><span class="p">.</span><span class="n">AccountNumber</span><span class="p">,</span><span class="w"> </span><span class="n">obj</span><span class="p">.</span><span class="n">AccountHolder</span><span class="p">,</span><span class="w"> </span><span class="n">obj</span><span class="p">.</span><span class="n">Balance</span><span class="p">);</span>
-<a id="__codelineno-12-58" name="__codelineno-12-58"></a><span class="w">        </span><span class="k">end</span>
-<a id="__codelineno-12-59" name="__codelineno-12-59"></a><span class="w">    </span><span class="k">end</span>
-<a id="__codelineno-12-60" name="__codelineno-12-60"></a>
-<a id="__codelineno-12-61" name="__codelineno-12-61"></a><span class="w">    </span><span class="k">methods</span><span class="w"> </span><span class="p">(</span><span class="n">Access</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">private</span><span class="p">)</span>
-<a id="__codelineno-12-62" name="__codelineno-12-62"></a><span class="w">        </span><span class="c">% --- 私有方法 ---</span>
-<a id="__codelineno-12-63" name="__codelineno-12-63"></a><span class="w">        </span><span class="k">function</span><span class="w"> </span><span class="nf">logTransaction</span><span class="p">(</span>obj, type, amount<span class="p">)</span>
-<a id="__codelineno-12-64" name="__codelineno-12-64"></a><span class="w">            </span><span class="c">% 记录交易日志 (内部使用)</span>
-<a id="__codelineno-12-65" name="__codelineno-12-65"></a><span class="w">            </span><span class="nb">fprintf</span><span class="p">(</span><span class="s">&#39;LOG: %s of $%.2f occurred at %s.\n&#39;</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
-<a id="__codelineno-12-66" name="__codelineno-12-66"></a><span class="w">                </span><span class="nb">type</span><span class="p">,</span><span class="w"> </span><span class="n">amount</span><span class="p">,</span><span class="w"> </span><span class="nb">datestr</span><span class="p">(</span><span class="nb">now</span><span class="p">));</span>
-<a id="__codelineno-12-67" name="__codelineno-12-67"></a><span class="w">        </span><span class="k">end</span>
-<a id="__codelineno-12-68" name="__codelineno-12-68"></a><span class="w">    </span><span class="k">end</span>
-<a id="__codelineno-12-69" name="__codelineno-12-69"></a><span class="k">end</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">classdef</span><span class="w"> </span><span class="n">BankAccount</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nb">handle</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="c">% BankAccount A simple class to represent a bank account.</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="c">% &lt; handle 表示这是一个句柄类，对象按引用传递，行为更像其他语言的</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span><span class="c">% 对象。如果不写，则是值类，对象按值传递（复制）。</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">    </span><span class="k">properties</span><span class="w"> </span><span class="p">(</span><span class="nb">Access</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">public</span><span class="p">)</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">        </span><span class="c">% 公共属性，任何地方都可以访问</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">        </span><span class="n">AccountHolder</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="w">        </span><span class="n">AccountNumber</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="w">    </span><span class="k">end</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="w">    </span><span class="k">properties</span><span class="w"> </span><span class="p">(</span><span class="nb">Access</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">private</span><span class="p">)</span>
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="w">        </span><span class="c">% 私有属性，只能被本类的方法访问</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="w">        </span><span class="n">Balance</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="w">    </span><span class="k">end</span>
+<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a>
+<a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a><span class="w">    </span><span class="k">properties</span><span class="w"> </span><span class="p">(</span>Constant<span class="p">)</span>
+<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a><span class="w">        </span><span class="c">% 常量属性</span>
+<a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a><span class="w">        </span><span class="n">BankName</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#39;MATLAB National Bank&#39;</span><span class="p">;</span>
+<a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a><span class="w">    </span><span class="k">end</span>
+<a id="__codelineno-12-21" name="__codelineno-12-21" href="#__codelineno-12-21"></a>
+<a id="__codelineno-12-22" name="__codelineno-12-22" href="#__codelineno-12-22"></a><span class="w">    </span><span class="k">methods</span>
+<a id="__codelineno-12-23" name="__codelineno-12-23" href="#__codelineno-12-23"></a><span class="w">        </span><span class="c">% --- 构造函数 ---</span>
+<a id="__codelineno-12-24" name="__codelineno-12-24" href="#__codelineno-12-24"></a><span class="w">        </span><span class="k">function</span><span class="w"> </span>obj<span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">BankAccount</span><span class="p">(</span>holder, number, initialDeposit<span class="p">)</span>
+<a id="__codelineno-12-25" name="__codelineno-12-25" href="#__codelineno-12-25"></a><span class="w">            </span><span class="c">% 构造函数名必须与类名相同</span>
+<a id="__codelineno-12-26" name="__codelineno-12-26" href="#__codelineno-12-26"></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="nb">nargin</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="c">% 允许创建空对象</span>
+<a id="__codelineno-12-27" name="__codelineno-12-27" href="#__codelineno-12-27"></a><span class="w">                </span><span class="n">obj</span><span class="p">.</span><span class="n">AccountHolder</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">holder</span><span class="p">;</span>
+<a id="__codelineno-12-28" name="__codelineno-12-28" href="#__codelineno-12-28"></a><span class="w">                </span><span class="n">obj</span><span class="p">.</span><span class="n">AccountNumber</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">number</span><span class="p">;</span>
+<a id="__codelineno-12-29" name="__codelineno-12-29" href="#__codelineno-12-29"></a><span class="w">                </span><span class="n">obj</span><span class="p">.</span><span class="n">Balance</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">initialDeposit</span><span class="p">;</span>
+<a id="__codelineno-12-30" name="__codelineno-12-30" href="#__codelineno-12-30"></a><span class="w">            </span><span class="k">end</span>
+<a id="__codelineno-12-31" name="__codelineno-12-31" href="#__codelineno-12-31"></a><span class="w">        </span><span class="k">end</span>
+<a id="__codelineno-12-32" name="__codelineno-12-32" href="#__codelineno-12-32"></a>
+<a id="__codelineno-12-33" name="__codelineno-12-33" href="#__codelineno-12-33"></a><span class="w">        </span><span class="c">% --- 公共方法 ---</span>
+<a id="__codelineno-12-34" name="__codelineno-12-34" href="#__codelineno-12-34"></a><span class="w">        </span><span class="k">function</span><span class="w"> </span><span class="nf">deposit</span><span class="p">(</span>obj, amount<span class="p">)</span>
+<a id="__codelineno-12-35" name="__codelineno-12-35" href="#__codelineno-12-35"></a><span class="w">            </span><span class="c">% 存款</span>
+<a id="__codelineno-12-36" name="__codelineno-12-36" href="#__codelineno-12-36"></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="n">amount</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span>
+<a id="__codelineno-12-37" name="__codelineno-12-37" href="#__codelineno-12-37"></a><span class="w">                </span><span class="nb">error</span><span class="p">(</span><span class="s">&#39;Deposit amount must be positive.&#39;</span><span class="p">);</span>
+<a id="__codelineno-12-38" name="__codelineno-12-38" href="#__codelineno-12-38"></a><span class="w">            </span><span class="k">end</span>
+<a id="__codelineno-12-39" name="__codelineno-12-39" href="#__codelineno-12-39"></a><span class="w">            </span><span class="n">obj</span><span class="p">.</span><span class="n">Balance</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">obj</span><span class="p">.</span><span class="n">Balance</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">amount</span><span class="p">;</span>
+<a id="__codelineno-12-40" name="__codelineno-12-40" href="#__codelineno-12-40"></a><span class="w">            </span><span class="nb">disp</span><span class="p">([</span><span class="s">&#39;Deposited: $&#39;</span><span class="p">,</span><span class="w"> </span><span class="nb">num2str</span><span class="p">(</span><span class="n">amount</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;. New Balance: $&#39;</span><span class="p">,</span><span class="w"> </span><span class="nb">num2str</span><span class="p">(</span><span class="n">obj</span><span class="p">.</span><span class="n">Balance</span><span class="p">)]);</span>
+<a id="__codelineno-12-41" name="__codelineno-12-41" href="#__codelineno-12-41"></a><span class="w">            </span><span class="n">obj</span><span class="p">.</span><span class="n">logTransaction</span><span class="p">(</span><span class="s">&#39;Deposit&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">amount</span><span class="p">);</span>
+<a id="__codelineno-12-42" name="__codelineno-12-42" href="#__codelineno-12-42"></a><span class="w">        </span><span class="k">end</span>
+<a id="__codelineno-12-43" name="__codelineno-12-43" href="#__codelineno-12-43"></a>
+<a id="__codelineno-12-44" name="__codelineno-12-44" href="#__codelineno-12-44"></a><span class="w">        </span><span class="k">function</span><span class="w"> </span><span class="nf">withdraw</span><span class="p">(</span>obj, amount<span class="p">)</span>
+<a id="__codelineno-12-45" name="__codelineno-12-45" href="#__codelineno-12-45"></a><span class="w">            </span><span class="c">% 取款</span>
+<a id="__codelineno-12-46" name="__codelineno-12-46" href="#__codelineno-12-46"></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="n">amount</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">obj</span><span class="p">.</span><span class="n">Balance</span>
+<a id="__codelineno-12-47" name="__codelineno-12-47" href="#__codelineno-12-47"></a><span class="w">                </span><span class="nb">error</span><span class="p">(</span><span class="s">&#39;Insufficient funds.&#39;</span><span class="p">);</span>
+<a id="__codelineno-12-48" name="__codelineno-12-48" href="#__codelineno-12-48"></a><span class="w">            </span><span class="k">end</span>
+<a id="__codelineno-12-49" name="__codelineno-12-49" href="#__codelineno-12-49"></a><span class="w">            </span><span class="n">obj</span><span class="p">.</span><span class="n">Balance</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">obj</span><span class="p">.</span><span class="n">Balance</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">amount</span><span class="p">;</span>
+<a id="__codelineno-12-50" name="__codelineno-12-50" href="#__codelineno-12-50"></a><span class="w">            </span><span class="nb">disp</span><span class="p">([</span><span class="s">&#39;Withdrew: $&#39;</span><span class="p">,</span><span class="w"> </span><span class="nb">num2str</span><span class="p">(</span><span class="n">amount</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;. New Balance: $&#39;</span><span class="p">,</span><span class="w"> </span><span class="nb">num2str</span><span class="p">(</span><span class="n">obj</span><span class="p">.</span><span class="n">Balance</span><span class="p">)]);</span>
+<a id="__codelineno-12-51" name="__codelineno-12-51" href="#__codelineno-12-51"></a><span class="w">            </span><span class="n">obj</span><span class="p">.</span><span class="n">logTransaction</span><span class="p">(</span><span class="s">&#39;Withdrawal&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">amount</span><span class="p">);</span>
+<a id="__codelineno-12-52" name="__codelineno-12-52" href="#__codelineno-12-52"></a><span class="w">        </span><span class="k">end</span>
+<a id="__codelineno-12-53" name="__codelineno-12-53" href="#__codelineno-12-53"></a>
+<a id="__codelineno-12-54" name="__codelineno-12-54" href="#__codelineno-12-54"></a><span class="w">        </span><span class="k">function</span><span class="w"> </span><span class="nf">displayBalance</span><span class="p">(</span>obj<span class="p">)</span>
+<a id="__codelineno-12-55" name="__codelineno-12-55" href="#__codelineno-12-55"></a><span class="w">            </span><span class="c">% 显示余额</span>
+<a id="__codelineno-12-56" name="__codelineno-12-56" href="#__codelineno-12-56"></a><span class="w">            </span><span class="nb">fprintf</span><span class="p">(</span><span class="s">&#39;Account %s, Holder: %s, Balance: $%.2f\n&#39;</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<a id="__codelineno-12-57" name="__codelineno-12-57" href="#__codelineno-12-57"></a><span class="w">                </span><span class="n">obj</span><span class="p">.</span><span class="n">AccountNumber</span><span class="p">,</span><span class="w"> </span><span class="n">obj</span><span class="p">.</span><span class="n">AccountHolder</span><span class="p">,</span><span class="w"> </span><span class="n">obj</span><span class="p">.</span><span class="n">Balance</span><span class="p">);</span>
+<a id="__codelineno-12-58" name="__codelineno-12-58" href="#__codelineno-12-58"></a><span class="w">        </span><span class="k">end</span>
+<a id="__codelineno-12-59" name="__codelineno-12-59" href="#__codelineno-12-59"></a><span class="w">    </span><span class="k">end</span>
+<a id="__codelineno-12-60" name="__codelineno-12-60" href="#__codelineno-12-60"></a>
+<a id="__codelineno-12-61" name="__codelineno-12-61" href="#__codelineno-12-61"></a><span class="w">    </span><span class="k">methods</span><span class="w"> </span><span class="p">(</span><span class="n">Access</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">private</span><span class="p">)</span>
+<a id="__codelineno-12-62" name="__codelineno-12-62" href="#__codelineno-12-62"></a><span class="w">        </span><span class="c">% --- 私有方法 ---</span>
+<a id="__codelineno-12-63" name="__codelineno-12-63" href="#__codelineno-12-63"></a><span class="w">        </span><span class="k">function</span><span class="w"> </span><span class="nf">logTransaction</span><span class="p">(</span>obj, type, amount<span class="p">)</span>
+<a id="__codelineno-12-64" name="__codelineno-12-64" href="#__codelineno-12-64"></a><span class="w">            </span><span class="c">% 记录交易日志 (内部使用)</span>
+<a id="__codelineno-12-65" name="__codelineno-12-65" href="#__codelineno-12-65"></a><span class="w">            </span><span class="nb">fprintf</span><span class="p">(</span><span class="s">&#39;LOG: %s of $%.2f occurred at %s.\n&#39;</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<a id="__codelineno-12-66" name="__codelineno-12-66" href="#__codelineno-12-66"></a><span class="w">                </span><span class="nb">type</span><span class="p">,</span><span class="w"> </span><span class="n">amount</span><span class="p">,</span><span class="w"> </span><span class="nb">datestr</span><span class="p">(</span><span class="nb">now</span><span class="p">));</span>
+<a id="__codelineno-12-67" name="__codelineno-12-67" href="#__codelineno-12-67"></a><span class="w">        </span><span class="k">end</span>
+<a id="__codelineno-12-68" name="__codelineno-12-68" href="#__codelineno-12-68"></a><span class="w">    </span><span class="k">end</span>
+<a id="__codelineno-12-69" name="__codelineno-12-69" href="#__codelineno-12-69"></a><span class="k">end</span>
+</code></pre></div>
 <p><strong>6.2 使用类</strong></p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Matlab</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-13-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-13-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-13-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-13-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-13-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-13-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-13-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-13-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-13-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-13-10">10</a></span>
-<span class="normal"><a href="#__codelineno-13-11">11</a></span>
-<span class="normal"><a href="#__codelineno-13-12">12</a></span>
-<span class="normal"><a href="#__codelineno-13-13">13</a></span>
-<span class="normal"><a href="#__codelineno-13-14">14</a></span>
-<span class="normal"><a href="#__codelineno-13-15">15</a></span>
-<span class="normal"><a href="#__codelineno-13-16">16</a></span>
-<span class="normal"><a href="#__codelineno-13-17">17</a></span>
-<span class="normal"><a href="#__codelineno-13-18">18</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1"></a><span class="c">% 创建一个 BankAccount 对象 (实例)</span>
-<a id="__codelineno-13-2" name="__codelineno-13-2"></a><span class="n">myAccount</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">BankAccount</span><span class="p">(</span><span class="s">&#39;John Doe&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;123-456&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">500</span><span class="p">);</span>
-<a id="__codelineno-13-3" name="__codelineno-13-3"></a>
-<a id="__codelineno-13-4" name="__codelineno-13-4"></a><span class="c">% 调用公共方法</span>
-<a id="__codelineno-13-5" name="__codelineno-13-5"></a><span class="n">myAccount</span><span class="p">.</span><span class="n">displayBalance</span><span class="p">();</span>
-<a id="__codelineno-13-6" name="__codelineno-13-6"></a><span class="n">myAccount</span><span class="p">.</span><span class="n">deposit</span><span class="p">(</span><span class="mi">200</span><span class="p">);</span>
-<a id="__codelineno-13-7" name="__codelineno-13-7"></a><span class="n">myAccount</span><span class="p">.</span><span class="n">withdraw</span><span class="p">(</span><span class="mi">50</span><span class="p">);</span>
-<a id="__codelineno-13-8" name="__codelineno-13-8"></a><span class="n">myAccount</span><span class="p">.</span><span class="n">displayBalance</span><span class="p">();</span>
-<a id="__codelineno-13-9" name="__codelineno-13-9"></a>
-<a id="__codelineno-13-10" name="__codelineno-13-10"></a><span class="c">% 访问公共属性</span>
-<a id="__codelineno-13-11" name="__codelineno-13-11"></a><span class="nb">disp</span><span class="p">(</span><span class="n">myAccount</span><span class="p">.</span><span class="n">AccountHolder</span><span class="p">);</span>
-<a id="__codelineno-13-12" name="__codelineno-13-12"></a><span class="nb">disp</span><span class="p">(</span><span class="n">BankAccount</span><span class="p">.</span><span class="n">BankName</span><span class="p">);</span><span class="w"> </span><span class="c">% 访问常量属性</span>
-<a id="__codelineno-13-13" name="__codelineno-13-13"></a>
-<a id="__codelineno-13-14" name="__codelineno-13-14"></a><span class="c">% 下面这行会报错，因为 Balance 是私有属性</span>
-<a id="__codelineno-13-15" name="__codelineno-13-15"></a><span class="c">% myAccount.Balance = 1000000; </span>
-<a id="__codelineno-13-16" name="__codelineno-13-16"></a>
-<a id="__codelineno-13-17" name="__codelineno-13-17"></a><span class="c">% 下面这行也会报错，因为 logTransaction 是私有方法</span>
-<a id="__codelineno-13-18" name="__codelineno-13-18"></a><span class="c">% myAccount.logTransaction(&#39;Manual Edit&#39;, 0);</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c">% 创建一个 BankAccount 对象 (实例)</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="n">myAccount</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">BankAccount</span><span class="p">(</span><span class="s">&#39;John Doe&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;123-456&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">500</span><span class="p">);</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="c">% 调用公共方法</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="n">myAccount</span><span class="p">.</span><span class="n">displayBalance</span><span class="p">();</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="n">myAccount</span><span class="p">.</span><span class="n">deposit</span><span class="p">(</span><span class="mi">200</span><span class="p">);</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="n">myAccount</span><span class="p">.</span><span class="n">withdraw</span><span class="p">(</span><span class="mi">50</span><span class="p">);</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="n">myAccount</span><span class="p">.</span><span class="n">displayBalance</span><span class="p">();</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="c">% 访问公共属性</span>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="nb">disp</span><span class="p">(</span><span class="n">myAccount</span><span class="p">.</span><span class="n">AccountHolder</span><span class="p">);</span>
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="nb">disp</span><span class="p">(</span><span class="n">BankAccount</span><span class="p">.</span><span class="n">BankName</span><span class="p">);</span><span class="w"> </span><span class="c">% 访问常量属性</span>
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="c">% 下面这行会报错，因为 Balance 是私有属性</span>
+<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a><span class="c">% myAccount.Balance = 1000000; </span>
+<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>
+<a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a><span class="c">% 下面这行也会报错，因为 logTransaction 是私有方法</span>
+<a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a><span class="c">% myAccount.logTransaction(&#39;Manual Edit&#39;, 0);</span>
+</code></pre></div>
 <p><strong>6.3 继承</strong></p>
 <p>继承允许您创建一个新类（子类），它继承另一个类（父类）的属性和方法，并可以添加或重写它们。</p>
 <p><strong>文件 <code>SavingsAccount.m</code>:</strong></p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Matlab</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-14-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-14-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-14-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-14-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-14-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-14-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-14-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-14-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-14-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-14-10">10</a></span>
-<span class="normal"><a href="#__codelineno-14-11">11</a></span>
-<span class="normal"><a href="#__codelineno-14-12">12</a></span>
-<span class="normal"><a href="#__codelineno-14-13">13</a></span>
-<span class="normal"><a href="#__codelineno-14-14">14</a></span>
-<span class="normal"><a href="#__codelineno-14-15">15</a></span>
-<span class="normal"><a href="#__codelineno-14-16">16</a></span>
-<span class="normal"><a href="#__codelineno-14-17">17</a></span>
-<span class="normal"><a href="#__codelineno-14-18">18</a></span>
-<span class="normal"><a href="#__codelineno-14-19">19</a></span>
-<span class="normal"><a href="#__codelineno-14-20">20</a></span>
-<span class="normal"><a href="#__codelineno-14-21">21</a></span>
-<span class="normal"><a href="#__codelineno-14-22">22</a></span>
-<span class="normal"><a href="#__codelineno-14-23">23</a></span>
-<span class="normal"><a href="#__codelineno-14-24">24</a></span>
-<span class="normal"><a href="#__codelineno-14-25">25</a></span>
-<span class="normal"><a href="#__codelineno-14-26">26</a></span>
-<span class="normal"><a href="#__codelineno-14-27">27</a></span>
-<span class="normal"><a href="#__codelineno-14-28">28</a></span>
-<span class="normal"><a href="#__codelineno-14-29">29</a></span>
-<span class="normal"><a href="#__codelineno-14-30">30</a></span>
-<span class="normal"><a href="#__codelineno-14-31">31</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1"></a><span class="k">classdef</span><span class="w"> </span><span class="n">SavingsAccount</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">BankAccount</span>
-<a id="__codelineno-14-2" name="__codelineno-14-2"></a><span class="w">    </span><span class="c">% SavingsAccount 继承自 BankAccount</span>
-<a id="__codelineno-14-3" name="__codelineno-14-3"></a>
-<a id="__codelineno-14-4" name="__codelineno-14-4"></a><span class="w">    </span><span class="k">properties</span>
-<a id="__codelineno-14-5" name="__codelineno-14-5"></a><span class="w">        </span><span class="n">InterestRate</span>
-<a id="__codelineno-14-6" name="__codelineno-14-6"></a><span class="w">    </span><span class="k">end</span>
-<a id="__codelineno-14-7" name="__codelineno-14-7"></a>
-<a id="__codelineno-14-8" name="__codelineno-14-8"></a><span class="w">    </span><span class="k">methods</span>
-<a id="__codelineno-14-9" name="__codelineno-14-9"></a><span class="w">        </span><span class="k">function</span><span class="w"> </span>obj<span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">SavingsAccount</span><span class="p">(</span>holder, number, initialDeposit, rate<span class="p">)</span>
-<a id="__codelineno-14-10" name="__codelineno-14-10"></a><span class="w">            </span><span class="c">% 调用父类的构造函数</span>
-<a id="__codelineno-14-11" name="__codelineno-14-11"></a><span class="w">            </span><span class="n">obj</span><span class="p">@</span><span class="n">BankAccount</span><span class="p">(</span><span class="n">holder</span><span class="p">,</span><span class="w"> </span><span class="n">number</span><span class="p">,</span><span class="w"> </span><span class="n">initialDeposit</span><span class="p">);</span>
-<a id="__codelineno-14-12" name="__codelineno-14-12"></a>
-<a id="__codelineno-14-13" name="__codelineno-14-13"></a><span class="w">            </span><span class="c">% 初始化自己的属性</span>
-<a id="__codelineno-14-14" name="__codelineno-14-14"></a><span class="w">            </span><span class="n">obj</span><span class="p">.</span><span class="n">InterestRate</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">rate</span><span class="p">;</span>
-<a id="__codelineno-14-15" name="__codelineno-14-15"></a><span class="w">        </span><span class="k">end</span>
-<a id="__codelineno-14-16" name="__codelineno-14-16"></a>
-<a id="__codelineno-14-17" name="__codelineno-14-17"></a><span class="w">        </span><span class="k">function</span><span class="w"> </span><span class="nf">applyInterest</span><span class="p">(</span>obj<span class="p">)</span>
-<a id="__codelineno-14-18" name="__codelineno-14-18"></a><span class="w">            </span><span class="n">interest</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">obj</span><span class="p">.</span><span class="n">Balance</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">obj</span><span class="p">.</span><span class="n">InterestRate</span><span class="p">;</span>
-<a id="__codelineno-14-19" name="__codelineno-14-19"></a><span class="w">            </span><span class="n">obj</span><span class="p">.</span><span class="n">deposit</span><span class="p">(</span><span class="n">interest</span><span class="p">);</span><span class="w"> </span><span class="c">% 复用父类的 deposit 方法</span>
-<a id="__codelineno-14-20" name="__codelineno-14-20"></a><span class="w">            </span><span class="nb">disp</span><span class="p">(</span><span class="s">&#39;Interest applied.&#39;</span><span class="p">);</span>
-<a id="__codelineno-14-21" name="__codelineno-14-21"></a><span class="w">        </span><span class="k">end</span>
-<a id="__codelineno-14-22" name="__codelineno-14-22"></a>
-<a id="__codelineno-14-23" name="__codelineno-14-23"></a><span class="w">        </span><span class="c">% 重写 (Override) 父类的方法</span>
-<a id="__codelineno-14-24" name="__codelineno-14-24"></a><span class="w">        </span><span class="k">function</span><span class="w"> </span><span class="nf">displayBalance</span><span class="p">(</span>obj<span class="p">)</span>
-<a id="__codelineno-14-25" name="__codelineno-14-25"></a><span class="w">            </span><span class="c">% 先调用父类的同名方法</span>
-<a id="__codelineno-14-26" name="__codelineno-14-26"></a><span class="w">            </span><span class="n">displayBalance</span><span class="p">@</span><span class="n">BankAccount</span><span class="p">(</span><span class="n">obj</span><span class="p">);</span><span class="w"> </span>
-<a id="__codelineno-14-27" name="__codelineno-14-27"></a><span class="w">            </span><span class="c">% 再添加自己的信息</span>
-<a id="__codelineno-14-28" name="__codelineno-14-28"></a><span class="w">            </span><span class="nb">fprintf</span><span class="p">(</span><span class="s">&#39;   Interest Rate: %.2f%%\n&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">obj</span><span class="p">.</span><span class="n">InterestRate</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
-<a id="__codelineno-14-29" name="__codelineno-14-29"></a><span class="w">        </span><span class="k">end</span>
-<a id="__codelineno-14-30" name="__codelineno-14-30"></a><span class="w">    </span><span class="k">end</span>
-<a id="__codelineno-14-31" name="__codelineno-14-31"></a><span class="k">end</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">classdef</span><span class="w"> </span><span class="n">SavingsAccount</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">BankAccount</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="c">% SavingsAccount 继承自 BankAccount</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">    </span><span class="k">properties</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">        </span><span class="n">InterestRate</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">    </span><span class="k">end</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">    </span><span class="k">methods</span>
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="w">        </span><span class="k">function</span><span class="w"> </span>obj<span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">SavingsAccount</span><span class="p">(</span>holder, number, initialDeposit, rate<span class="p">)</span>
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="w">            </span><span class="c">% 调用父类的构造函数</span>
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="w">            </span><span class="n">obj</span><span class="p">@</span><span class="n">BankAccount</span><span class="p">(</span><span class="n">holder</span><span class="p">,</span><span class="w"> </span><span class="n">number</span><span class="p">,</span><span class="w"> </span><span class="n">initialDeposit</span><span class="p">);</span>
+<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>
+<a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="w">            </span><span class="c">% 初始化自己的属性</span>
+<a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a><span class="w">            </span><span class="n">obj</span><span class="p">.</span><span class="n">InterestRate</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">rate</span><span class="p">;</span>
+<a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a><span class="w">        </span><span class="k">end</span>
+<a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>
+<a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a><span class="w">        </span><span class="k">function</span><span class="w"> </span><span class="nf">applyInterest</span><span class="p">(</span>obj<span class="p">)</span>
+<a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a><span class="w">            </span><span class="n">interest</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">obj</span><span class="p">.</span><span class="n">Balance</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">obj</span><span class="p">.</span><span class="n">InterestRate</span><span class="p">;</span>
+<a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a><span class="w">            </span><span class="n">obj</span><span class="p">.</span><span class="n">deposit</span><span class="p">(</span><span class="n">interest</span><span class="p">);</span><span class="w"> </span><span class="c">% 复用父类的 deposit 方法</span>
+<a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a><span class="w">            </span><span class="nb">disp</span><span class="p">(</span><span class="s">&#39;Interest applied.&#39;</span><span class="p">);</span>
+<a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a><span class="w">        </span><span class="k">end</span>
+<a id="__codelineno-14-22" name="__codelineno-14-22" href="#__codelineno-14-22"></a>
+<a id="__codelineno-14-23" name="__codelineno-14-23" href="#__codelineno-14-23"></a><span class="w">        </span><span class="c">% 重写 (Override) 父类的方法</span>
+<a id="__codelineno-14-24" name="__codelineno-14-24" href="#__codelineno-14-24"></a><span class="w">        </span><span class="k">function</span><span class="w"> </span><span class="nf">displayBalance</span><span class="p">(</span>obj<span class="p">)</span>
+<a id="__codelineno-14-25" name="__codelineno-14-25" href="#__codelineno-14-25"></a><span class="w">            </span><span class="c">% 先调用父类的同名方法</span>
+<a id="__codelineno-14-26" name="__codelineno-14-26" href="#__codelineno-14-26"></a><span class="w">            </span><span class="n">displayBalance</span><span class="p">@</span><span class="n">BankAccount</span><span class="p">(</span><span class="n">obj</span><span class="p">);</span><span class="w"> </span>
+<a id="__codelineno-14-27" name="__codelineno-14-27" href="#__codelineno-14-27"></a><span class="w">            </span><span class="c">% 再添加自己的信息</span>
+<a id="__codelineno-14-28" name="__codelineno-14-28" href="#__codelineno-14-28"></a><span class="w">            </span><span class="nb">fprintf</span><span class="p">(</span><span class="s">&#39;   Interest Rate: %.2f%%\n&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">obj</span><span class="p">.</span><span class="n">InterestRate</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
+<a id="__codelineno-14-29" name="__codelineno-14-29" href="#__codelineno-14-29"></a><span class="w">        </span><span class="k">end</span>
+<a id="__codelineno-14-30" name="__codelineno-14-30" href="#__codelineno-14-30"></a><span class="w">    </span><span class="k">end</span>
+<a id="__codelineno-14-31" name="__codelineno-14-31" href="#__codelineno-14-31"></a><span class="k">end</span>
+</code></pre></div>
 <hr />
 <h3 id="_5"><strong>第三部分：性能与并行化</strong><a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
 <h4 id="_6"><strong>第七章：性能分析与代码优化</strong><a class="headerlink" href="#_6" title="Permanent link">&para;</a></h4>
@@ -7404,16 +7202,15 @@
 <p>这是找出代码瓶颈的必备工具。</p>
 <ol>
 <li><strong>启动分析:</strong>
-    <div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Matlab</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-15-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1"></a><span class="nb">profile</span><span class="w"> </span><span class="n">on</span><span class="p">;</span>
-</code></pre></div></td></tr></table></div></li>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="nb">profile</span><span class="w"> </span><span class="n">on</span><span class="p">;</span>
+</code></pre></div></li>
 <li><strong>运行您的慢代码:</strong>
-    <div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Matlab</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-16-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1"></a><span class="n">my_slow_function</span><span class="p">(</span><span class="n">inputs</span><span class="p">);</span>
-</code></pre></div></td></tr></table></div></li>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">my_slow_function</span><span class="p">(</span><span class="n">inputs</span><span class="p">);</span>
+</code></pre></div></li>
 <li><strong>生成报告:</strong>
-    <div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Matlab</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-17-1">1</a></span>
-<span class="normal"><a href="#__codelineno-17-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1"></a><span class="nb">profile</span><span class="w"> </span><span class="n">viewer</span><span class="p">;</span>
-<a id="__codelineno-17-2" name="__codelineno-17-2"></a><span class="n">profile</span><span class="w"> </span><span class="s">off</span><span class="p">;</span>
-</code></pre></div></td></tr></table></div>
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nb">profile</span><span class="w"> </span><span class="n">viewer</span><span class="p">;</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="n">profile</span><span class="w"> </span><span class="s">off</span><span class="p">;</span>
+</code></pre></div>
     这会打开一个详细的报告页面，显示每个函数、每行代码的执行次数和所用时间。<strong>“火焰图 (Flame Graph)”</strong> 尤其有用，可以直观地看到时间消耗在哪里。</li>
 </ol>
 <p><strong>7.2 内存优化</strong></p>
@@ -7422,16 +7219,12 @@
 <li><strong>原地操作 (In-place Operations):</strong> 某些函数可以通过 <code>A = f(A, ...)</code> 的形式实现原地操作，避免为输出分配新内存。MATLAB 的 JIT (Just-In-Time) 编译器会自动优化很多这种情况。</li>
 <li>
 <p><strong>稀疏矩阵 (Sparse Matrices):</strong> 如果你的矩阵大部分元素都是零，使用 <code>sparse</code> 函数来存储可以极大地节省内存和计算时间。</p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Matlab</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-18-1">1</a></span>
-<span class="normal"><a href="#__codelineno-18-2">2</a></span>
-<span class="normal"><a href="#__codelineno-18-3">3</a></span>
-<span class="normal"><a href="#__codelineno-18-4">4</a></span>
-<span class="normal"><a href="#__codelineno-18-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1"></a><span class="n">M</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">eye</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span><span class="w"> </span><span class="c">% 1000x1000 的矩阵</span>
-<a id="__codelineno-18-2" name="__codelineno-18-2"></a><span class="n">S</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">sparse</span><span class="p">(</span><span class="n">M</span><span class="p">);</span><span class="w"> </span><span class="c">% 存储为稀疏矩阵</span>
-<a id="__codelineno-18-3" name="__codelineno-18-3"></a>
-<a id="__codelineno-18-4" name="__codelineno-18-4"></a><span class="nb">whos</span><span class="w"> </span><span class="n">M</span><span class="w"> </span><span class="n">S</span>
-<a id="__codelineno-18-5" name="__codelineno-18-5"></a><span class="c">% 你会看到 S 占用的内存远小于 M</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">M</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">eye</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span><span class="w"> </span><span class="c">% 1000x1000 的矩阵</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="n">S</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">sparse</span><span class="p">(</span><span class="n">M</span><span class="p">);</span><span class="w"> </span><span class="c">% 存储为稀疏矩阵</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="nb">whos</span><span class="w"> </span><span class="n">M</span><span class="w"> </span><span class="n">S</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="c">% 你会看到 S 占用的内存远小于 M</span>
+</code></pre></div>
 </li>
 </ul>
 <h4 id="parallel-computing"><strong>第八章：并行计算 (Parallel Computing)</strong><a class="headerlink" href="#parallel-computing" title="Permanent link">&para;</a></h4>
@@ -7441,48 +7234,28 @@
 <p><strong>适用条件：</strong>
 *   循环的每次迭代之间必须<strong>相互独立</strong>。
 *   循环次数需要在循环开始前确定。</p>
-<p><div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Matlab</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-19-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-19-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-19-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-19-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-19-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-19-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-19-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-19-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-19-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-19-10">10</a></span>
-<span class="normal"><a href="#__codelineno-19-11">11</a></span>
-<span class="normal"><a href="#__codelineno-19-12">12</a></span>
-<span class="normal"><a href="#__codelineno-19-13">13</a></span>
-<span class="normal"><a href="#__codelineno-19-14">14</a></span>
-<span class="normal"><a href="#__codelineno-19-15">15</a></span>
-<span class="normal"><a href="#__codelineno-19-16">16</a></span>
-<span class="normal"><a href="#__codelineno-19-17">17</a></span>
-<span class="normal"><a href="#__codelineno-19-18">18</a></span>
-<span class="normal"><a href="#__codelineno-19-19">19</a></span>
-<span class="normal"><a href="#__codelineno-19-20">20</a></span>
-<span class="normal"><a href="#__codelineno-19-21">21</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1"></a><span class="c">% 串行循环</span>
-<a id="__codelineno-19-2" name="__codelineno-19-2"></a><span class="nb">tic</span><span class="p">;</span>
-<a id="__codelineno-19-3" name="__codelineno-19-3"></a><span class="n">a</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span>
-<a id="__codelineno-19-4" name="__codelineno-19-4"></a><span class="k">for</span><span class="w"> </span><span class="nb">i</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="mi">10</span>
-<a id="__codelineno-19-5" name="__codelineno-19-5"></a><span class="w">    </span><span class="n">a</span><span class="p">(</span><span class="nb">i</span><span class="p">)</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="nb">eig</span><span class="p">(</span><span class="nb">rand</span><span class="p">(</span><span class="mi">1000</span><span class="p">))));</span><span class="w"> </span><span class="c">% 每次迭代都是耗时且独立的</span>
-<a id="__codelineno-19-6" name="__codelineno-19-6"></a><span class="k">end</span>
-<a id="__codelineno-19-7" name="__codelineno-19-7"></a><span class="nb">toc</span><span class="p">;</span>
-<a id="__codelineno-19-8" name="__codelineno-19-8"></a>
-<a id="__codelineno-19-9" name="__codelineno-19-9"></a><span class="c">% 启动并行池 (如果尚未启动)</span>
-<a id="__codelineno-19-10" name="__codelineno-19-10"></a><span class="k">if</span><span class="w"> </span><span class="nb">isempty</span><span class="p">(</span><span class="n">gcp</span><span class="p">(</span><span class="s">&#39;nocreate&#39;</span><span class="p">))</span>
-<a id="__codelineno-19-11" name="__codelineno-19-11"></a><span class="w">    </span><span class="n">parpool</span><span class="p">;</span>
-<a id="__codelineno-19-12" name="__codelineno-19-12"></a><span class="k">end</span>
-<a id="__codelineno-19-13" name="__codelineno-19-13"></a>
-<a id="__codelineno-19-14" name="__codelineno-19-14"></a><span class="c">% 并行循环</span>
-<a id="__codelineno-19-15" name="__codelineno-19-15"></a><span class="nb">tic</span><span class="p">;</span>
-<a id="__codelineno-19-16" name="__codelineno-19-16"></a><span class="n">b</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span>
-<a id="__codelineno-19-17" name="__codelineno-19-17"></a><span class="k">parfor</span><span class="w"> </span><span class="nb">i</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="mi">10</span>
-<a id="__codelineno-19-18" name="__codelineno-19-18"></a><span class="w">    </span><span class="n">b</span><span class="p">(</span><span class="nb">i</span><span class="p">)</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="nb">eig</span><span class="p">(</span><span class="nb">rand</span><span class="p">(</span><span class="mi">1000</span><span class="p">))));</span>
-<a id="__codelineno-19-19" name="__codelineno-19-19"></a><span class="k">end</span>
-<a id="__codelineno-19-20" name="__codelineno-19-20"></a><span class="nb">toc</span><span class="p">;</span>
-<a id="__codelineno-19-21" name="__codelineno-19-21"></a><span class="c">% 在多核机器上，你会看到显著的速度提升。</span>
-</code></pre></div></td></tr></table></div>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c">% 串行循环</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="nb">tic</span><span class="p">;</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="n">a</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="k">for</span><span class="w"> </span><span class="nb">i</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="mi">10</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="w">    </span><span class="n">a</span><span class="p">(</span><span class="nb">i</span><span class="p">)</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="nb">eig</span><span class="p">(</span><span class="nb">rand</span><span class="p">(</span><span class="mi">1000</span><span class="p">))));</span><span class="w"> </span><span class="c">% 每次迭代都是耗时且独立的</span>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="k">end</span>
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="nb">toc</span><span class="p">;</span>
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>
+<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="c">% 启动并行池 (如果尚未启动)</span>
+<a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="k">if</span><span class="w"> </span><span class="nb">isempty</span><span class="p">(</span><span class="n">gcp</span><span class="p">(</span><span class="s">&#39;nocreate&#39;</span><span class="p">))</span>
+<a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a><span class="w">    </span><span class="n">parpool</span><span class="p">;</span>
+<a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a><span class="k">end</span>
+<a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a>
+<a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a><span class="c">% 并行循环</span>
+<a id="__codelineno-19-15" name="__codelineno-19-15" href="#__codelineno-19-15"></a><span class="nb">tic</span><span class="p">;</span>
+<a id="__codelineno-19-16" name="__codelineno-19-16" href="#__codelineno-19-16"></a><span class="n">b</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span>
+<a id="__codelineno-19-17" name="__codelineno-19-17" href="#__codelineno-19-17"></a><span class="k">parfor</span><span class="w"> </span><span class="nb">i</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="mi">10</span>
+<a id="__codelineno-19-18" name="__codelineno-19-18" href="#__codelineno-19-18"></a><span class="w">    </span><span class="n">b</span><span class="p">(</span><span class="nb">i</span><span class="p">)</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="nb">eig</span><span class="p">(</span><span class="nb">rand</span><span class="p">(</span><span class="mi">1000</span><span class="p">))));</span>
+<a id="__codelineno-19-19" name="__codelineno-19-19" href="#__codelineno-19-19"></a><span class="k">end</span>
+<a id="__codelineno-19-20" name="__codelineno-19-20" href="#__codelineno-19-20"></a><span class="nb">toc</span><span class="p">;</span>
+<a id="__codelineno-19-21" name="__codelineno-19-21" href="#__codelineno-19-21"></a><span class="c">% 在多核机器上，你会看到显著的速度提升。</span>
+</code></pre></div>
 <strong>注意：</strong> 对于非常简单的循环体，<code>parfor</code> 的通信开销可能会超过其带来的收益，导致速度变慢。它适用于每次迭代都比较耗时的任务。</p>
 <p><strong>8.2 其他并行工具</strong></p>
 <ul>
@@ -7495,100 +7268,60 @@
 <h4 id="_8"><strong>第九章：健壮的错误处理</strong><a class="headerlink" href="#_8" title="Permanent link">&para;</a></h4>
 <p><strong>9.1 <code>try-catch</code> 语句</strong></p>
 <p>优雅地处理可能发生的错误，而不是让程序崩溃。</p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Matlab</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-20-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-20-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-20-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-20-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-20-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-20-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-20-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-20-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-20-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-20-10">10</a></span>
-<span class="normal"><a href="#__codelineno-20-11">11</a></span>
-<span class="normal"><a href="#__codelineno-20-12">12</a></span>
-<span class="normal"><a href="#__codelineno-20-13">13</a></span>
-<span class="normal"><a href="#__codelineno-20-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1"></a><span class="k">try</span>
-<a id="__codelineno-20-2" name="__codelineno-20-2"></a><span class="w">    </span><span class="c">% 可能会出错的代码</span>
-<a id="__codelineno-20-3" name="__codelineno-20-3"></a><span class="w">    </span><span class="n">data</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">readtable</span><span class="p">(</span><span class="s">&#39;non_existent_file.csv&#39;</span><span class="p">);</span>
-<a id="__codelineno-20-4" name="__codelineno-20-4"></a><span class="w">    </span><span class="nb">disp</span><span class="p">(</span><span class="s">&#39;File read successfully.&#39;</span><span class="p">);</span>
-<a id="__codelineno-20-5" name="__codelineno-20-5"></a><span class="k">catch</span><span class="w"> </span><span class="n">ME</span><span class="w"> </span><span class="c">% ME 是一个 MException 对象</span>
-<a id="__codelineno-20-6" name="__codelineno-20-6"></a><span class="w">    </span><span class="c">% 错误处理代码</span>
-<a id="__codelineno-20-7" name="__codelineno-20-7"></a><span class="w">    </span><span class="nb">fprintf</span><span class="p">(</span><span class="s">&#39;An error occurred!\n&#39;</span><span class="p">);</span>
-<a id="__codelineno-20-8" name="__codelineno-20-8"></a><span class="w">    </span><span class="nb">fprintf</span><span class="p">(</span><span class="s">&#39;Error Identifier: %s\n&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">ME</span><span class="p">.</span><span class="n">identifier</span><span class="p">);</span>
-<a id="__codelineno-20-9" name="__codelineno-20-9"></a><span class="w">    </span><span class="nb">fprintf</span><span class="p">(</span><span class="s">&#39;Error Message: %s\n&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">ME</span><span class="p">.</span><span class="n">message</span><span class="p">);</span>
-<a id="__codelineno-20-10" name="__codelineno-20-10"></a>
-<a id="__codelineno-20-11" name="__codelineno-20-11"></a><span class="w">    </span><span class="c">% 你可以在这里执行备用方案，比如创建一个默认的 table</span>
-<a id="__codelineno-20-12" name="__codelineno-20-12"></a><span class="w">    </span><span class="n">data</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">table</span><span class="p">();</span>
-<a id="__codelineno-20-13" name="__codelineno-20-13"></a><span class="w">    </span><span class="nb">disp</span><span class="p">(</span><span class="s">&#39;Created an empty table as a fallback.&#39;</span><span class="p">);</span>
-<a id="__codelineno-20-14" name="__codelineno-20-14"></a><span class="k">end</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">try</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="c">% 可能会出错的代码</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="w">    </span><span class="n">data</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">readtable</span><span class="p">(</span><span class="s">&#39;non_existent_file.csv&#39;</span><span class="p">);</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="w">    </span><span class="nb">disp</span><span class="p">(</span><span class="s">&#39;File read successfully.&#39;</span><span class="p">);</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="k">catch</span><span class="w"> </span><span class="n">ME</span><span class="w"> </span><span class="c">% ME 是一个 MException 对象</span>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="w">    </span><span class="c">% 错误处理代码</span>
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="w">    </span><span class="nb">fprintf</span><span class="p">(</span><span class="s">&#39;An error occurred!\n&#39;</span><span class="p">);</span>
+<a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a><span class="w">    </span><span class="nb">fprintf</span><span class="p">(</span><span class="s">&#39;Error Identifier: %s\n&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">ME</span><span class="p">.</span><span class="n">identifier</span><span class="p">);</span>
+<a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a><span class="w">    </span><span class="nb">fprintf</span><span class="p">(</span><span class="s">&#39;Error Message: %s\n&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">ME</span><span class="p">.</span><span class="n">message</span><span class="p">);</span>
+<a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>
+<a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a><span class="w">    </span><span class="c">% 你可以在这里执行备用方案，比如创建一个默认的 table</span>
+<a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a><span class="w">    </span><span class="n">data</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">table</span><span class="p">();</span>
+<a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a><span class="w">    </span><span class="nb">disp</span><span class="p">(</span><span class="s">&#39;Created an empty table as a fallback.&#39;</span><span class="p">);</span>
+<a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a><span class="k">end</span>
+</code></pre></div>
 <p><strong>9.2 创建和抛出自定义错误</strong></p>
 <p>使用 <code>error</code> 和 <code>MException</code> 让你的函数对输入更加严格。</p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Matlab</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-21-1">1</a></span>
-<span class="normal"><a href="#__codelineno-21-2">2</a></span>
-<span class="normal"><a href="#__codelineno-21-3">3</a></span>
-<span class="normal"><a href="#__codelineno-21-4">4</a></span>
-<span class="normal"><a href="#__codelineno-21-5">5</a></span>
-<span class="normal"><a href="#__codelineno-21-6">6</a></span>
-<span class="normal"><a href="#__codelineno-21-7">7</a></span>
-<span class="normal"><a href="#__codelineno-21-8">8</a></span>
-<span class="normal"><a href="#__codelineno-21-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1"></a><span class="k">function</span><span class="w"> </span>result<span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">myFunc</span><span class="p">(</span>x<span class="p">)</span>
-<a id="__codelineno-21-2" name="__codelineno-21-2"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">~</span><span class="nb">isnumeric</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">~</span><span class="nb">isvector</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-<a id="__codelineno-21-3" name="__codelineno-21-3"></a><span class="w">        </span><span class="c">% 创建一个 MException 对象</span>
-<a id="__codelineno-21-4" name="__codelineno-21-4"></a><span class="w">        </span><span class="n">ME</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">MException</span><span class="p">(</span><span class="s">&#39;MyToolbox:InvalidInput&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;Input must be a numeric vector.&#39;</span><span class="p">);</span>
-<a id="__codelineno-21-5" name="__codelineno-21-5"></a><span class="w">        </span><span class="c">% 抛出异常</span>
-<a id="__codelineno-21-6" name="__codelineno-21-6"></a><span class="w">        </span><span class="nb">throw</span><span class="p">(</span><span class="n">ME</span><span class="p">);</span>
-<a id="__codelineno-21-7" name="__codelineno-21-7"></a><span class="w">    </span><span class="k">end</span>
-<a id="__codelineno-21-8" name="__codelineno-21-8"></a><span class="w">    </span><span class="c">% ... 正常代码 ...</span>
-<a id="__codelineno-21-9" name="__codelineno-21-9"></a><span class="k">end</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">function</span><span class="w"> </span>result<span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">myFunc</span><span class="p">(</span>x<span class="p">)</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">~</span><span class="nb">isnumeric</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">~</span><span class="nb">isvector</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="w">        </span><span class="c">% 创建一个 MException 对象</span>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="w">        </span><span class="n">ME</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">MException</span><span class="p">(</span><span class="s">&#39;MyToolbox:InvalidInput&#39;</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;Input must be a numeric vector.&#39;</span><span class="p">);</span>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="w">        </span><span class="c">% 抛出异常</span>
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="w">        </span><span class="nb">throw</span><span class="p">(</span><span class="n">ME</span><span class="p">);</span>
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="w">    </span><span class="k">end</span>
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="w">    </span><span class="c">% ... 正常代码 ...</span>
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="k">end</span>
+</code></pre></div>
 <h4 id="_9"><strong>第十章：单元测试框架</strong><a class="headerlink" href="#_9" title="Permanent link">&para;</a></h4>
 <p>确保你的代码修改没有破坏原有功能。</p>
 <p><strong>创建测试文件 <code>testMyFunc.m</code>:</strong></p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Matlab</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-22-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-22-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-22-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-22-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-22-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-22-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-22-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-22-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-22-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-22-10">10</a></span>
-<span class="normal"><a href="#__codelineno-22-11">11</a></span>
-<span class="normal"><a href="#__codelineno-22-12">12</a></span>
-<span class="normal"><a href="#__codelineno-22-13">13</a></span>
-<span class="normal"><a href="#__codelineno-22-14">14</a></span>
-<span class="normal"><a href="#__codelineno-22-15">15</a></span>
-<span class="normal"><a href="#__codelineno-22-16">16</a></span>
-<span class="normal"><a href="#__codelineno-22-17">17</a></span>
-<span class="normal"><a href="#__codelineno-22-18">18</a></span>
-<span class="normal"><a href="#__codelineno-22-19">19</a></span>
-<span class="normal"><a href="#__codelineno-22-20">20</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1"></a><span class="k">classdef</span><span class="w"> </span><span class="n">testMyFunc</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nb">matlab.unittest.TestCase</span>
-<a id="__codelineno-22-2" name="__codelineno-22-2"></a><span class="w">    </span><span class="c">% 测试 myFunc 函数</span>
-<a id="__codelineno-22-3" name="__codelineno-22-3"></a>
-<a id="__codelineno-22-4" name="__codelineno-22-4"></a><span class="w">    </span><span class="k">methods</span><span class="w"> </span><span class="p">(</span><span class="nb">Test</span><span class="p">)</span>
-<a id="__codelineno-22-5" name="__codelineno-22-5"></a><span class="w">        </span><span class="k">function</span><span class="w"> </span><span class="nf">testBasicCase</span><span class="p">(</span>testCase<span class="p">)</span>
-<a id="__codelineno-22-6" name="__codelineno-22-6"></a><span class="w">            </span><span class="c">% 测试基本功能</span>
-<a id="__codelineno-22-7" name="__codelineno-22-7"></a><span class="w">            </span><span class="nb">input</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">3</span><span class="p">];</span>
-<a id="__codelineno-22-8" name="__codelineno-22-8"></a><span class="w">            </span><span class="n">expected_output</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">...</span><span class="c">; % 假设的正确输出</span>
-<a id="__codelineno-22-9" name="__codelineno-22-9"></a><span class="w">            </span><span class="n">actual_output</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">myFunc</span><span class="p">(</span><span class="nb">input</span><span class="p">);</span>
-<a id="__codelineno-22-10" name="__codelineno-22-10"></a><span class="w">            </span><span class="n">testCase</span><span class="p">.</span><span class="n">verifyEqual</span><span class="p">(</span><span class="n">actual_output</span><span class="p">,</span><span class="w"> </span><span class="n">expected_output</span><span class="p">);</span>
-<a id="__codelineno-22-11" name="__codelineno-22-11"></a><span class="w">        </span><span class="k">end</span>
-<a id="__codelineno-22-12" name="__codelineno-22-12"></a>
-<a id="__codelineno-22-13" name="__codelineno-22-13"></a><span class="w">        </span><span class="k">function</span><span class="w"> </span><span class="nf">testErrorHandling</span><span class="p">(</span>testCase<span class="p">)</span>
-<a id="__codelineno-22-14" name="__codelineno-22-14"></a><span class="w">            </span><span class="c">% 测试错误处理</span>
-<a id="__codelineno-22-15" name="__codelineno-22-15"></a><span class="w">            </span><span class="nb">input</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#39;not a number&#39;</span><span class="p">;</span>
-<a id="__codelineno-22-16" name="__codelineno-22-16"></a><span class="w">            </span><span class="c">% 验证当输入错误时，函数是否会抛出预期的错误</span>
-<a id="__codelineno-22-17" name="__codelineno-22-17"></a><span class="w">            </span><span class="n">testCase</span><span class="p">.</span><span class="n">verifyError</span><span class="p">(@()</span><span class="w"> </span><span class="n">myFunc</span><span class="p">(</span><span class="nb">input</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;MyToolbox:InvalidInput&#39;</span><span class="p">);</span>
-<a id="__codelineno-22-18" name="__codelineno-22-18"></a><span class="w">        </span><span class="k">end</span>
-<a id="__codelineno-22-19" name="__codelineno-22-19"></a><span class="w">    </span><span class="k">end</span>
-<a id="__codelineno-22-20" name="__codelineno-22-20"></a><span class="k">end</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">classdef</span><span class="w"> </span><span class="n">testMyFunc</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nb">matlab.unittest.TestCase</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="c">% 测试 myFunc 函数</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="w">    </span><span class="k">methods</span><span class="w"> </span><span class="p">(</span><span class="nb">Test</span><span class="p">)</span>
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="w">        </span><span class="k">function</span><span class="w"> </span><span class="nf">testBasicCase</span><span class="p">(</span>testCase<span class="p">)</span>
+<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="w">            </span><span class="c">% 测试基本功能</span>
+<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="w">            </span><span class="nb">input</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">3</span><span class="p">];</span>
+<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="w">            </span><span class="n">expected_output</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">...</span><span class="c">; % 假设的正确输出</span>
+<a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a><span class="w">            </span><span class="n">actual_output</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">myFunc</span><span class="p">(</span><span class="nb">input</span><span class="p">);</span>
+<a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a><span class="w">            </span><span class="n">testCase</span><span class="p">.</span><span class="n">verifyEqual</span><span class="p">(</span><span class="n">actual_output</span><span class="p">,</span><span class="w"> </span><span class="n">expected_output</span><span class="p">);</span>
+<a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a><span class="w">        </span><span class="k">end</span>
+<a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a>
+<a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a><span class="w">        </span><span class="k">function</span><span class="w"> </span><span class="nf">testErrorHandling</span><span class="p">(</span>testCase<span class="p">)</span>
+<a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a><span class="w">            </span><span class="c">% 测试错误处理</span>
+<a id="__codelineno-22-15" name="__codelineno-22-15" href="#__codelineno-22-15"></a><span class="w">            </span><span class="nb">input</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#39;not a number&#39;</span><span class="p">;</span>
+<a id="__codelineno-22-16" name="__codelineno-22-16" href="#__codelineno-22-16"></a><span class="w">            </span><span class="c">% 验证当输入错误时，函数是否会抛出预期的错误</span>
+<a id="__codelineno-22-17" name="__codelineno-22-17" href="#__codelineno-22-17"></a><span class="w">            </span><span class="n">testCase</span><span class="p">.</span><span class="n">verifyError</span><span class="p">(@()</span><span class="w"> </span><span class="n">myFunc</span><span class="p">(</span><span class="nb">input</span><span class="p">),</span><span class="w"> </span><span class="s">&#39;MyToolbox:InvalidInput&#39;</span><span class="p">);</span>
+<a id="__codelineno-22-18" name="__codelineno-22-18" href="#__codelineno-22-18"></a><span class="w">        </span><span class="k">end</span>
+<a id="__codelineno-22-19" name="__codelineno-22-19" href="#__codelineno-22-19"></a><span class="w">    </span><span class="k">end</span>
+<a id="__codelineno-22-20" name="__codelineno-22-20" href="#__codelineno-22-20"></a><span class="k">end</span>
+</code></pre></div>
 <p><strong>运行测试：</strong></p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Matlab</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-23-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1"></a><span class="n">results</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">runtests</span><span class="p">(</span><span class="s">&#39;testMyFunc.m&#39;</span><span class="p">);</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">results</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">runtests</span><span class="p">(</span><span class="s">&#39;testMyFunc.m&#39;</span><span class="p">);</span>
+</code></pre></div>
 <h4 id="app-designer-gui"><strong>第十一章：App Designer——创建交互式图形界面 (GUI)</strong><a class="headerlink" href="#app-designer-gui" title="Permanent link">&para;</a></h4>
 <p>App Designer 是一个拖放式的环境，用于创建专业的应用程序。</p>
 <p><strong>基本流程：</strong>
