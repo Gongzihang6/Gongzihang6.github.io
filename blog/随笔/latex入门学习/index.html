@@ -7095,14 +7095,14 @@
 </div>
 <h3 id="_1">前言：排版工具与书写工具的讨论<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
 <p>LaTeX 是一种“非所见即所得”的排版系统，用户需要输入特定的代码，保存在后缀为.tex 的文件中，通过编译得到所需的 pdf 文件，例如以下代码：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">\documentclass</span><span class="nb">{</span>article<span class="nb">}</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">\begin</span><span class="nb">{</span>document<span class="nb">}</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Hello, world!
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">\end</span><span class="nb">{</span>document<span class="nb">}</span>
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a><a href="#__codelineno-0-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">\documentclass</span><span class="nb">{</span>article<span class="nb">}</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a><a href="#__codelineno-0-2"><span class="linenos" data-linenos="2 "></span></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3"></a><a href="#__codelineno-0-3"><span class="linenos" data-linenos="3 "></span></a><span class="k">\begin</span><span class="nb">{</span>document<span class="nb">}</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4"></a><a href="#__codelineno-0-4"><span class="linenos" data-linenos="4 "></span></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5"></a><a href="#__codelineno-0-5"><span class="linenos" data-linenos="5 "></span></a>Hello, world!
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6"></a><a href="#__codelineno-0-6"><span class="linenos" data-linenos="6 "></span></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7"></a><a href="#__codelineno-0-7"><span class="linenos" data-linenos="7 "></span></a><span class="k">\end</span><span class="nb">{</span>document<span class="nb">}</span>
+</span></code></pre></div>
 <p>最后输出的结果是一个 pdf 文件，内容是”Hello, world!“。</p>
 <p>如何理解“非所见即所得”呢？在这里举个“所见即所得”的例子：Word。Word 的界面就是一张 A4 纸，输入的时候是什么样子，最后呈现出来就是什么样子。这给了我们极高的 <strong>自由度</strong>，也非常容易上手，但是有如下问题： - 对于对细节不敏感的用户，Word 的排版常常会在细节存在问题，比如两段话之间行间距不同、字体不同、标题样式不同等； - 对于撰写论文的用户，Word 的标题、章节、图表、参考文献等无法自动标号，也很难在正文中引用； - 对于有公式输入需求的用户，Word 自带的公式不稳定，而公式插件效果常常不好。</p>
 <p>相比之下，使用 LaTeX 进行排版，就像是在铺好的轨道上驾驶火车一样。使用 LaTeX 没有办法像 Word 一样非常自由，但是可以保证 <strong>规范性</strong>，这使得 LaTeX 非常适合用于论文的排版。在学习的过程中，也将会感受到这一点。</p>
@@ -7118,56 +7118,56 @@
 <li>对于中文，可以用 <code>ctexbook</code>、<code>ctexart</code> 和 <code>ctexbeamer</code>，这些类型自带了对中文的支持。</li>
 </ul>
 <p>不同的文件类型，编写的过程中也会有一定的差异，如果直接修改文件类型的话，甚至会报错。以下统一选用 <code>ctexart</code>。在编辑框第一行，输入如下内容来设置文件类型：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">\documentclass</span><span class="nb">{</span>ctexart<span class="nb">}</span>
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1"></a><a href="#__codelineno-1-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">\documentclass</span><span class="nb">{</span>ctexart<span class="nb">}</span>
+</span></code></pre></div>
 <p>另外，一般也可以在 <code>\documentclass</code> 处设置基本参数，笔者通常设置默认字体大小为 12pt，纸张大小为 A4，单面打印。需要将第一行的内容替换为：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">\documentclass</span><span class="na">[12pt, a4paper, oneside]</span><span class="nb">{</span>ctexart<span class="nb">}</span>
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1"></a><a href="#__codelineno-2-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">\documentclass</span><span class="na">[12pt, a4paper, oneside]</span><span class="nb">{</span>ctexart<span class="nb">}</span>
+</span></code></pre></div>
 <p>文件的正文部分需要放入 document 环境中，在 document 环境外的部分不会出现在文件中。</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">\documentclass</span><span class="na">[12pt, a4paper, oneside]</span><span class="nb">{</span>ctexart<span class="nb">}</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">\begin</span><span class="nb">{</span>document<span class="nb">}</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>这里是正文. 
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">\end</span><span class="nb">{</span>document<span class="nb">}</span>
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1"></a><a href="#__codelineno-3-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">\documentclass</span><span class="na">[12pt, a4paper, oneside]</span><span class="nb">{</span>ctexart<span class="nb">}</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2"></a><a href="#__codelineno-3-2"><span class="linenos" data-linenos="2 "></span></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3"></a><a href="#__codelineno-3-3"><span class="linenos" data-linenos="3 "></span></a><span class="k">\begin</span><span class="nb">{</span>document<span class="nb">}</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4"></a><a href="#__codelineno-3-4"><span class="linenos" data-linenos="4 "></span></a>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5"></a><a href="#__codelineno-3-5"><span class="linenos" data-linenos="5 "></span></a>这里是正文. 
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6"></a><a href="#__codelineno-3-6"><span class="linenos" data-linenos="6 "></span></a>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7"></a><a href="#__codelineno-3-7"><span class="linenos" data-linenos="7 "></span></a><span class="k">\end</span><span class="nb">{</span>document<span class="nb">}</span>
+</span></code></pre></div>
 <h4 id="_3">宏包<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h4>
 <p>为了完成一些功能（如定理环境），还需要在导言区，也即 document 环境之前加载宏包。加载宏包的代码是 <code>\usepackage{}</code>。本份教程中，与数学公式与定理环境相关的宏包为 <code>amsmath</code>、<code>amsthm</code>、<code>amssymb</code>，用于插入图片的宏包为 <code>graphicx</code>，代码如下：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">\usepackage</span><span class="nb">{</span>amsmath, amsthm, amssymb, graphicx<span class="nb">}</span>
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1"></a><a href="#__codelineno-4-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">\usepackage</span><span class="nb">{</span>amsmath, amsthm, amssymb, graphicx<span class="nb">}</span>
+</span></code></pre></div>
 <p>另外，在加载宏包时还可以设置基本参数，如使用超链接宏包 <code>hyperref</code>，可以设置引用的颜色为黑色等，代码如下：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">\usepackage</span><span class="na">[bookmarks=true, colorlinks, citecolor=blue, linkcolor=black]</span><span class="nb">{</span>hyperref<span class="nb">}</span>
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1"></a><a href="#__codelineno-5-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">\usepackage</span><span class="na">[bookmarks=true, colorlinks, citecolor=blue, linkcolor=black]</span><span class="nb">{</span>hyperref<span class="nb">}</span>
+</span></code></pre></div>
 <h4 id="_4">标题<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h4>
 <p>标题可以用 <code>\title{}</code> 设置，作者可以用 <code>\author</code> 设置，日期可以用 <code>\date{}</code> 设置，这些都需要放在导言区。为了在文档中显示标题信息，需要使用 <code>\maketitle</code>。例如：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">\documentclass</span><span class="na">[12pt, a4paper, oneside]</span><span class="nb">{</span>ctexart<span class="nb">}</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">\usepackage</span><span class="nb">{</span>amsmath, amsthm, amssymb, graphicx<span class="nb">}</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">\usepackage</span><span class="na">[bookmarks=true, colorlinks, citecolor=blue, linkcolor=black]</span><span class="nb">{</span>hyperref<span class="nb">}</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="c">% 导言区</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="k">\title</span><span class="nb">{</span>我的第一个<span class="k">\LaTeX</span> 文档<span class="nb">}</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="k">\author</span><span class="nb">{</span>Dylaaan<span class="nb">}</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="k">\date</span><span class="nb">{</span><span class="k">\today</span><span class="nb">}</span>
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="k">\begin</span><span class="nb">{</span>document<span class="nb">}</span>
-<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>
-<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="k">\maketitle</span>
-<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>
-<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>这里是正文. 
-<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>
-<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="k">\end</span><span class="nb">{</span>document<span class="nb">}</span>
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1"></a><a href="#__codelineno-6-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="k">\documentclass</span><span class="na">[12pt, a4paper, oneside]</span><span class="nb">{</span>ctexart<span class="nb">}</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2"></a><a href="#__codelineno-6-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="k">\usepackage</span><span class="nb">{</span>amsmath, amsthm, amssymb, graphicx<span class="nb">}</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3"></a><a href="#__codelineno-6-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="k">\usepackage</span><span class="na">[bookmarks=true, colorlinks, citecolor=blue, linkcolor=black]</span><span class="nb">{</span>hyperref<span class="nb">}</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4"></a><a href="#__codelineno-6-4"><span class="linenos" data-linenos=" 4 "></span></a>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5"></a><a href="#__codelineno-6-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="c">% 导言区</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6"></a><a href="#__codelineno-6-6"><span class="linenos" data-linenos=" 6 "></span></a>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7"></a><a href="#__codelineno-6-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="k">\title</span><span class="nb">{</span>我的第一个<span class="k">\LaTeX</span> 文档<span class="nb">}</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8"></a><a href="#__codelineno-6-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="k">\author</span><span class="nb">{</span>Dylaaan<span class="nb">}</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9"></a><a href="#__codelineno-6-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="k">\date</span><span class="nb">{</span><span class="k">\today</span><span class="nb">}</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10"></a><a href="#__codelineno-6-10"><span class="linenos" data-linenos="10 "></span></a>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11"></a><a href="#__codelineno-6-11"><span class="linenos" data-linenos="11 "></span></a><span class="k">\begin</span><span class="nb">{</span>document<span class="nb">}</span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12"></a><a href="#__codelineno-6-12"><span class="linenos" data-linenos="12 "></span></a>
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13"></a><a href="#__codelineno-6-13"><span class="linenos" data-linenos="13 "></span></a><span class="k">\maketitle</span>
+</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14"></a><a href="#__codelineno-6-14"><span class="linenos" data-linenos="14 "></span></a>
+</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15"></a><a href="#__codelineno-6-15"><span class="linenos" data-linenos="15 "></span></a>这里是正文. 
+</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16"></a><a href="#__codelineno-6-16"><span class="linenos" data-linenos="16 "></span></a>
+</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17"></a><a href="#__codelineno-6-17"><span class="linenos" data-linenos="17 "></span></a><span class="k">\end</span><span class="nb">{</span>document<span class="nb">}</span>
+</span></code></pre></div>
 <h4 id="_5">正文<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h4>
 <p>正文可以直接在 document 环境中书写，没有必要加入空格来缩进，因为文档默认会进行首行缩进。相邻的两行在编译时仍然会视为同一段。在 LaTeX 中，另起一段的方式是使用一行相隔，例如：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>我是第一段. 
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>我是第二段.
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1"></a><a href="#__codelineno-7-1"><span class="linenos" data-linenos="1 "></span></a>我是第一段. 
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2"></a><a href="#__codelineno-7-2"><span class="linenos" data-linenos="2 "></span></a>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3"></a><a href="#__codelineno-7-3"><span class="linenos" data-linenos="3 "></span></a>我是第二段.
+</span></code></pre></div>
 <p>这样编译出来就是两个段落。在正文部分，多余的空格、回车等等都会被自动忽略，这保证了全文排版不会突然多出一行或者多出一个空格。另外，另起一页的方式是：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">\newpage</span>
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1"></a><a href="#__codelineno-8-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">\newpage</span>
+</span></code></pre></div>
 <p>笔者在编写文档时，为了保证美观，通常将中文标点符号替换为英文标点符号（需要注意的是英文标点符号后面还有一个空格），这比较适合数学类型的文档。</p>
 <p>在正文中，还可以设置局部的特殊字体：</p>
 <table>
@@ -7202,149 +7202,149 @@
 </table>
 <h3 id="_6">章节<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <p>对于 <code>ctexart</code> 文件类型，章节可以用 <code>\section{}</code> 和 <code>\subsection{}</code> 命令来标记，例如：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">\documentclass</span><span class="na">[12pt, a4paper, oneside]</span><span class="nb">{</span>ctexart<span class="nb">}</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="k">\usepackage</span><span class="nb">{</span>amsmath, amsthm, amssymb, graphicx<span class="nb">}</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="k">\usepackage</span><span class="na">[bookmarks=true, colorlinks, citecolor=blue, linkcolor=black]</span><span class="nb">{</span>hyperref<span class="nb">}</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="c">% 导言区</span>
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="k">\title</span><span class="nb">{</span>我的第一个<span class="k">\LaTeX</span> 文档<span class="nb">}</span>
-<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="k">\author</span><span class="nb">{</span>Dylaaan<span class="nb">}</span>
-<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="k">\date</span><span class="nb">{</span><span class="k">\today</span><span class="nb">}</span>
-<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>
-<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="k">\begin</span><span class="nb">{</span>document<span class="nb">}</span>
-<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>
-<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="k">\maketitle</span>
-<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>
-<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="k">\section</span><span class="nb">{</span>一级标题<span class="nb">}</span>
-<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>
-<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a><span class="k">\subsection</span><span class="nb">{</span>二级标题<span class="nb">}</span>
-<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>
-<a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a>这里是正文. 
-<a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a>
-<a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a><span class="k">\subsection</span><span class="nb">{</span>二级标题<span class="nb">}</span>
-<a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a>
-<a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a>这里是正文. 
-<a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a>
-<a id="__codelineno-9-25" name="__codelineno-9-25" href="#__codelineno-9-25"></a><span class="k">\end</span><span class="nb">{</span>document<span class="nb">}</span>
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1"></a><a href="#__codelineno-9-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="k">\documentclass</span><span class="na">[12pt, a4paper, oneside]</span><span class="nb">{</span>ctexart<span class="nb">}</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2"></a><a href="#__codelineno-9-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="k">\usepackage</span><span class="nb">{</span>amsmath, amsthm, amssymb, graphicx<span class="nb">}</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3"></a><a href="#__codelineno-9-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="k">\usepackage</span><span class="na">[bookmarks=true, colorlinks, citecolor=blue, linkcolor=black]</span><span class="nb">{</span>hyperref<span class="nb">}</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4"></a><a href="#__codelineno-9-4"><span class="linenos" data-linenos=" 4 "></span></a>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5"></a><a href="#__codelineno-9-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="c">% 导言区</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6"></a><a href="#__codelineno-9-6"><span class="linenos" data-linenos=" 6 "></span></a>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7"></a><a href="#__codelineno-9-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="k">\title</span><span class="nb">{</span>我的第一个<span class="k">\LaTeX</span> 文档<span class="nb">}</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8"></a><a href="#__codelineno-9-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="k">\author</span><span class="nb">{</span>Dylaaan<span class="nb">}</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9"></a><a href="#__codelineno-9-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="k">\date</span><span class="nb">{</span><span class="k">\today</span><span class="nb">}</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10"></a><a href="#__codelineno-9-10"><span class="linenos" data-linenos="10 "></span></a>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11"></a><a href="#__codelineno-9-11"><span class="linenos" data-linenos="11 "></span></a><span class="k">\begin</span><span class="nb">{</span>document<span class="nb">}</span>
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12"></a><a href="#__codelineno-9-12"><span class="linenos" data-linenos="12 "></span></a>
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13"></a><a href="#__codelineno-9-13"><span class="linenos" data-linenos="13 "></span></a><span class="k">\maketitle</span>
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14"></a><a href="#__codelineno-9-14"><span class="linenos" data-linenos="14 "></span></a>
+</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15"></a><a href="#__codelineno-9-15"><span class="linenos" data-linenos="15 "></span></a><span class="k">\section</span><span class="nb">{</span>一级标题<span class="nb">}</span>
+</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16"></a><a href="#__codelineno-9-16"><span class="linenos" data-linenos="16 "></span></a>
+</span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17"></a><a href="#__codelineno-9-17"><span class="linenos" data-linenos="17 "></span></a><span class="k">\subsection</span><span class="nb">{</span>二级标题<span class="nb">}</span>
+</span><span id="__span-9-18"><a id="__codelineno-9-18" name="__codelineno-9-18"></a><a href="#__codelineno-9-18"><span class="linenos" data-linenos="18 "></span></a>
+</span><span id="__span-9-19"><a id="__codelineno-9-19" name="__codelineno-9-19"></a><a href="#__codelineno-9-19"><span class="linenos" data-linenos="19 "></span></a>这里是正文. 
+</span><span id="__span-9-20"><a id="__codelineno-9-20" name="__codelineno-9-20"></a><a href="#__codelineno-9-20"><span class="linenos" data-linenos="20 "></span></a>
+</span><span id="__span-9-21"><a id="__codelineno-9-21" name="__codelineno-9-21"></a><a href="#__codelineno-9-21"><span class="linenos" data-linenos="21 "></span></a><span class="k">\subsection</span><span class="nb">{</span>二级标题<span class="nb">}</span>
+</span><span id="__span-9-22"><a id="__codelineno-9-22" name="__codelineno-9-22"></a><a href="#__codelineno-9-22"><span class="linenos" data-linenos="22 "></span></a>
+</span><span id="__span-9-23"><a id="__codelineno-9-23" name="__codelineno-9-23"></a><a href="#__codelineno-9-23"><span class="linenos" data-linenos="23 "></span></a>这里是正文. 
+</span><span id="__span-9-24"><a id="__codelineno-9-24" name="__codelineno-9-24"></a><a href="#__codelineno-9-24"><span class="linenos" data-linenos="24 "></span></a>
+</span><span id="__span-9-25"><a id="__codelineno-9-25" name="__codelineno-9-25"></a><a href="#__codelineno-9-25"><span class="linenos" data-linenos="25 "></span></a><span class="k">\end</span><span class="nb">{</span>document<span class="nb">}</span>
+</span></code></pre></div>
 <h4 id="_7">目录<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h4>
 <p>在有了章节的结构之后，使用 <code>\tableofcontents</code> 命令就可以在指定位置生成目录。通常带有目录的文件需要编译两次，因为需要先在目录中生成.toc 文件，再据此生成目录。</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">\documentclass</span><span class="na">[12pt, a4paper, oneside]</span><span class="nb">{</span>ctexart<span class="nb">}</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="k">\usepackage</span><span class="nb">{</span>amsmath, amsthm, amssymb, graphicx<span class="nb">}</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="k">\usepackage</span><span class="na">[bookmarks=true, colorlinks, citecolor=blue, linkcolor=black]</span><span class="nb">{</span>hyperref<span class="nb">}</span>
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="c">% 导言区</span>
-<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
-<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="k">\title</span><span class="nb">{</span>我的第一个<span class="k">\LaTeX</span> 文档<span class="nb">}</span>
-<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="k">\author</span><span class="nb">{</span>Dylaaan<span class="nb">}</span>
-<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="k">\date</span><span class="nb">{</span><span class="k">\today</span><span class="nb">}</span>
-<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>
-<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="k">\begin</span><span class="nb">{</span>document<span class="nb">}</span>
-<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>
-<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="k">\maketitle</span>
-<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>
-<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="k">\tableofcontents</span>
-<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>
-<a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="k">\section</span><span class="nb">{</span>一级标题<span class="nb">}</span>
-<a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a>
-<a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a><span class="k">\subsection</span><span class="nb">{</span>二级标题<span class="nb">}</span>
-<a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a>
-<a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a>这里是正文. 
-<a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a>
-<a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a><span class="k">\subsection</span><span class="nb">{</span>二级标题<span class="nb">}</span>
-<a id="__codelineno-10-24" name="__codelineno-10-24" href="#__codelineno-10-24"></a>
-<a id="__codelineno-10-25" name="__codelineno-10-25" href="#__codelineno-10-25"></a>这里是正文. 
-<a id="__codelineno-10-26" name="__codelineno-10-26" href="#__codelineno-10-26"></a>
-<a id="__codelineno-10-27" name="__codelineno-10-27" href="#__codelineno-10-27"></a><span class="k">\end</span><span class="nb">{</span>document<span class="nb">}</span>
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1"></a><a href="#__codelineno-10-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="k">\documentclass</span><span class="na">[12pt, a4paper, oneside]</span><span class="nb">{</span>ctexart<span class="nb">}</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2"></a><a href="#__codelineno-10-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="k">\usepackage</span><span class="nb">{</span>amsmath, amsthm, amssymb, graphicx<span class="nb">}</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3"></a><a href="#__codelineno-10-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="k">\usepackage</span><span class="na">[bookmarks=true, colorlinks, citecolor=blue, linkcolor=black]</span><span class="nb">{</span>hyperref<span class="nb">}</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4"></a><a href="#__codelineno-10-4"><span class="linenos" data-linenos=" 4 "></span></a>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5"></a><a href="#__codelineno-10-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="c">% 导言区</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6"></a><a href="#__codelineno-10-6"><span class="linenos" data-linenos=" 6 "></span></a>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7"></a><a href="#__codelineno-10-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="k">\title</span><span class="nb">{</span>我的第一个<span class="k">\LaTeX</span> 文档<span class="nb">}</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8"></a><a href="#__codelineno-10-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="k">\author</span><span class="nb">{</span>Dylaaan<span class="nb">}</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9"></a><a href="#__codelineno-10-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="k">\date</span><span class="nb">{</span><span class="k">\today</span><span class="nb">}</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10"></a><a href="#__codelineno-10-10"><span class="linenos" data-linenos="10 "></span></a>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11"></a><a href="#__codelineno-10-11"><span class="linenos" data-linenos="11 "></span></a><span class="k">\begin</span><span class="nb">{</span>document<span class="nb">}</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12"></a><a href="#__codelineno-10-12"><span class="linenos" data-linenos="12 "></span></a>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13"></a><a href="#__codelineno-10-13"><span class="linenos" data-linenos="13 "></span></a><span class="k">\maketitle</span>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14"></a><a href="#__codelineno-10-14"><span class="linenos" data-linenos="14 "></span></a>
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15"></a><a href="#__codelineno-10-15"><span class="linenos" data-linenos="15 "></span></a><span class="k">\tableofcontents</span>
+</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16"></a><a href="#__codelineno-10-16"><span class="linenos" data-linenos="16 "></span></a>
+</span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17"></a><a href="#__codelineno-10-17"><span class="linenos" data-linenos="17 "></span></a><span class="k">\section</span><span class="nb">{</span>一级标题<span class="nb">}</span>
+</span><span id="__span-10-18"><a id="__codelineno-10-18" name="__codelineno-10-18"></a><a href="#__codelineno-10-18"><span class="linenos" data-linenos="18 "></span></a>
+</span><span id="__span-10-19"><a id="__codelineno-10-19" name="__codelineno-10-19"></a><a href="#__codelineno-10-19"><span class="linenos" data-linenos="19 "></span></a><span class="k">\subsection</span><span class="nb">{</span>二级标题<span class="nb">}</span>
+</span><span id="__span-10-20"><a id="__codelineno-10-20" name="__codelineno-10-20"></a><a href="#__codelineno-10-20"><span class="linenos" data-linenos="20 "></span></a>
+</span><span id="__span-10-21"><a id="__codelineno-10-21" name="__codelineno-10-21"></a><a href="#__codelineno-10-21"><span class="linenos" data-linenos="21 "></span></a>这里是正文. 
+</span><span id="__span-10-22"><a id="__codelineno-10-22" name="__codelineno-10-22"></a><a href="#__codelineno-10-22"><span class="linenos" data-linenos="22 "></span></a>
+</span><span id="__span-10-23"><a id="__codelineno-10-23" name="__codelineno-10-23"></a><a href="#__codelineno-10-23"><span class="linenos" data-linenos="23 "></span></a><span class="k">\subsection</span><span class="nb">{</span>二级标题<span class="nb">}</span>
+</span><span id="__span-10-24"><a id="__codelineno-10-24" name="__codelineno-10-24"></a><a href="#__codelineno-10-24"><span class="linenos" data-linenos="24 "></span></a>
+</span><span id="__span-10-25"><a id="__codelineno-10-25" name="__codelineno-10-25"></a><a href="#__codelineno-10-25"><span class="linenos" data-linenos="25 "></span></a>这里是正文. 
+</span><span id="__span-10-26"><a id="__codelineno-10-26" name="__codelineno-10-26"></a><a href="#__codelineno-10-26"><span class="linenos" data-linenos="26 "></span></a>
+</span><span id="__span-10-27"><a id="__codelineno-10-27" name="__codelineno-10-27"></a><a href="#__codelineno-10-27"><span class="linenos" data-linenos="27 "></span></a><span class="k">\end</span><span class="nb">{</span>document<span class="nb">}</span>
+</span></code></pre></div>
 <h4 id="_8">图片<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h4>
 <p>插入图片需要使用 <code>graphicx</code> 宏包，建议使用如下方式：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">\begin</span><span class="nb">{</span>figure<span class="nb">}</span>[htbp]
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="k">\centering</span>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="k">\includegraphics</span><span class="na">[width=8cm]</span><span class="nb">{</span>图片.jpg<span class="nb">}</span>
-<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="k">\caption</span><span class="nb">{</span>图片标题<span class="nb">}</span>
-<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="k">\end</span><span class="nb">{</span>figure<span class="nb">}</span>
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1"></a><a href="#__codelineno-11-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">\begin</span><span class="nb">{</span>figure<span class="nb">}</span>[htbp]
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2"></a><a href="#__codelineno-11-2"><span class="linenos" data-linenos="2 "></span></a>    <span class="k">\centering</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3"></a><a href="#__codelineno-11-3"><span class="linenos" data-linenos="3 "></span></a>    <span class="k">\includegraphics</span><span class="na">[width=8cm]</span><span class="nb">{</span>图片.jpg<span class="nb">}</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4"></a><a href="#__codelineno-11-4"><span class="linenos" data-linenos="4 "></span></a>    <span class="k">\caption</span><span class="nb">{</span>图片标题<span class="nb">}</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5"></a><a href="#__codelineno-11-5"><span class="linenos" data-linenos="5 "></span></a><span class="k">\end</span><span class="nb">{</span>figure<span class="nb">}</span>
+</span></code></pre></div>
 <p>其中，<code>[htbp]</code> 的作用是自动选择插入图片的最优位置，<code>\centering</code> 设置让图片居中，<code>[width=8cm]</code> 设置了图片的宽度为 8cm，<code>\caption{}</code> 用于设置图片的标题。</p>
 <h4 id="_9">表格<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h4>
 <p>LaTeX 中表格的插入较为麻烦，可以直接使用 <a href="https://link.zhihu.com/?target=https%3A//www.tablesgenerator.com/%23">Create LaTeX tables online – TablesGenerator.com</a> 来生成。建议使用如下方式：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">\begin</span><span class="nb">{</span>table<span class="nb">}</span>[htbp]
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="k">\centering</span>
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="k">\caption</span><span class="nb">{</span>表格标题<span class="nb">}</span>
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    <span class="k">\begin</span><span class="nb">{</span>tabular<span class="nb">}{</span>ccc<span class="nb">}</span>
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>        1 <span class="nb">&amp;</span> 2 <span class="nb">&amp;</span> 3 <span class="k">\\</span>
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>        4 <span class="nb">&amp;</span> 5 <span class="nb">&amp;</span> 6 <span class="k">\\</span>
-<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>        7 <span class="nb">&amp;</span> 8 <span class="nb">&amp;</span> 9
-<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>    <span class="k">\end</span><span class="nb">{</span>tabular<span class="nb">}</span>
-<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="k">\end</span><span class="nb">{</span>table<span class="nb">}</span>
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1"></a><a href="#__codelineno-12-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">\begin</span><span class="nb">{</span>table<span class="nb">}</span>[htbp]
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2"></a><a href="#__codelineno-12-2"><span class="linenos" data-linenos="2 "></span></a>    <span class="k">\centering</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3"></a><a href="#__codelineno-12-3"><span class="linenos" data-linenos="3 "></span></a>    <span class="k">\caption</span><span class="nb">{</span>表格标题<span class="nb">}</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4"></a><a href="#__codelineno-12-4"><span class="linenos" data-linenos="4 "></span></a>    <span class="k">\begin</span><span class="nb">{</span>tabular<span class="nb">}{</span>ccc<span class="nb">}</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5"></a><a href="#__codelineno-12-5"><span class="linenos" data-linenos="5 "></span></a>        1 <span class="nb">&amp;</span> 2 <span class="nb">&amp;</span> 3 <span class="k">\\</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6"></a><a href="#__codelineno-12-6"><span class="linenos" data-linenos="6 "></span></a>        4 <span class="nb">&amp;</span> 5 <span class="nb">&amp;</span> 6 <span class="k">\\</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7"></a><a href="#__codelineno-12-7"><span class="linenos" data-linenos="7 "></span></a>        7 <span class="nb">&amp;</span> 8 <span class="nb">&amp;</span> 9
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8"></a><a href="#__codelineno-12-8"><span class="linenos" data-linenos="8 "></span></a>    <span class="k">\end</span><span class="nb">{</span>tabular<span class="nb">}</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9"></a><a href="#__codelineno-12-9"><span class="linenos" data-linenos="9 "></span></a><span class="k">\end</span><span class="nb">{</span>table<span class="nb">}</span>
+</span></code></pre></div>
 <h4 id="_10">列表<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h4>
 <p>LaTeX 中的列表环境包含无序列表 <code>itemize</code>、有序列表 <code>enumerate</code> 和描述 <code>description</code>，以 <code>enumerate</code> 为例，用法如下：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">\begin</span><span class="nb">{</span>enumerate<span class="nb">}</span>
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    <span class="k">\item</span> 这是第一点; 
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="k">\item</span> 这是第二点;
-<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="k">\item</span> 这是第三点. 
-<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="k">\end</span><span class="nb">{</span>enumerate<span class="nb">}</span>
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1"></a><a href="#__codelineno-13-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">\begin</span><span class="nb">{</span>enumerate<span class="nb">}</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2"></a><a href="#__codelineno-13-2"><span class="linenos" data-linenos="2 "></span></a>    <span class="k">\item</span> 这是第一点; 
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3"></a><a href="#__codelineno-13-3"><span class="linenos" data-linenos="3 "></span></a>    <span class="k">\item</span> 这是第二点;
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4"></a><a href="#__codelineno-13-4"><span class="linenos" data-linenos="4 "></span></a>    <span class="k">\item</span> 这是第三点. 
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5"></a><a href="#__codelineno-13-5"><span class="linenos" data-linenos="5 "></span></a><span class="k">\end</span><span class="nb">{</span>enumerate<span class="nb">}</span>
+</span></code></pre></div>
 <p>另外，也可以自定义 <code>\item</code> 的样式：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">\begin</span><span class="nb">{</span>enumerate<span class="nb">}</span>
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    <span class="k">\item</span><span class="na">[(1)]</span> 这是第一点; 
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>    <span class="k">\item</span><span class="na">[(2)]</span> 这是第二点;
-<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>    <span class="k">\item</span><span class="na">[(3)]</span> 这是第三点. 
-<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="k">\end</span><span class="nb">{</span>enumerate<span class="nb">}</span>
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1"></a><a href="#__codelineno-14-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">\begin</span><span class="nb">{</span>enumerate<span class="nb">}</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2"></a><a href="#__codelineno-14-2"><span class="linenos" data-linenos="2 "></span></a>    <span class="k">\item</span><span class="na">[(1)]</span> 这是第一点; 
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3"></a><a href="#__codelineno-14-3"><span class="linenos" data-linenos="3 "></span></a>    <span class="k">\item</span><span class="na">[(2)]</span> 这是第二点;
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4"></a><a href="#__codelineno-14-4"><span class="linenos" data-linenos="4 "></span></a>    <span class="k">\item</span><span class="na">[(3)]</span> 这是第三点. 
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5"></a><a href="#__codelineno-14-5"><span class="linenos" data-linenos="5 "></span></a><span class="k">\end</span><span class="nb">{</span>enumerate<span class="nb">}</span>
+</span></code></pre></div>
 <h4 id="_11">定理环境<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h4>
 <p>定理环境需要使用 <code>amsthm</code> 宏包，首先在导言区加入：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>\newtheorem{theorem}{定理}[section]
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1"></a><a href="#__codelineno-15-1"><span class="linenos" data-linenos="1 "></span></a>\newtheorem{theorem}{定理}[section]
+</span></code></pre></div>
 <p>其中 <code>{theorem}</code> 是环境的名称，<code>{定理}</code> 设置了该环境显示的名称是“定理”，<code>[section]</code> 的作用是让 <code>theorem</code> 环境在每个 section 中单独编号。在正文中，用如下方式来加入一条定理：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">\begin</span><span class="nb">{</span>theorem<span class="nb">}</span>[定理名称]
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>    这里是定理的内容. 
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="k">\end</span><span class="nb">{</span>theorem<span class="nb">}</span>
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1"></a><a href="#__codelineno-16-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">\begin</span><span class="nb">{</span>theorem<span class="nb">}</span>[定理名称]
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2"></a><a href="#__codelineno-16-2"><span class="linenos" data-linenos="2 "></span></a>    这里是定理的内容. 
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3"></a><a href="#__codelineno-16-3"><span class="linenos" data-linenos="3 "></span></a><span class="k">\end</span><span class="nb">{</span>theorem<span class="nb">}</span>
+</span></code></pre></div>
 <p>其中 <code>[定理名称]</code> 不是必须的。另外，我们还可以建立新的环境，如果要让新的环境和 <code>theorem</code> 环境一起计数的话，可以用如下方式：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">\newtheorem</span><span class="nb">{</span>theorem<span class="nb">}{</span>定理<span class="nb">}</span>[section]
-<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="k">\newtheorem</span><span class="nb">{</span>definition<span class="nb">}</span>[theorem]<span class="nb">{</span>定义<span class="nb">}</span>
-<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="k">\newtheorem</span><span class="nb">{</span>lemma<span class="nb">}</span>[theorem]<span class="nb">{</span>引理<span class="nb">}</span>
-<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="k">\newtheorem</span><span class="nb">{</span>corollary<span class="nb">}</span>[theorem]<span class="nb">{</span>推论<span class="nb">}</span>
-<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="k">\newtheorem</span><span class="nb">{</span>example<span class="nb">}</span>[theorem]<span class="nb">{</span>例<span class="nb">}</span>
-<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="k">\newtheorem</span><span class="nb">{</span>proposition<span class="nb">}</span>[theorem]<span class="nb">{</span>命题<span class="nb">}</span>
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1"></a><a href="#__codelineno-17-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">\newtheorem</span><span class="nb">{</span>theorem<span class="nb">}{</span>定理<span class="nb">}</span>[section]
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2"></a><a href="#__codelineno-17-2"><span class="linenos" data-linenos="2 "></span></a><span class="k">\newtheorem</span><span class="nb">{</span>definition<span class="nb">}</span>[theorem]<span class="nb">{</span>定义<span class="nb">}</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3"></a><a href="#__codelineno-17-3"><span class="linenos" data-linenos="3 "></span></a><span class="k">\newtheorem</span><span class="nb">{</span>lemma<span class="nb">}</span>[theorem]<span class="nb">{</span>引理<span class="nb">}</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4"></a><a href="#__codelineno-17-4"><span class="linenos" data-linenos="4 "></span></a><span class="k">\newtheorem</span><span class="nb">{</span>corollary<span class="nb">}</span>[theorem]<span class="nb">{</span>推论<span class="nb">}</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5"></a><a href="#__codelineno-17-5"><span class="linenos" data-linenos="5 "></span></a><span class="k">\newtheorem</span><span class="nb">{</span>example<span class="nb">}</span>[theorem]<span class="nb">{</span>例<span class="nb">}</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6"></a><a href="#__codelineno-17-6"><span class="linenos" data-linenos="6 "></span></a><span class="k">\newtheorem</span><span class="nb">{</span>proposition<span class="nb">}</span>[theorem]<span class="nb">{</span>命题<span class="nb">}</span>
+</span></code></pre></div>
 <p>另外，定理的证明可以直接用 <code>proof</code> 环境。</p>
 <h4 id="_12">页面<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h4>
 <p>最开始选择文件类型时，我们设置的页面大小是 a4paper，除此之外，我们也可以修改页面大小为 b5paper 等等。</p>
 <p>一般情况下，LaTeX 默认的页边距很大，为了让每一页显示的内容更多一些，我们可以使用 <code>geometry</code> 宏包，并在导言区加入以下代码：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">\usepackage</span><span class="nb">{</span>geometry<span class="nb">}</span>
-<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="k">\geometry</span><span class="nb">{</span>left=2.54cm, right=2.54cm, top=3.18cm, bottom=3.18cm<span class="nb">}</span>
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1"></a><a href="#__codelineno-18-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">\usepackage</span><span class="nb">{</span>geometry<span class="nb">}</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2"></a><a href="#__codelineno-18-2"><span class="linenos" data-linenos="2 "></span></a><span class="k">\geometry</span><span class="nb">{</span>left=2.54cm, right=2.54cm, top=3.18cm, bottom=3.18cm<span class="nb">}</span>
+</span></code></pre></div>
 <p>另外，为了设置行间距，可以使用如下代码：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">\linespread</span><span class="nb">{</span>1.5<span class="nb">}</span>
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1"></a><a href="#__codelineno-19-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">\linespread</span><span class="nb">{</span>1.5<span class="nb">}</span>
+</span></code></pre></div>
 <h4 id="_13">页码<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h4>
 <p>默认的页码编码方式是阿拉伯数字，用户也可以自己设置为小写罗马数字：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">\pagenumbering</span><span class="nb">{</span>roman<span class="nb">}</span>
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1"></a><a href="#__codelineno-20-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">\pagenumbering</span><span class="nb">{</span>roman<span class="nb">}</span>
+</span></code></pre></div>
 <p>另外，<code>aiph</code> 表示小写字母，<code>Aiph</code> 表示大写字母，<code>Roman</code> 表示大写罗马数字，<code>arabic</code> 表示默认的阿拉伯数字。如果要设置页码的话，可以用如下代码来设置页码从 0 开始：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">\setcounter</span><span class="nb">{</span>page<span class="nb">}{</span>0<span class="nb">}</span>
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1"></a><a href="#__codelineno-21-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">\setcounter</span><span class="nb">{</span>page<span class="nb">}{</span>0<span class="nb">}</span>
+</span></code></pre></div>
 <h4 id="_14">数学公式的输入方式<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h4>
 <h4 id="_15">行内公式<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h4>
 <p>行内公式通常使用 <code>$..$</code> 来输入，这通常被称为公式环境，例如：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>若<span class="s">$</span><span class="nb">a&gt;</span><span class="m">0</span><span class="s">$</span>, <span class="s">$</span><span class="nb">b&gt;</span><span class="m">0</span><span class="s">$</span>, 则<span class="s">$</span><span class="nb">a</span><span class="o">+</span><span class="nb">b&gt;</span><span class="m">0</span><span class="s">$</span>.
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1"></a><a href="#__codelineno-22-1"><span class="linenos" data-linenos="1 "></span></a>若<span class="s">$</span><span class="nb">a&gt;</span><span class="m">0</span><span class="s">$</span>, <span class="s">$</span><span class="nb">b&gt;</span><span class="m">0</span><span class="s">$</span>, 则<span class="s">$</span><span class="nb">a</span><span class="o">+</span><span class="nb">b&gt;</span><span class="m">0</span><span class="s">$</span>.
+</span></code></pre></div>
 <p>若 <span class="arithmatex">\(a&gt;0\)</span>, <span class="arithmatex">\(b&gt;0\)</span>, 则 <span class="arithmatex">\(a+b&gt;0\)</span>.</p>
 <p>公式环境通常使用特殊的字体，并且默认为斜体。需要注意的是，只要是公式，就需要放入公式环境中。如果需要在行内公式中展现出行间公式的效果，可以在前面加入 <code>\displaystyle</code>，例如</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>设<span class="s">$</span><span class="nv">\displaystyle\lim</span><span class="nb">_{n</span><span class="nv">\to\infty</span><span class="nb">}x_n</span><span class="o">=</span><span class="nb">x</span><span class="s">$</span>.
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1"></a><a href="#__codelineno-23-1"><span class="linenos" data-linenos="1 "></span></a>设<span class="s">$</span><span class="nv">\displaystyle\lim</span><span class="nb">_{n</span><span class="nv">\to\infty</span><span class="nb">}x_n</span><span class="o">=</span><span class="nb">x</span><span class="s">$</span>.
+</span></code></pre></div>
 <p>设 <span class="arithmatex">\(\displaystyle\lim_{n\to\infty}x_n=x\)</span></p>
 <h4 id="_16">行间公式<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h4>
 <p>行间公式需要用 <code>\[..\]</code> 或者 <code>$$..$$</code> 来输入，推荐使用 <code>\[..\]</code>，输入方式如下：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>若<span class="s">$</span><span class="nb">a&gt;</span><span class="m">0</span><span class="s">$</span>, <span class="s">$</span><span class="nb">b&gt;</span><span class="m">0</span><span class="s">$</span>, 则
-<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="sb">\[</span>
-<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="nb">a</span><span class="o">+</span><span class="nb">b&gt;</span><span class="m">0</span><span class="nb">.</span>
-<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="s">\]</span>
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1"></a><a href="#__codelineno-24-1"><span class="linenos" data-linenos="1 "></span></a>若<span class="s">$</span><span class="nb">a&gt;</span><span class="m">0</span><span class="s">$</span>, <span class="s">$</span><span class="nb">b&gt;</span><span class="m">0</span><span class="s">$</span>, 则
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2"></a><a href="#__codelineno-24-2"><span class="linenos" data-linenos="2 "></span></a><span class="sb">\[</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3"></a><a href="#__codelineno-24-3"><span class="linenos" data-linenos="3 "></span></a><span class="nb">a</span><span class="o">+</span><span class="nb">b&gt;</span><span class="m">0</span><span class="nb">.</span>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4"></a><a href="#__codelineno-24-4"><span class="linenos" data-linenos="4 "></span></a><span class="s">\]</span>
+</span></code></pre></div>
 <p>若 <span class="arithmatex">\(a&gt;0, b&gt;0\)</span>, 则</p>
 <p><span class="arithmatex">\(a+b&gt;0.\)</span></p>
 <p>关于具体的输入方式，可以参考 <a href="https://link.zhihu.com/?target=https%3A//www.latexlive.com/">在线 LaTeX 公式编辑器-编辑器 (latexlive.com)</a>，在这里只列举一些需要注意的。</p>
@@ -7361,35 +7361,35 @@
 <p>对于加粗的公式，建议使用 <code>bm</code> 宏包，并且用命令 <code>\bm{}</code> 来加粗，这可以保留公式的斜体。</p>
 <h4 id="_21">大括号<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h4>
 <p>在这里可以使用 <code>cases</code> 环境，可以用于分段函数或者方程组，例如</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="sb">$$</span>
-<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="nb">f</span><span class="o">(</span><span class="nb">x</span><span class="o">)=</span><span class="nv">\begin</span><span class="nb">{cases}</span>
-<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="nb">    x, &amp; x&gt;</span><span class="m">0</span><span class="nb">, </span><span class="nv">\\</span>
-<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="nb">    </span><span class="o">-</span><span class="nb">x, &amp; x</span><span class="nv">\leq</span><span class="nb"> </span><span class="m">0</span><span class="nb">.</span>
-<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="nv">\end</span><span class="nb">{cases}</span>
-<a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a><span class="s">$$</span>
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1"></a><a href="#__codelineno-25-1"><span class="linenos" data-linenos="1 "></span></a><span class="sb">$$</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2"></a><a href="#__codelineno-25-2"><span class="linenos" data-linenos="2 "></span></a><span class="nb">f</span><span class="o">(</span><span class="nb">x</span><span class="o">)=</span><span class="nv">\begin</span><span class="nb">{cases}</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3"></a><a href="#__codelineno-25-3"><span class="linenos" data-linenos="3 "></span></a><span class="nb">    x, &amp; x&gt;</span><span class="m">0</span><span class="nb">, </span><span class="nv">\\</span>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4"></a><a href="#__codelineno-25-4"><span class="linenos" data-linenos="4 "></span></a><span class="nb">    </span><span class="o">-</span><span class="nb">x, &amp; x</span><span class="nv">\leq</span><span class="nb"> </span><span class="m">0</span><span class="nb">.</span>
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5"></a><a href="#__codelineno-25-5"><span class="linenos" data-linenos="5 "></span></a><span class="nv">\end</span><span class="nb">{cases}</span>
+</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6"></a><a href="#__codelineno-25-6"><span class="linenos" data-linenos="6 "></span></a><span class="s">$$</span>
+</span></code></pre></div>
 <p>效果为</p>
 <p><span class="arithmatex">\(f(x)=\begin{cases} x, &amp; x&gt;0, \\ -x, &amp; x\leq 0. \end{cases}\)</span></p>
 <h4 id="_22">多行公式<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h4>
 <p>多行公式通常使用 <code>aligned</code> 环境，例如</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="sb">$$</span>
-<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="nv">\begin</span><span class="nb">{aligned}</span>
-<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="nb">a &amp; </span><span class="o">=</span><span class="nb">b</span><span class="o">+</span><span class="nb">c </span><span class="nv">\\</span>
-<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="nb">&amp; </span><span class="o">=</span><span class="nb">d</span><span class="o">+</span><span class="nb">e</span>
-<a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="nv">\end</span><span class="nb">{aligned}</span>
-<a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a><span class="s">$$</span>
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1"></a><a href="#__codelineno-26-1"><span class="linenos" data-linenos="1 "></span></a><span class="sb">$$</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2"></a><a href="#__codelineno-26-2"><span class="linenos" data-linenos="2 "></span></a><span class="nv">\begin</span><span class="nb">{aligned}</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3"></a><a href="#__codelineno-26-3"><span class="linenos" data-linenos="3 "></span></a><span class="nb">a &amp; </span><span class="o">=</span><span class="nb">b</span><span class="o">+</span><span class="nb">c </span><span class="nv">\\</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4"></a><a href="#__codelineno-26-4"><span class="linenos" data-linenos="4 "></span></a><span class="nb">&amp; </span><span class="o">=</span><span class="nb">d</span><span class="o">+</span><span class="nb">e</span>
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5"></a><a href="#__codelineno-26-5"><span class="linenos" data-linenos="5 "></span></a><span class="nv">\end</span><span class="nb">{aligned}</span>
+</span><span id="__span-26-6"><a id="__codelineno-26-6" name="__codelineno-26-6"></a><a href="#__codelineno-26-6"><span class="linenos" data-linenos="6 "></span></a><span class="s">$$</span>
+</span></code></pre></div>
 <p>效果为</p>
 <p><span class="arithmatex">\(\begin{aligned} a &amp; =b+c \\ &amp; =d+e \end{aligned}\)</span></p>
 <h4 id="_23">矩阵和行列式<a class="headerlink" href="#_23" title="Permanent link">&para;</a></h4>
 <p>矩阵可以用 <code>bmatrix</code> 环境和 <code>pmatrix</code> 环境，分别为方括号和圆括号，例如</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="sb">$$</span>
-<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="nv">\begin</span><span class="nb">{bmatrix}</span>
-<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="nb">    a &amp; b </span><span class="nv">\\</span>
-<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="nb">    c &amp; d</span>
-<a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="nv">\end</span><span class="nb">{bmatrix}</span>
-<a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a><span class="s">$$</span>
-</code></pre></div>
+<div class="language-tex highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1"></a><a href="#__codelineno-27-1"><span class="linenos" data-linenos="1 "></span></a><span class="sb">$$</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2"></a><a href="#__codelineno-27-2"><span class="linenos" data-linenos="2 "></span></a><span class="nv">\begin</span><span class="nb">{bmatrix}</span>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3"></a><a href="#__codelineno-27-3"><span class="linenos" data-linenos="3 "></span></a><span class="nb">    a &amp; b </span><span class="nv">\\</span>
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4"></a><a href="#__codelineno-27-4"><span class="linenos" data-linenos="4 "></span></a><span class="nb">    c &amp; d</span>
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5"></a><a href="#__codelineno-27-5"><span class="linenos" data-linenos="5 "></span></a><span class="nv">\end</span><span class="nb">{bmatrix}</span>
+</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6"></a><a href="#__codelineno-27-6"><span class="linenos" data-linenos="6 "></span></a><span class="s">$$</span>
+</span></code></pre></div>
 <p>效果为
 $$
  \begin{bmatrix} a &amp; b \ c &amp; d \end{bmatrix} 

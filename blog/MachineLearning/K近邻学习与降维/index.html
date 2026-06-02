@@ -6907,15 +6907,15 @@
 <p>kd 树构造完成后，给出一个测试样本 <span class="arithmatex">\(t\)</span>，如何在训练集中检索距离测试样本最近的 k 个训练样本呢？具体过程如下：</p>
 <p>1、从根节点出发，递归地向下访问 kd 树，如果测试样本当前维度的坐标值小于切分值（也就是所有训练样本中该维坐标的中位数），则向下访问左子树，否则向下访问右子树，直至到达叶节点 <span class="arithmatex">\(x\)</span>；以该叶节点为当前测试样本的“最近点”；</p>
 <p>2、记录测试样本 <span class="arithmatex">\(t\)</span> 到当前“最近点”<span class="arithmatex">\(x\)</span> 的距离 <span class="arithmatex">\(d\)</span>，如果该距离 <span class="arithmatex">\(d\)</span> 比“最近点”<span class="arithmatex">\(x\)</span> 到父节点 <span class="arithmatex">\(f(x)\)</span> 的距离小，则说明 <span class="arithmatex">\(x\)</span> 的兄弟节点中不存在到测试样本 <span class="arithmatex">\(t\)</span> 距离更近的样本点，可以直接跳过搜索（否则不能跳过，必须一一计算测试样本 <span class="arithmatex">\(t\)</span> 到兄弟节点中所有样本点的距离，看是否有距离比 <span class="arithmatex">\(d\)</span> 小的，如果有就更新“最近点”），此时回退到父节点 <span class="arithmatex">\(f(x)\)</span> 的兄弟节点树，通过判断 <span class="arithmatex">\(d\)</span> 和 <strong>测试样本到父节点的兄弟节点树的根节点的距离</strong> 的大小，如果 <span class="arithmatex">\(d\)</span> 更小，则该兄弟节点树也可以跳过(否则必须一一计算距离判断和 <span class="arithmatex">\(d\)</span> 的大小关系)，然后继续判断 d 和父节点的父节点的距离大小关系，来决定是否剪枝；</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>1、从根结点出发，递归地向下访问kd树。若预测样本 S 的坐标在当前维小于切分点，则向左访问，反之，向右访问，直到访问到叶节点，取该叶节点作为当前 S 的最近邻点。
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>2、以 S 和当前最近邻点做圆。
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>3、从当前叶节点回退父节点，并访问父节点的另一个分支，检查该节点或者子空间是否与圆相交
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>4、若相交，则需要往下访问子节点，查找是否存在比当前最近邻点更近的节点
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>5、若存在更近的样本，则更新最近邻点，并重复步骤2
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>6、若不存在，则重复步骤3
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>7、若不相交，则不需要访问这一分支，继续回退到上一层父节点，重复步骤3
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>8、退回到根节点后结束搜索过程，并获得最近邻点。
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a><a href="#__codelineno-0-1"><span class="linenos" data-linenos="1 "></span></a>1、从根结点出发，递归地向下访问kd树。若预测样本 S 的坐标在当前维小于切分点，则向左访问，反之，向右访问，直到访问到叶节点，取该叶节点作为当前 S 的最近邻点。
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a><a href="#__codelineno-0-2"><span class="linenos" data-linenos="2 "></span></a>2、以 S 和当前最近邻点做圆。
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3"></a><a href="#__codelineno-0-3"><span class="linenos" data-linenos="3 "></span></a>3、从当前叶节点回退父节点，并访问父节点的另一个分支，检查该节点或者子空间是否与圆相交
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4"></a><a href="#__codelineno-0-4"><span class="linenos" data-linenos="4 "></span></a>4、若相交，则需要往下访问子节点，查找是否存在比当前最近邻点更近的节点
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5"></a><a href="#__codelineno-0-5"><span class="linenos" data-linenos="5 "></span></a>5、若存在更近的样本，则更新最近邻点，并重复步骤2
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6"></a><a href="#__codelineno-0-6"><span class="linenos" data-linenos="6 "></span></a>6、若不存在，则重复步骤3
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7"></a><a href="#__codelineno-0-7"><span class="linenos" data-linenos="7 "></span></a>7、若不相交，则不需要访问这一分支，继续回退到上一层父节点，重复步骤3
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8"></a><a href="#__codelineno-0-8"><span class="linenos" data-linenos="8 "></span></a>8、退回到根节点后结束搜索过程，并获得最近邻点。
+</span></code></pre></div>
 <p>这里“检查该节点或者子空间是否与圆相交”的方法就是判断 <span class="arithmatex">\(d\)</span> 和 <strong>当前“最近点”到分割点的距离</strong> 的大小关系，如果 <span class="arithmatex">\(d\)</span> 小，则说明不相交，可以跳过，提高搜索效率；否则不能跳过；</p>
 <p>以上步骤实现了搜索距离测试样本 <strong>最近点</strong>，如何实现前 k 个最近点的搜索呢？用最大堆实现。用前面的算法从上至下搜索到的第一个叶子节点作为最大堆的第一个节点，在往上回退的过程当中：</p>
 <ul>

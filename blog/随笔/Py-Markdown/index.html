@@ -6663,9 +6663,9 @@
 <p><strong>Admonition (告诫框)</strong></p>
 <ul>
 <li><strong>PyMdownx 语法</strong>:
-    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>!!! note &quot;这是一个标题&quot;
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    这里是告诫框的内容。
-</code></pre></div></li>
+    <div class="language-markdown highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a><a href="#__codelineno-0-1"><span class="linenos" data-linenos="1 "></span></a>!!! note &quot;这是一个标题&quot;
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a><a href="#__codelineno-0-2"><span class="linenos" data-linenos="2 "></span></a>    这里是告诫框的内容。
+</span></code></pre></div></li>
 <li><strong>Typora 中</strong>: 会被看作一个普通的 <code>&lt;blockquote&gt;</code>，<code>!!! note ...</code> 这行字会原样显示在里面。</li>
 <li><strong>核心差异</strong>: Typora 不认识 <code>!!!</code> 是一个指令，而 PyMdownx 会把它编译成一个带 <code>class="admonition note"</code> 的 <code>&lt;div&gt;</code> 容器，并配以相应的 CSS 和图标。</li>
 </ul>
@@ -6674,9 +6674,9 @@
 <p><strong>Details (可折叠块)</strong></p>
 <ul>
 <li><strong>PyMdownx 语法</strong>:
-    <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>???+ info &quot;点击展开&quot;
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    这里是隐藏的内容。
-</code></pre></div></li>
+    <div class="language-markdown highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1"></a><a href="#__codelineno-1-1"><span class="linenos" data-linenos="1 "></span></a>???+ info &quot;点击展开&quot;
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2"></a><a href="#__codelineno-1-2"><span class="linenos" data-linenos="2 "></span></a>    这里是隐藏的内容。
+</span></code></pre></div></li>
 <li><strong>Typora 中</strong>: 和 Admonition 一样，被视为普通的 <code>&lt;blockquote&gt;</code>。</li>
 <li><strong>核心差异</strong>: 这需要生成 HTML 的 <code>&lt;details&gt;</code> 和 <code>&lt;summary&gt;</code> 标签来实现原生的折叠功能。Typora 没有这个功能。</li>
 </ul>
@@ -6686,13 +6686,13 @@
 <ul>
 <li>
 <p><strong>PyMdownx 语法</strong>:
-    <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>=== &quot;C++&quot;
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    ```cpp
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    // C++ code
-</code></pre></div>
+    <div class="language-markdown highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1"></a><a href="#__codelineno-2-1"><span class="linenos" data-linenos="1 "></span></a>=== &quot;C++&quot;
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2"></a><a href="#__codelineno-2-2"><span class="linenos" data-linenos="2 "></span></a>    ```cpp
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3"></a><a href="#__codelineno-2-3"><span class="linenos" data-linenos="3 "></span></a>    // C++ code
+</span></code></pre></div>
     === "Python"
-        <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Python code</span>
-</code></pre></div></p>
+        <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1"></a><a href="#__codelineno-3-1"><span class="linenos" data-linenos="1 "></span></a><span class="c1"># Python code</span>
+</span></code></pre></div></p>
 <p><code>``
     *   **Typora 中**:</code>===` 会被渲染成一条水平分割线。
     *   <strong>核心差异</strong>: 实现标签页需要复杂的 HTML 结构和 JavaScript 交互逻辑，这超出了 Markdown 编辑器的范畴，是网站生成器的工作。</p>
@@ -6745,9 +6745,9 @@
 <ul>
 <li>
 <p><strong>PyMdownx 语法</strong>:</p>
-<p><div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="gh"># A Header {: #my-id .my-class }</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>A paragraph.{: style=&quot;color: red;&quot; }
-</code></pre></div>
+<p><div class="language-markdown highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1"></a><a href="#__codelineno-4-1"><span class="linenos" data-linenos="1 "></span></a><span class="gh"># A Header {: #my-id .my-class }</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2"></a><a href="#__codelineno-4-2"><span class="linenos" data-linenos="2 "></span></a>A paragraph.{: style=&quot;color: red;&quot; }
+</span></code></pre></div>
     *   <strong>Typora 中</strong>: <code>{...}</code> 这部分会作为纯文本显示。
     *   <strong>核心差异</strong>: 这个功能是 Markdown 和 CSS/JS 之间的“桥梁”。它允许你精确控制最终 HTML 元素的属性，以便应用样式或进行脚本操作。Typora 的目标是渲染内容本身，而不是其元数据。</p>
 </li>
