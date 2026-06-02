@@ -948,7 +948,7 @@ filter: progid:DXImageTransform.Microsoft.BasicImage(grayscale=1);
 
 
 /* ==========================================================================
-   Code blocks: aligned with gzhSLAM
+   Code blocks: aligned with Pointcept-KeypointDetection
    ========================================================================== */
 
 code,
@@ -973,33 +973,27 @@ pre {
   border: 2px solid #e0e0e0;
   border-spacing: 0;
   border-collapse: collapse;
-  border-radius: 8px;
+  border-radius: 24px !important;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
 }
 
 .md-typeset table.highlighttable tr td,
 .md-typeset table.codehilitetable tr td {
+  padding: 0 !important;
   vertical-align: top !important;
-  padding-top: 12px !important;
-  padding-bottom: 12px !important;
   border: none !important;
-  line-height: 1.6 !important;
 }
 
 .md-typeset table.highlighttable tr td.linenos pre,
 .md-typeset table.highlighttable tr td.code pre,
-.md-typeset table.highlighttable tr td.code pre code,
-.md-typeset table.highlighttable tr td.code span,
 .md-typeset table.codehilitetable tr td.linenos pre,
-.md-typeset table.codehilitetable tr td.code pre,
-.md-typeset table.codehilitetable tr td.code pre code,
-.md-typeset table.codehilitetable tr td.code span {
-  display: inline-block !important;
-  width: 100% !important;
+.md-typeset table.codehilitetable tr td.code pre {
+  display: block !important;
   margin: 0 !important;
-  padding: 0 !important;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
   font-family: var(--md-code-font) !important;
-  font-size: 0.96em !important;
+  font-size: 14px !important;
   font-weight: 500 !important;
   line-height: 1.6 !important;
   vertical-align: baseline !important;
@@ -1007,10 +1001,7 @@ pre {
 
 .md-typeset table.highlighttable tr td.linenos,
 .md-typeset table.codehilitetable tr td.linenos {
-  width: auto !important;
   min-width: 30px;
-  padding-right: 10px !important;
-  padding-left: 10px !important;
   text-align: right;
   background-color: transparent !important;
   border-right: 2px solid #eee !important;
@@ -1019,6 +1010,15 @@ pre {
 .md-typeset table.highlighttable tr td.linenos pre,
 .md-typeset table.codehilitetable tr td.linenos pre {
   color: #b0bec5;
+  padding-right: 10px !important;
+  padding-left: 10px !important;
+}
+
+.md-typeset table.highlighttable tr td.linenos pre span,
+.md-typeset table.codehilitetable tr td.linenos pre span {
+  display: block !important;
+  font-family: var(--md-code-font) !important;
+  line-height: 1.6 !important;
 }
 
 .md-typeset table.highlighttable tr td.code,
@@ -1027,13 +1027,23 @@ pre {
   padding-left: 16px !important;
 }
 
+.md-typeset table.highlighttable tr td.code pre code,
+.md-typeset table.highlighttable tr td.code pre span,
+.md-typeset table.codehilitetable tr td.code pre code,
+.md-typeset table.codehilitetable tr td.code pre span {
+  display: inline !important;
+  font-family: var(--md-code-font) !important;
+  line-height: inherit !important;
+  vertical-align: baseline !important;
+}
+
 .md-typeset pre > code {
   padding: 12px;
   color: #24292e;
   font-family: var(--md-code-font) !important;
-  font-size: 0.96em;
+  font-size: 14px !important;
   font-weight: 500;
-  line-height: 1.6;
+  line-height: 1.6 !important;
   background-color: #fafafa;
   border: 2px solid #e0e0e0;
   border-radius: 8px;
@@ -1047,6 +1057,17 @@ pre {
   border: none !important;
   box-shadow: none !important;
   white-space: pre;
+}
+
+.md-typeset .highlight .linenos {
+  padding-right: 0.8rem;
+  margin-right: 0.8rem;
+  color: #b0bec5;
+  border-right: 2px solid #eee;
+}
+
+.md-typeset .highlight span[id^="__span"] {
+  line-height: 1.6 !important;
 }
 
 .md-typeset .k,
@@ -1092,7 +1113,7 @@ pre {
 .code-fold-button {
   position: absolute;
   top: 0.55em;
-  right: 0.55em;
+  right: 2.75rem;
   z-index: 5;
   display: flex;
   align-items: center;
