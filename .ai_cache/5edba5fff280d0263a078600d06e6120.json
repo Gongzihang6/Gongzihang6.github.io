@@ -1,0 +1,7 @@
+{
+  "summary": "本文系统梳理了C++ STL标准库的核心数据结构，重点分析了顺序容器（vector、deque、list）、关联容器和容器适配器的特性与操作。详细对比了各结构的存储方式、时间复杂度及典型应用场景，如vector的连续存储特性、list的节点式结构以及priority_queue的堆实现。同时介绍了关键操作方法（push/pop/insert等）和性能优化技巧（如reserve预分配），为开发者选择合适容器提供了实用参考。",
+  "service": "deepseek",
+  "page_title": "C++标准库数据结构",
+  "timestamp": "2026-09-06T13:15:51.094032",
+  "language": "zh"
+}
