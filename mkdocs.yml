@@ -78,10 +78,9 @@ nav:
       - Java集合框架与常用API: blog/Computer Science/常用API.md
       - Java提高: blog/Computer Science/java提高.md
       - JavaStream流式处理方法: blog/Computer Science/JavaStream流式处理方法.md
+    - 数据结构:
+      - C++标准库数据结构: blog/Computer Science/C++标准库数据结构.md
     - Algorithm:
-      - 并查集:
-        - 并查集基础: blog/Computer Science/Algorithm/算法基础/ds/并查集.md
-        - 并查集复杂度分析: blog/Computer Science/Algorithm/算法基础/ds/dsu-complexity.md
       - 排序和查找: blog/Computer Science/排序和查找.md
     - LeetCode周赛系列:
       - 第467场周赛: blog/Computer Science/LeetCode周赛系列/第467场周赛.md
@@ -115,6 +114,27 @@ nav:
       - 从前序与中序遍历序列构造二叉树: blog/Computer Science/LeetCode热题100/从前序与中序遍历序列构造二叉树.md
       - 路径总和III: blog/Computer Science/LeetCode热题100/路径总和III.md
       - 回文链表: blog/Computer Science/LeetCode热题100/回文链表.md
+      - 环形链表: blog/Computer Science/LeetCode热题100/环形链表.md
+      - 环形链表2: blog/Computer Science/LeetCode热题100/环形链表2.md
+      - 两数相加: blog/Computer Science/LeetCode热题100/两数相加.md
+      - 删除链表的倒数第N个结点: blog/Computer Science/LeetCode热题100/删除链表的倒数第N个结点.md
+      - 两两交换链表中的节点: blog/Computer Science/LeetCode热题100/两两交换链表中的节点.md
+      - 合并两个有序链表: blog/Computer Science/LeetCode热题100/合并两个有序链表.md
+      - 排序链表: blog/Computer Science/LeetCode热题100/排序链表.md
+      - 随机链表的复制: blog/Computer Science/LeetCode热题100/随机链表的复制.md
+      - LRU缓存: blog/Computer Science/LeetCode热题100/LRU缓存.md
+      - 全排列: blog/Computer Science/LeetCode热题100/全排列.md
+      - 子集: blog/Computer Science/LeetCode热题100/子集.md
+      - 组合总和: blog/Computer Science/LeetCode热题100/组合总和.md
+      - 括号生成: blog/Computer Science/LeetCode热题100/括号生成.md
+      - 电话号码的字母组合: blog/Computer Science/LeetCode热题100/电话号码的字母组合.md
+      - 分割回文串: blog/Computer Science/LeetCode热题100/分割回文串.md
+      - 单词搜索: blog/Computer Science/LeetCode热题100/单词搜索.md
+      - 实现Trie(前缀树): blog/Computer Science/LeetCode热题100/实现Trie(前缀树).md
+      - 字符串解码: blog/Computer Science/LeetCode热题100/字符串解码.md
+      - 每日温度: blog/Computer Science/LeetCode热题100/每日温度.md
+      - 腐烂的橘子: blog/Computer Science/LeetCode热题100/腐烂的橘子.md
+      - 课程表: blog/Computer Science/LeetCode热题100/课程表.md
     - LeetCode:
       - 交易逆序对的总数: blog/Computer Science/LeetCode/交易逆序对的总数.md
       - 单词接龙: blog/Computer Science/LeetCode/单词接龙.md
@@ -153,6 +173,10 @@ nav:
       - 2537统计好子数组的数: blog/Computer Science/LeetCode/2537统计好子数组的数.md
       - 2140解决智力问题: blog/Computer Science/LeetCode/2140解决智力问题.md
       - 2278字母在字符串中的百分比: blog/Computer Science/LeetCode/2278字母在字符串中的百分比.md
+    - 牛客:
+      - 坐火车: blog/Computer Science/newcode/坐火车.md
+      - 子段乘积: blog/Computer Science/newcode/子段乘积.md
+      - 子段异或: blog/Computer Science/newcode/子段异或.md
 
   - MachineLearning:
     - 2D图像深度学习: blog/MachineLearning/2D图像深度学习.md
@@ -206,6 +230,11 @@ nav:
     - Transformer: blog/随笔/Transformer.md
     - SpringBoot原理篇: blog/随笔/SpringBoot原理篇.md
     - JavaHttpServeletRequest: blog/随笔/JavaHttpServeletRequest.md
+    - Python命令行参数解析: blog/随笔/Python命令行参数解析.md
+
+  # 建站踩坑
+  - 建站踩坑:
+    - 公式显示: blog/博客主题个性化过程踩坑/公式显示.md
 
   # 诗词摘录
   - 每日诗词:
@@ -249,6 +278,18 @@ nav:
   # 单页
   - 发疯: blog/发疯.md
   - 长期主义: about/fitness.md
+
+  # 开发与工具
+  - 开发与工具:
+    - Markdown:
+      - Markdown语法学习 精简版: develop/Markdown/markdown.md
+      - Markdown写作应用推荐: develop/Markdown/MWeb.md
+    - 设计美学:
+      - 唐·诺曼—情感设计的三个层次: develop/designbeauty/db1.md
+      - 我对设计的一些看法: develop/designbeauty/my-to-desihn.md
+    - Git 实用技巧: develop/git.md
+    - 利用Lighthouse测试网站性能: develop/lighthouse.md
+    - Vercel: develop/vercel.md
 
   # 关于
   - 关于:
