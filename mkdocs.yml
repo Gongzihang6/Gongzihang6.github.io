@@ -177,6 +177,9 @@ nav:
       - 坐火车: blog/Computer Science/newcode/坐火车.md
       - 子段乘积: blog/Computer Science/newcode/子段乘积.md
       - 子段异或: blog/Computer Science/newcode/子段异或.md
+      - 括号序列: blog/Computer Science/newcode/括号序列.md
+      - 牛客周赛:
+        - Round 161: blog/Computer Science/newcode/牛客周赛/round_161.md
 
   - MachineLearning:
     - 2D图像深度学习: blog/MachineLearning/2D图像深度学习.md
