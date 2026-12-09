@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/profile/avatar-front.jpg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -57,17 +57,17 @@
     
       <link rel="stylesheet" href="../../../assets/document_dates/fonts/material-icons.css">
     
-      <link rel="stylesheet" href="../../../assets/document_dates/tippy/material.css">
-    
       <link rel="stylesheet" href="../../../assets/document_dates/tippy/tippy.css">
     
       <link rel="stylesheet" href="../../../assets/document_dates/tippy/scale.css">
     
-      <link rel="stylesheet" href="../../../assets/document_dates/tippy/backdrop.css">
+      <link rel="stylesheet" href="../../../assets/document_dates/tippy/shift-away.css">
     
       <link rel="stylesheet" href="../../../assets/document_dates/tippy/light.css">
     
-      <link rel="stylesheet" href="../../../assets/document_dates/tippy/shift-away.css">
+      <link rel="stylesheet" href="../../../assets/document_dates/tippy/material.css">
+    
+      <link rel="stylesheet" href="../../../assets/document_dates/tippy/backdrop.css">
     
       <link rel="stylesheet" href="../../../assets/document_dates/core/core.css">
     
@@ -3883,6 +3883,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -4009,6 +4013,128 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Computer%20Science/newcode/%E6%8B%AC%E5%8F%B7%E5%BA%8F%E5%88%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    括号序列
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_7_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_7_5" id="__nav_2_7_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    牛客周赛
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_7_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    牛客周赛
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Computer%20Science/newcode/%E7%89%9B%E5%AE%A2%E5%91%A8%E8%B5%9B/round_161/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Round 161
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -8554,9 +8680,9 @@ TP表示真阳性，也就是将正例样本预测为正例样本，TP+FN则是�
 $$
 AUC=\frac{1}{2}\sum_{i=1}^{m-1}(x_{i+1}-x_i)(y_i+y_{i+1})
 $$
-形式化的看，AUC考虑的是样本预测的排序质量，因此它与排序误差有紧密联系。给定m<sup>+个整理和m</sup>-个反例，令D<sup>+和D</sup>-分别表示正、反例集合，则排序损失定义为：
+形式化的看，AUC考虑的是样本预测的排序质量，因此它与排序误差有紧密联系。给定m^+个整理和m^-个反例，令D^+和D^-分别表示正、反例集合，则排序损失定义为：
 $$
-l_{rank}=\frac{1}{m^+ m<sup>-}\sum_{x</sup>+ \in D<sup>+}\sum_{x</sup>- \in D<sup>-}\left(\mathbb{I}\left(f(x</sup>+)&lt;f(x<sup>-)\right)+\frac{1}{2}\mathbb{I}\left(f(x</sup>+)=f(x^-)\right)\right)
+l_{rank}=\frac{1}{m^+ m^-}\sum_{x^+ \in D^+}\sum_{x^- \in D^-}\left(\mathbb{I}\left(f(x^+)&lt;f(x^-)\right)+\frac{1}{2}\mathbb{I}\left(f(x^+)=f(x^-)\right)\right)
 $$
 也就是考虑每一对正、反例，若正例的预测值小于反例，则计一个罚分，若相等，则计0.5个罚分，容易看出，l_{rank}对应的是ROC曲线上方的面积：若一个正例在ROC曲线上对应标记点的坐标为(x,y)，则x恰是排序在其之前的反例所占的比例，即假正例率。因此有
 $$
@@ -8566,8 +8692,8 @@ $$</p>
 <p>好的，这张图片是来自一本关于机器学习的经典教材（很可能是周志华老师的《机器学习》，俗称“西瓜书”），它讨论了ROC曲线和AUC的定义与计算。</p>
 <p>我会结合图片中的内容，用一个通俗易懂的例子，为你详细解释ROC曲线和AUC的实际意义。</p>
 <h4 id="_11">核心思想：从一个医生的诊断说起<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h4>
-<p>想象一下，你开发了一个AI模型，用来帮助医生判断CT影像中是否有肿瘤。这个模型不像人类医生直接说“有”或“没有”，而是输出一个<strong>“可能性”得分</strong>，比如0到1之间的一个数值。得分越高，模型认为有肿瘤的可能性越大。</p>
-<p>现在，医生需要根据这个得分来做最终诊断。他可以设定一个<strong>“阈值（Threshold）”</strong>。</p>
+<p>想象一下，你开发了一个AI模型，用来帮助医生判断CT影像中是否有肿瘤。这个模型不像人类医生直接说“有”或“没有”，而是输出一个**“可能性”得分**，比如0到1之间的一个数值。得分越高，模型认为有肿瘤的可能性越大。</p>
+<p>现在，医生需要根据这个得分来做最终诊断。他可以设定一个**“阈值（Threshold）”**。</p>
 <ul>
 <li><strong>如果阈值设为0.8：</strong> 只有得分 &gt; 0.8的影像，AI才判定为“有肿瘤”。</li>
 <li><strong>如果阈值设为0.3：</strong> 只要得分 &gt; 0.3的影像，AI就判定为“有肿瘤”。</li>
@@ -8627,7 +8753,7 @@ $$</p>
 <p>正如图片中文字所述，当两个模型的ROC曲线发生交叉时，我们很难说哪个模型更好。这时就需要一个定量的指标来衡量模型的整体性能，这就是AUC。</p>
 <p><strong>AUC就是ROC曲线下方的面积。</strong></p>
 <h6 id="auc">AUC的实际意义<a class="headerlink" href="#auc" title="Permanent link">&para;</a></h6>
-<p>AUC的取值范围在0到1之间，其背后有一个非常直观和重要的概率解释，这也是图片中<strong>“AUC考虑的是样本预测的排序质量”</strong>这句话的精髓所在：</p>
+<p>AUC的取值范围在0到1之间，其背后有一个非常直观和重要的概率解释，这也是图片中**“AUC考虑的是样本预测的排序质量”**这句话的精髓所在：</p>
 <blockquote>
 <p><strong>AUC的数值，等于从所有正样本（真病人）中随机抽取一个，再从所有负样本（健康人）中随机抽取一个，这个正样本的预测得分高于这个负样本预测得分的概率。</strong></p>
 </blockquote>
@@ -8750,8 +8876,8 @@ $$</p>
 </tr>
 </tbody>
 </table>
-<p><strong>理想情况：</strong>一个完美的模型，应该给所有病人的得分都高于所有健康人。
-<strong>现实情况：</strong>如上表，模型犯了些错误。比如健康人H1的得分(0.7)就比病人P2(0.6)和P3(0.5)的得分要高。这说明模型的排序能力不是100%完美的。</p>
+<p>**理想情况：**一个完美的模型，应该给所有病人的得分都高于所有健康人。
+**现实情况：**如上表，模型犯了些错误。比如健康人H1的得分(0.7)就比病人P2(0.6)和P3(0.5)的得分要高。这说明模型的排序能力不是100%完美的。</p>
 <p>AUC衡量的就是这种<strong>排序的“完美程度”</strong>。</p>
 <hr />
 <h6 id="2">2. 玩一个“抽卡配对”游戏<a class="headerlink" href="#2" title="Permanent link">&para;</a></h6>
@@ -9315,10 +9441,10 @@ cost_{norm} = \frac{FNR \times p \times cost_{01} + FPR \times (1 - p) \times co
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["announce.dismiss", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "search.share", "navigation.expand", "navigation.indexes", "content.tabs.link", "content.tooltips", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["announce.dismiss", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "search.share", "navigation.expand", "navigation.indexes", "content.tabs.link", "content.tooltips", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/extra.js"></script>
       
@@ -9327,6 +9453,8 @@ cost_{norm} = \frac{FNR \times p \times cost_{01} + FPR \times (1 - p) \times co
         <script src="../../../assets/document_dates/tippy/popper.min.js"></script>
       
         <script src="../../../assets/document_dates/tippy/tippy.umd.min.js"></script>
+      
+        <script src="../../../assets/document_dates/core/avatar.js"></script>
       
         <script src="../../../assets/document_dates/core/md5.min.js"></script>
       

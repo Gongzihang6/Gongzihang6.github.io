@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../../assets/profile/avatar-front.jpg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -57,17 +57,17 @@
     
       <link rel="stylesheet" href="../../../../assets/document_dates/fonts/material-icons.css">
     
-      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/material.css">
-    
       <link rel="stylesheet" href="../../../../assets/document_dates/tippy/tippy.css">
     
       <link rel="stylesheet" href="../../../../assets/document_dates/tippy/scale.css">
     
-      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/backdrop.css">
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/shift-away.css">
     
       <link rel="stylesheet" href="../../../../assets/document_dates/tippy/light.css">
     
-      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/shift-away.css">
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/material.css">
+    
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/backdrop.css">
     
       <link rel="stylesheet" href="../../../../assets/document_dates/core/core.css">
     
@@ -3916,6 +3916,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -4045,6 +4049,128 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../newcode/%E6%8B%AC%E5%8F%B7%E5%BA%8F%E5%88%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    括号序列
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_7_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_7_5" id="__nav_2_7_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    牛客周赛
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_7_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    牛客周赛
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../newcode/%E7%89%9B%E5%AE%A2%E5%91%A8%E8%B5%9B/round_161/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Round 161
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -7711,7 +7837,7 @@
 <li><code>pop</code>、<code>top</code> 和 <code>getMin</code> 操作总是在 <strong>非空栈</strong> 上调用</li>
 <li><code>push</code>, <code>pop</code>, <code>top</code>, and <code>getMin</code>最多被调用 <code>3 * 104</code> 次</li>
 </ul>
-<p><strong>思路：</strong>构建主栈的同时构建一个辅助栈（最小栈），主栈和最小栈同时初始化，区别在于，<mark>push时</mark>，主站正常push每一个元素，最小栈只有在为空或者push的元素比最小栈中当前栈顶的元素要小时才push，换句话说，最小栈中存储的元素是按照降序排列的，只有当前push的元素比栈顶元素小才push，最小栈顶元素始终为入栈元素中的最小值，从而在getMin()时直接返回最小栈的栈顶元素，以常数时间内获得最小值；<mark>pop时</mark>，检查主栈和最小栈栈顶元素是否相等，如果相等，说明此时弹出的元素为当前最小元素，此时主栈和最小栈都需要弹出栈顶元素（因为如果最小栈不跟着弹出的话，后面如果没有push进更小的元素，主栈和最小栈中的最小元素就不一致了，主栈中后面出现的最小元素无法进入最小栈的栈顶，最小栈中的最小元素会比主栈中最小元素更小）；如果不想等，说明在push某个局部极小值元素后，主栈又push了新的元素，此时主栈和最小栈栈顶元素不一致，只弹出主栈栈顶元素，维持最小栈栈顶的最小元素不被弹出；<mark>top时</mark>，主栈直接pop就可以；==getMin()==时，直接返回最小栈的栈顶元素；最后就是涉及到出栈操作时，要先判断栈是否为空。</p>
+<p>**思路：**构建主栈的同时构建一个辅助栈（最小栈），主栈和最小栈同时初始化，区别在于，<mark>push时</mark>，主站正常push每一个元素，最小栈只有在为空或者push的元素比最小栈中当前栈顶的元素要小时才push，换句话说，最小栈中存储的元素是按照降序排列的，只有当前push的元素比栈顶元素小才push，最小栈顶元素始终为入栈元素中的最小值，从而在getMin()时直接返回最小栈的栈顶元素，以常数时间内获得最小值；<mark>pop时</mark>，检查主栈和最小栈栈顶元素是否相等，如果相等，说明此时弹出的元素为当前最小元素，此时主栈和最小栈都需要弹出栈顶元素（因为如果最小栈不跟着弹出的话，后面如果没有push进更小的元素，主栈和最小栈中的最小元素就不一致了，主栈中后面出现的最小元素无法进入最小栈的栈顶，最小栈中的最小元素会比主栈中最小元素更小）；如果不想等，说明在push某个局部极小值元素后，主栈又push了新的元素，此时主栈和最小栈栈顶元素不一致，只弹出主栈栈顶元素，维持最小栈栈顶的最小元素不被弹出；<mark>top时</mark>，主栈直接pop就可以；==getMin()==时，直接返回最小栈的栈顶元素；最后就是涉及到出栈操作时，要先判断栈是否为空。</p>
 <p>详细解释：</p>
 <ol>
 <li>核心设计：使用两个栈</li>
@@ -8222,10 +8348,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["announce.dismiss", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "search.share", "navigation.expand", "navigation.indexes", "content.tabs.link", "content.tooltips", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["announce.dismiss", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "search.share", "navigation.expand", "navigation.indexes", "content.tabs.link", "content.tooltips", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../../javascripts/extra.js"></script>
       
@@ -8234,6 +8360,8 @@
         <script src="../../../../assets/document_dates/tippy/popper.min.js"></script>
       
         <script src="../../../../assets/document_dates/tippy/tippy.umd.min.js"></script>
+      
+        <script src="../../../../assets/document_dates/core/avatar.js"></script>
       
         <script src="../../../../assets/document_dates/core/md5.min.js"></script>
       

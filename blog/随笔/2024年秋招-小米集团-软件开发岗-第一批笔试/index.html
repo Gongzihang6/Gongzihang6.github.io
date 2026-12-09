@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/profile/avatar-front.jpg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -57,17 +57,17 @@
     
       <link rel="stylesheet" href="../../../assets/document_dates/fonts/material-icons.css">
     
-      <link rel="stylesheet" href="../../../assets/document_dates/tippy/material.css">
-    
       <link rel="stylesheet" href="../../../assets/document_dates/tippy/tippy.css">
     
       <link rel="stylesheet" href="../../../assets/document_dates/tippy/scale.css">
     
-      <link rel="stylesheet" href="../../../assets/document_dates/tippy/backdrop.css">
+      <link rel="stylesheet" href="../../../assets/document_dates/tippy/shift-away.css">
     
       <link rel="stylesheet" href="../../../assets/document_dates/tippy/light.css">
     
-      <link rel="stylesheet" href="../../../assets/document_dates/tippy/shift-away.css">
+      <link rel="stylesheet" href="../../../assets/document_dates/tippy/material.css">
+    
+      <link rel="stylesheet" href="../../../assets/document_dates/tippy/backdrop.css">
     
       <link rel="stylesheet" href="../../../assets/document_dates/core/core.css">
     
@@ -3885,6 +3885,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -4011,6 +4015,128 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Computer%20Science/newcode/%E6%8B%AC%E5%8F%B7%E5%BA%8F%E5%88%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    括号序列
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_7_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_7_5" id="__nav_2_7_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    牛客周赛
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_7_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    牛客周赛
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Computer%20Science/newcode/%E7%89%9B%E5%AE%A2%E5%91%A8%E8%B5%9B/round_161/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Round 161
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -13053,7 +13179,7 @@
 <li><strong>时间复杂度</strong>: <strong>O(n * e)</strong>，因为有 <code>n-1</code> 次外层循环和 <code>e</code> 次内层循环。</li>
 <li>
 <ul>
-<li><em>空间复杂度</em> <em>: * *O(n)</em>*，用于存储距离数组。</li>
+<li><em>空间复杂度</em> *: * *O(n)**，用于存储距离数组。</li>
 </ul>
 </li>
 </ul>
@@ -13064,7 +13190,7 @@
 <li><strong>核心思想</strong>: <strong>Bellman-Ford 算法的队列优化</strong>。Bellman-Ford 每轮都对所有边进行松弛，但实际上只有上一轮被更新过 <code>dist</code> 值的顶点的出边，才有可能引起下一次的松弛。SPFA 用一个队列来维护这些被更新过的顶点，避免了大量不必要的松弛操作。</li>
 <li><strong>适用场景</strong>: 适用于带负权边的图，通常比 Bellman-Ford 在稀疏图中表现更好。同样可以检测负权环。</li>
 <li><strong>时空复杂度</strong>:<ul>
-<li><strong>时间复杂度</strong>: 平均情况下为 <strong>O(k * e)* <em>，其中 k 是一个较小的常数，使其接近 * *O(e)</em> *。但在最坏情况下（如特定构造的网格图），会退化到和 Bellman-Ford 一样的 * *O(n * e)</strong>。</li>
+<li><strong>时间复杂度</strong>: 平均情况下为 *<em>O(k * e)</em> *，其中 k 是一个较小的常数，使其接近 * <em>O(e)</em> *。但在最坏情况下（如特定构造的网格图），会退化到和 Bellman-Ford 一样的 * *O(n * e)**。</li>
 <li><strong>空间复杂度</strong>: <strong>O(n)</strong>，用于队列和距离数组。</li>
 </ul>
 </li>
@@ -14233,7 +14359,7 @@
 </li>
 <li>
 <ul>
-<li><em>结论</em> <em>：这是</em> <em>非常适合</em>*建立索引的情况，而不是不适合。所以不选。</li>
+<li><em>结论</em> <em>：这是</em> *非常适合**建立索引的情况，而不是不适合。所以不选。</li>
 </ul>
 </li>
 </ul>
@@ -14633,7 +14759,7 @@
 <p><strong>问题：</strong> 23. 下面属于可屏蔽的中断是 ( )</p>
 <p><strong>正确答案：</strong> <strong>AC</strong></p>
 <h4 id="_77">题目理解<a class="headerlink" href="#_77" title="Permanent link">&para;</a></h4>
-<p>本题的核心是区分<strong>可屏蔽中断（Maskable Interrupt）</strong>和<strong>非可屏蔽中断（Non-Maskable Interrupt, NMI）</strong>。</p>
+<p>本题的核心是区分<strong>可屏蔽中断（Maskable Interrupt）<strong>和</strong>非可屏蔽中断（Non-Maskable Interrupt, NMI）</strong>。</p>
 <ul>
 <li><strong>可屏蔽中断</strong>：指那些可以通过CPU指令（如 <code>cli</code> - clear interrupt flag, <code>sti</code> - set interrupt flag in x86）来暂时禁止或“屏蔽”的中断。<span style="color:#d59bf6;">当CPU处于关中断状态时，这些中断信号即使到达CPU，也不会被立即响应，而是会被挂起，直到CPU重新开中断。</span></li>
 <li><strong>非可屏蔽中断</strong>：指那些无论CPU处于何种状态，都<strong>不能</strong>被指令所禁止的、<strong>必须立即响应</strong>的中断。这类中断通常用于处理<strong>最紧急、最严重</strong>的事件。</li>
@@ -14737,7 +14863,7 @@
 <li><strong>识别中断源</strong>：确定是哪个中断源发出的请求。可以通过中断向量、中断控制器（如Intel 8259A PIC）等方式实现。</li>
 <li><strong>保护现场（Save Context）</strong>：将当前进程的关键上下文（如程序计数器PC、程序状态字PSW、通用寄存器）压入内核栈。这是为了在中断处理结束后能准确地返回到被打断的地方继续执行。</li>
 <li><strong>关中断</strong>：CPU硬件会自动禁止响应更低优先级的中断，以保证当前中断处理不被打断。（对于NMI，通常会屏蔽其他NMI，但这个机制更复杂）。</li>
-<li><strong>加载中断处理程序入口</strong>：根据中断源的标识（如中断向量号），在<strong>中断向量表（IVT）</strong>中查找到对应的中断服务例程（ISR, Interrupt Service Routine）的入口地址，并将其加载到PC中。</li>
+<li><strong>加载中断处理程序入口</strong>：根据中断源的标识（如中断向量号），在**中断向量表（IVT）**中查找到对应的中断服务例程（ISR, Interrupt Service Routine）的入口地址，并将其加载到PC中。</li>
 <li><strong>执行中断服务例程（ISR）</strong>：CPU开始执行操作系统的中断处理代码。</li>
 <li><strong>恢复现场（Restore Context）</strong>：ISR执行完毕后，从内核栈中弹出之前保存的现场信息，恢复到CPU的寄存器中。</li>
 <li><strong>开中断并返回</strong>：执行中断返回指令（如<code>iret</code> in x86），CPU恢复到中断前的状态（包括中断屏蔽状态），并从被打断的指令处继续执行。</li>
@@ -14759,7 +14885,7 @@
 <p><strong>问题：</strong> 25. ( ) 函数不适合声明为内联函数</p>
 <p><strong>正确答案：</strong> <strong>ABCD</strong></p>
 <h4 id="_85">题目理解<a class="headerlink" href="#_85" title="Permanent link">&para;</a></h4>
-<p>本题的核心是理解C++中<strong>内联函数（Inline Function）</strong>的设计初衷、工作原理以及其优缺点。内联函数是一种编译时优化手段，其目的是通过用函数体替换函数调用来消除函数调用的开销。因此，我们需要判断哪些情况会使得这种“替换”行为变得不划算，甚至是有害的或不可能的。</p>
+<p>本题的核心是理解C++中**内联函数（Inline Function）**的设计初衷、工作原理以及其优缺点。内联函数是一种编译时优化手段，其目的是通过用函数体替换函数调用来消除函数调用的开销。因此，我们需要判断哪些情况会使得这种“替换”行为变得不划算，甚至是有害的或不可能的。</p>
 <h4 id="_86">逐项分析<a class="headerlink" href="#_86" title="Permanent link">&para;</a></h4>
 <ul>
 <li>
@@ -15240,7 +15366,7 @@ $$
 </span><span id="__span-34-13"><a id="__codelineno-34-13" name="__codelineno-34-13"></a><a href="#__codelineno-34-13"><span class="linenos" data-linenos="13 "></span></a><span class="w">    </span><span class="p">}</span>
 </span><span id="__span-34-14"><a id="__codelineno-34-14" name="__codelineno-34-14"></a><a href="#__codelineno-34-14"><span class="linenos" data-linenos="14 "></span></a><span class="p">}</span>
 </span></code></pre></div>
-<p>这是一个非常经典的<strong>区间动态规划（Interval DP）</strong>问题。问题的核心在于，消除中间的砖块会使原来不相邻的砖块变得相邻，从而产生新的消除可能性。这种性质使得简单的贪心算法（例如，每次都执行当前最高分的操作）无法保证得到全局最优解，因此我们需要使用动态规划来系统地探索所有可能性。</p>
+<p>这是一个非常经典的**区间动态规划（Interval DP）**问题。问题的核心在于，消除中间的砖块会使原来不相邻的砖块变得相邻，从而产生新的消除可能性。这种性质使得简单的贪心算法（例如，每次都执行当前最高分的操作）无法保证得到全局最优解，因此我们需要使用动态规划来系统地探索所有可能性。</p>
 <hr />
 <h3 id="1_2">1. 问题分析与核心思想<a class="headerlink" href="#1_2" title="Permanent link">&para;</a></h3>
 <h4 id="11_1">1.1 为什么贪心策略不可行？<a class="headerlink" href="#11_1" title="Permanent link">&para;</a></h4>
@@ -15850,10 +15976,10 @@ $$
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["announce.dismiss", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "search.share", "navigation.expand", "navigation.indexes", "content.tabs.link", "content.tooltips", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["announce.dismiss", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "search.share", "navigation.expand", "navigation.indexes", "content.tabs.link", "content.tooltips", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/extra.js"></script>
       
@@ -15862,6 +15988,8 @@ $$
         <script src="../../../assets/document_dates/tippy/popper.min.js"></script>
       
         <script src="../../../assets/document_dates/tippy/tippy.umd.min.js"></script>
+      
+        <script src="../../../assets/document_dates/core/avatar.js"></script>
       
         <script src="../../../assets/document_dates/core/md5.min.js"></script>
       

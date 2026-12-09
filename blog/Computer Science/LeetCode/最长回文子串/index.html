@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../../assets/profile/avatar-front.jpg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -57,17 +57,17 @@
     
       <link rel="stylesheet" href="../../../../assets/document_dates/fonts/material-icons.css">
     
-      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/material.css">
-    
       <link rel="stylesheet" href="../../../../assets/document_dates/tippy/tippy.css">
     
       <link rel="stylesheet" href="../../../../assets/document_dates/tippy/scale.css">
     
-      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/backdrop.css">
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/shift-away.css">
     
       <link rel="stylesheet" href="../../../../assets/document_dates/tippy/light.css">
     
-      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/shift-away.css">
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/material.css">
+    
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/backdrop.css">
     
       <link rel="stylesheet" href="../../../../assets/document_dates/core/core.css">
     
@@ -3916,6 +3916,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -4045,6 +4049,128 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../newcode/%E6%8B%AC%E5%8F%B7%E5%BA%8F%E5%88%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    括号序列
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_7_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_7_5" id="__nav_2_7_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    牛客周赛
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_7_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    牛客周赛
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../newcode/%E7%89%9B%E5%AE%A2%E5%91%A8%E8%B5%9B/round_161/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Round 161
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -7693,7 +7819,7 @@
 a) 暴力枚举（时间复杂度 <span class="arithmatex">\(O(n^3)\)</span>）
 b) 动态规划（时间复杂度 <span class="arithmatex">\(O(n^2)\)</span>，空间复杂度 <span class="arithmatex">\(O(n^2)\)</span>）
 c) 中心扩展法（时间复杂度 <span class="arithmatex">\(O(n^2)\)</span>，空间复杂度 <span class="arithmatex">\(O(1)\)</span>）</p>
-<p><strong>暴力枚举法实现思路：</strong>遍历原始字符串中的所有子串，用两个变量i、j来遍历，其中i表示子串起点，j表示子串终点，子串长度就是j-i+1，i取值从0到n-1；j取值从i到n-1；这样就可以遍历到原始字符串中任意长度、任意位置的子串，然后对每个子串进行是否是回文串的判断，判断思路就是先验证首尾字符是否相等，如果不相等，则不是回文串，如果相等，进一步向内判断次首尾字符是否相等，直到首尾start和end重合，如果都没有找到不相等的，就说明该子串是回文子串；对于是回文子串的，不断记录其长度和起点，并用长度更大的回文子串的长度来更新，这样遍历完所有的子串后就可以得到最长回文子串的长度和起点，然后通过索引原始字符串来返回最长回文子串。</p>
+<p>**暴力枚举法实现思路：**遍历原始字符串中的所有子串，用两个变量i、j来遍历，其中i表示子串起点，j表示子串终点，子串长度就是j-i+1，i取值从0到n-1；j取值从i到n-1；这样就可以遍历到原始字符串中任意长度、任意位置的子串，然后对每个子串进行是否是回文串的判断，判断思路就是先验证首尾字符是否相等，如果不相等，则不是回文串，如果相等，进一步向内判断次首尾字符是否相等，直到首尾start和end重合，如果都没有找到不相等的，就说明该子串是回文子串；对于是回文子串的，不断记录其长度和起点，并用长度更大的回文子串的长度来更新，这样遍历完所有的子串后就可以得到最长回文子串的长度和起点，然后通过索引原始字符串来返回最长回文子串。</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1"></a><a href="#__codelineno-2-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2"></a><a href="#__codelineno-2-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="k">public</span><span class="o">:</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3"></a><a href="#__codelineno-2-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="w">    </span><span class="c1">// 判断字符串是否为回文</span>
@@ -7740,7 +7866,7 @@ c) 中心扩展法（时间复杂度 <span class="arithmatex">\(O(n^2)\)</span>�
 </span><span id="__span-2-44"><a id="__codelineno-2-44" name="__codelineno-2-44"></a><a href="#__codelineno-2-44"><span class="linenos" data-linenos="44 "></span></a><span class="w">    </span><span class="p">}</span>
 </span><span id="__span-2-45"><a id="__codelineno-2-45" name="__codelineno-2-45"></a><a href="#__codelineno-2-45"><span class="linenos" data-linenos="45 "></span></a><span class="p">};</span>
 </span></code></pre></div>
-<p><strong>动态规划法实现思路：</strong>关键在于如何构建大问题和子问题的解的关系，大问题如何利用子问题的解简化求解过程，减少一些重复求解过程。这里实现思路有点类似算法导论15.2节矩阵链乘法求最优括号方案，都是用动态规划实现，定义初始二维dp数组，初始化全为false，然后遍历原始字符串中所有长度的子串，从长度为2开始，一直遍历到和原始字符串等长，对每个固定长度len的子串，遍历它在原始字符串中可能的所有位置，如起点i和终点j=i+len-1，对每一个子串，首先判断该子串的首尾字符是否相等，如果不相等，一定不是回文子串，直接令dp[i][j]=fasle，如果首尾字符相同且子串长度小于等于3，就可以直接说明该子串为回文子串，如果该子串长度超过3，则仅根据首尾字符相等无法说明它就是回文子串，此时需要缩短子串长度，起点和终点都像内部移动一格，判断该子串的子串dp[i+1][j-1]是否是回文子串，如果该子串的子串是回文子串，则该子串就是回文子串，这里就将大问题dp[i][j]是否是回文子串的问题分解为更下的子问题：1、s[i]是否等于s[j]；2、dp[i+1][j-1]是否为true；只有两者都为“是”，dp[i][j]才为true，要判断dp[i][j]是否为true，就要先判断s[i]是否等于s[j]，如果相等，再判断dp[i+1][j-1]是否为true，所以dp[i][j]要从i、j小的时候开始求，对应着更小的子问题，更小的子问题解决了，更大的问题dp[i][j]就可以根据子问题的解来进行判断了。</p>
+<p>**动态规划法实现思路：**关键在于如何构建大问题和子问题的解的关系，大问题如何利用子问题的解简化求解过程，减少一些重复求解过程。这里实现思路有点类似算法导论15.2节矩阵链乘法求最优括号方案，都是用动态规划实现，定义初始二维dp数组，初始化全为false，然后遍历原始字符串中所有长度的子串，从长度为2开始，一直遍历到和原始字符串等长，对每个固定长度len的子串，遍历它在原始字符串中可能的所有位置，如起点i和终点j=i+len-1，对每一个子串，首先判断该子串的首尾字符是否相等，如果不相等，一定不是回文子串，直接令dp[i][j]=fasle，如果首尾字符相同且子串长度小于等于3，就可以直接说明该子串为回文子串，如果该子串长度超过3，则仅根据首尾字符相等无法说明它就是回文子串，此时需要缩短子串长度，起点和终点都像内部移动一格，判断该子串的子串dp[i+1][j-1]是否是回文子串，如果该子串的子串是回文子串，则该子串就是回文子串，这里就将大问题dp[i][j]是否是回文子串的问题分解为更下的子问题：1、s[i]是否等于s[j]；2、dp[i+1][j-1]是否为true；只有两者都为“是”，dp[i][j]才为true，要判断dp[i][j]是否为true，就要先判断s[i]是否等于s[j]，如果相等，再判断dp[i+1][j-1]是否为true，所以dp[i][j]要从i、j小的时候开始求，对应着更小的子问题，更小的子问题解决了，更大的问题dp[i][j]就可以根据子问题的解来进行判断了。</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1"></a><a href="#__codelineno-3-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2"></a><a href="#__codelineno-3-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="k">public</span><span class="o">:</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3"></a><a href="#__codelineno-3-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="w">    </span><span class="n">string</span><span class="w"> </span><span class="n">longestPalindrome</span><span class="p">(</span><span class="n">string</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -8254,10 +8380,10 @@ c) 中心扩展法（时间复杂度 <span class="arithmatex">\(O(n^2)\)</span>�
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["announce.dismiss", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "search.share", "navigation.expand", "navigation.indexes", "content.tabs.link", "content.tooltips", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["announce.dismiss", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "search.share", "navigation.expand", "navigation.indexes", "content.tabs.link", "content.tooltips", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../../javascripts/extra.js"></script>
       
@@ -8266,6 +8392,8 @@ c) 中心扩展法（时间复杂度 <span class="arithmatex">\(O(n^2)\)</span>�
         <script src="../../../../assets/document_dates/tippy/popper.min.js"></script>
       
         <script src="../../../../assets/document_dates/tippy/tippy.umd.min.js"></script>
+      
+        <script src="../../../../assets/document_dates/core/avatar.js"></script>
       
         <script src="../../../../assets/document_dates/core/md5.min.js"></script>
       

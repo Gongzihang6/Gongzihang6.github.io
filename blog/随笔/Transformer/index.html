@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/profile/avatar-front.jpg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -57,17 +57,17 @@
     
       <link rel="stylesheet" href="../../../assets/document_dates/fonts/material-icons.css">
     
-      <link rel="stylesheet" href="../../../assets/document_dates/tippy/material.css">
-    
       <link rel="stylesheet" href="../../../assets/document_dates/tippy/tippy.css">
     
       <link rel="stylesheet" href="../../../assets/document_dates/tippy/scale.css">
     
-      <link rel="stylesheet" href="../../../assets/document_dates/tippy/backdrop.css">
+      <link rel="stylesheet" href="../../../assets/document_dates/tippy/shift-away.css">
     
       <link rel="stylesheet" href="../../../assets/document_dates/tippy/light.css">
     
-      <link rel="stylesheet" href="../../../assets/document_dates/tippy/shift-away.css">
+      <link rel="stylesheet" href="../../../assets/document_dates/tippy/material.css">
+    
+      <link rel="stylesheet" href="../../../assets/document_dates/tippy/backdrop.css">
     
       <link rel="stylesheet" href="../../../assets/document_dates/core/core.css">
     
@@ -3885,6 +3885,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -4011,6 +4015,128 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Computer%20Science/newcode/%E6%8B%AC%E5%8F%B7%E5%BA%8F%E5%88%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    括号序列
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_7_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_7_5" id="__nav_2_7_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    牛客周赛
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_7_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    牛客周赛
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Computer%20Science/newcode/%E7%89%9B%E5%AE%A2%E5%91%A8%E8%B5%9B/round_161/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Round 161
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -8432,7 +8558,7 @@
 </ol>
 <p>Transformer模型于<strong>2017年</strong>由Google团队在论文《Attention Is All You Need》中提出，彻底改变了NLP领域的研究范式。</p>
 <h3 id="i-transformerattention-is-all-you-need">I. 最初的Transformer结构（《Attention Is All You Need》论文）<a class="headerlink" href="#i-transformerattention-is-all-you-need" title="Permanent link">&para;</a></h3>
-<p>原始的Transformer模型遵循了经典的<strong>编码器-解码器（Encoder-Decoder）</strong>架构，专为序列到序列（Seq2Seq）任务设计，如机器翻译。</p>
+<p>原始的Transformer模型遵循了经典的**编码器-解码器（Encoder-Decoder）**架构，专为序列到序列（Seq2Seq）任务设计，如机器翻译。</p>
 <h4 id="a">A. 高层架构概览<a class="headerlink" href="#a" title="Permanent link">&para;</a></h4>
 <p>Transformer由以下主要部分组成：</p>
 <ol>
@@ -8678,7 +8804,7 @@
 <ul>
 <li><strong>代表模型</strong>：BERT (Bidirectional Encoder Representations from Transformers), RoBERTa, ALBERT, ELECTRA。</li>
 <li><strong>特点</strong>：通常在大规模无标签文本数据上进行预训练，学习通用的语言表示。<ul>
-<li><strong>BERT (2018)</strong>：首次提出双向（bidirectional）Transformer编码器，并采用<strong>掩码语言模型（Masked Language Modeling, MLM）</strong>和<strong>下一句预测（Next Sentence Prediction, NSP）</strong>作为预训练任务。MLM让模型预测被遮盖的词，迫使模型学习深层的双向上下文信息。BERT极大地推动了预训练-微调（Pre-training-Fine-tuning）范式在NLP领域的应用。</li>
+<li><strong>BERT (2018)</strong>：首次提出双向（bidirectional）Transformer编码器，并采用**掩码语言模型（Masked Language Modeling, MLM）<strong>和</strong>下一句预测（Next Sentence Prediction, NSP）**作为预训练任务。MLM让模型预测被遮盖的词，迫使模型学习深层的双向上下文信息。BERT极大地推动了预训练-微调（Pre-training-Fine-tuning）范式在NLP领域的应用。</li>
 <li><strong>RoBERTa (2019)</strong>：对BERT的训练策略进行了优化，移除了NSP任务，使用了更大的批次大小和更长的训练时间，取得了更好的效果。</li>
 <li><strong>ALBERT (2019)</strong>：通过参数共享和分解嵌入矩阵，大幅减少了BERT的参数量，在保持性能的同时降低了内存消耗。</li>
 <li><strong>ELECTRA (2020)</strong>：提出了一种新的预训练任务——<strong>替换令牌检测（Replaced Token Detection, RTD）</strong>，模型需要判断序列中的每个token是否被一个“生成器”模型替换过，效率更高。</li>
@@ -8758,7 +8884,7 @@
 <p><strong>计算机视觉 (Computer Vision, CV)</strong></p>
 <ul>
 <li><strong>Vision Transformer (ViT, 2020)</strong>：革命性地将Transformer直接应用于图像分类任务。它将图像切分成一系列固定大小的图像块（patches），将这些图像块视为序列中的“词语”，然后通过线性投影和位置编码输入到标准的Transformer编码器中。ViT证明了Transformer在视觉任务上的巨大潜力。</li>
-<li><strong>Swin Transformer (2021)</strong>：解决了ViT在图像任务上的两个主要缺点：缺乏尺度不变性（resolution sensitivity）和二次复杂度。Swin Transformer引入了<strong>分层（hierarchical）</strong>结构和<strong>移位窗口（shifted window）</strong>注意力机制，使其能够像CNN一样构建特征金字塔，并有效地限制了注意力计算的范围，大幅提高了在图像检测、分割等任务上的性能。</li>
+<li><strong>Swin Transformer (2021)</strong>：解决了ViT在图像任务上的两个主要缺点：缺乏尺度不变性（resolution sensitivity）和二次复杂度。Swin Transformer引入了**分层（hierarchical）<strong>结构和</strong>移位窗口（shifted window）**注意力机制，使其能够像CNN一样构建特征金字塔，并有效地限制了注意力计算的范围，大幅提高了在图像检测、分割等任务上的性能。</li>
 <li><strong>DETR (Detection Transformer, 2020)</strong>：首次将Transformer用于端到端的目标检测任务，移除了传统目标检测算法中复杂的非极大值抑制（NMS）等手工设计组件。</li>
 <li><strong>MAE (Masked Autoencoders Are Scalable Vision Learners, 2021)</strong>：通过随机遮蔽图像块并让Transformer编码器-解码器结构重建被遮蔽的图像块，实现了高效的自监督预训练。</li>
 </ul>
@@ -8772,13 +8898,13 @@
 <li>
 <p><strong>强化学习 (Reinforcement Learning)</strong></p>
 <ul>
-<li>Transformer也被用于建模轨迹（sequences of states, actions, rewards），并取得了不错的效果，例如<strong>Decision Transformer (2021)</strong>将强化学习任务视为序列建模问题。</li>
+<li>Transformer也被用于建模轨迹（sequences of states, actions, rewards），并取得了不错的效果，例如**Decision Transformer (2021)**将强化学习任务视为序列建模问题。</li>
 </ul>
 </li>
 </ol>
 <h4 id="e-rlhf">E. 结合强化学习 (RLHF)<a class="headerlink" href="#e-rlhf" title="Permanent link">&para;</a></h4>
 <ul>
-<li><strong>InstructGPT / ChatGPT (2022)</strong>：OpenAI通过<strong>人类反馈强化学习（Reinforcement Learning from Human Feedback, RLHF）</strong>对GPT系列模型进行微调。RLHF通过收集人类对模型生成结果的偏好数据，训练一个奖励模型，然后使用这个奖励模型来微调生成模型，使其能够更好地遵循人类指令和偏好，生成更安全、更有用的文本。这是当前大型语言模型成功的关键技术之一。</li>
+<li><strong>InstructGPT / ChatGPT (2022)</strong>：OpenAI通过**人类反馈强化学习（Reinforcement Learning from Human Feedback, RLHF）**对GPT系列模型进行微调。RLHF通过收集人类对模型生成结果的偏好数据，训练一个奖励模型，然后使用这个奖励模型来微调生成模型，使其能够更好地遵循人类指令和偏好，生成更安全、更有用的文本。这是当前大型语言模型成功的关键技术之一。</li>
 </ul>
 <hr />
 <h3 id="iii">III. 总结与未来趋势<a class="headerlink" href="#iii" title="Permanent link">&para;</a></h3>
@@ -9002,7 +9128,7 @@
 </li>
 <li>
 <p><strong>原理</strong>：
-    ELMo认为，词的向量应该是<strong>整个输入语句的函数</strong>。它使用一个在大型语料库上预训练好的<strong>深度双向语言模型（deep Bi-LSTM）</strong>来生成词向量。</p>
+    ELMo认为，词的向量应该是<strong>整个输入语句的函数</strong>。它使用一个在大型语料库上预训练好的**深度双向语言模型（deep Bi-LSTM）**来生成词向量。</p>
 <ul>
 <li><strong>双向语言模型 (Bi-LM)</strong>：由一个前向LSTM和一个后向LSTM组成。<ul>
 <li>前向LSTM：根据前面的历史预测下一个词。</li>
@@ -9065,7 +9191,7 @@
 </li>
 <li>
 <p><strong>原理</strong>：
-    BERT的核心是<strong>Transformer的编码器（Encoder）</strong>。与ELMo的“伪双向”不同，BERT通过<strong>掩码语言模型（Masked Language Model, MLM）</strong>预训练任务，实现了真正的、深度的双向上下文表示。</p>
+    BERT的核心是<strong>Transformer的编码器（Encoder）</strong>。与ELMo的“伪双向”不同，BERT通过**掩码语言模型（Masked Language Model, MLM）**预训练任务，实现了真正的、深度的双向上下文表示。</p>
 <ul>
 <li><strong>MLM</strong>：在输入句子中随机遮盖（mask）掉15%的词，然后让模型去预测这些被遮盖的词。为了预测被遮盖的词，模型必须深刻理解其左右两边的上下文信息。</li>
 </ul>
@@ -9115,7 +9241,7 @@
 </li>
 <li>
 <p><strong>原理</strong>：
-    GPT的核心是<strong>Transformer的解码器（Decoder）</strong>。它是一个<strong>自回归（auto-regressive）</strong>的语言模型，即从左到右依次生成文本，预测下一个词时只能看到前面的词。这是通过在自注意力机制中使用<strong>遮蔽（masking）</strong>来实现的。</p>
+    GPT的核心是<strong>Transformer的解码器（Decoder）</strong>。它是一个**自回归（auto-regressive）<strong>的语言模型，即从左到右依次生成文本，预测下一个词时只能看到前面的词。这是通过在自注意力机制中使用</strong>遮蔽（masking）**来实现的。</p>
 </li>
 <li>
 <p><strong>计算流程（如何获得词嵌入）</strong>：</p>
@@ -9668,10 +9794,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["announce.dismiss", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "search.share", "navigation.expand", "navigation.indexes", "content.tabs.link", "content.tooltips", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["announce.dismiss", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "search.share", "navigation.expand", "navigation.indexes", "content.tabs.link", "content.tooltips", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/extra.js"></script>
       
@@ -9680,6 +9806,8 @@
         <script src="../../../assets/document_dates/tippy/popper.min.js"></script>
       
         <script src="../../../assets/document_dates/tippy/tippy.umd.min.js"></script>
+      
+        <script src="../../../assets/document_dates/core/avatar.js"></script>
       
         <script src="../../../assets/document_dates/core/md5.min.js"></script>
       

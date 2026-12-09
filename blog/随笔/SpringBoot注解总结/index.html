@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/profile/avatar-front.jpg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -57,17 +57,17 @@
     
       <link rel="stylesheet" href="../../../assets/document_dates/fonts/material-icons.css">
     
-      <link rel="stylesheet" href="../../../assets/document_dates/tippy/material.css">
-    
       <link rel="stylesheet" href="../../../assets/document_dates/tippy/tippy.css">
     
       <link rel="stylesheet" href="../../../assets/document_dates/tippy/scale.css">
     
-      <link rel="stylesheet" href="../../../assets/document_dates/tippy/backdrop.css">
+      <link rel="stylesheet" href="../../../assets/document_dates/tippy/shift-away.css">
     
       <link rel="stylesheet" href="../../../assets/document_dates/tippy/light.css">
     
-      <link rel="stylesheet" href="../../../assets/document_dates/tippy/shift-away.css">
+      <link rel="stylesheet" href="../../../assets/document_dates/tippy/material.css">
+    
+      <link rel="stylesheet" href="../../../assets/document_dates/tippy/backdrop.css">
     
       <link rel="stylesheet" href="../../../assets/document_dates/core/core.css">
     
@@ -3885,6 +3885,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -4011,6 +4015,128 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Computer%20Science/newcode/%E6%8B%AC%E5%8F%B7%E5%BA%8F%E5%88%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    括号序列
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_7_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_7_5" id="__nav_2_7_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    牛客周赛
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_7_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    牛客周赛
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Computer%20Science/newcode/%E7%89%9B%E5%AE%A2%E5%91%A8%E8%B5%9B/round_161/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Round 161
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -8406,7 +8532,7 @@
 <hr />
 <h3 id="1-lombok-">1. Lombok - 简化代码工具<a class="headerlink" href="#1-lombok-" title="Permanent link">&para;</a></h3>
 <p>Lombok通过注解在<strong>编译期</strong>自动生成样板代码（boilerplate code），如getter/setter、构造函数等，极大地简化了Java类的编写。</p>
-<p><strong>背后总原理</strong>：Lombok利用了Java的<strong>注解处理器（Annotation Processor Tool, APT）</strong>机制。在Java代码编译成字节码（<code>.class</code>文件）的过程中，Lombok的注解处理器会介入，根据你在代码中写的Lombok注解（如<code>@Data</code>），动态地修改抽象语法树（AST），将生成的getter/setter等方法的代码直接注入到字节码中。因此，在运行时，这些方法是真实存在的，你的代码可以正常调用它们，但在你的<code>.java</code>源文件中却看不到它们。</p>
+<p><strong>背后总原理</strong>：Lombok利用了Java的**注解处理器（Annotation Processor Tool, APT）**机制。在Java代码编译成字节码（<code>.class</code>文件）的过程中，Lombok的注解处理器会介入，根据你在代码中写的Lombok注解（如<code>@Data</code>），动态地修改抽象语法树（AST），将生成的getter/setter等方法的代码直接注入到字节码中。因此，在运行时，这些方法是真实存在的，你的代码可以正常调用它们，但在你的<code>.java</code>源文件中却看不到它们。</p>
 <h4 id="slf4j-log4j2">@Slf4j / @Log4j2 等<a class="headerlink" href="#slf4j-log4j2" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>核心作用</strong>：在类中自动生成一个日志记录器实例（logger）。</li>
@@ -8470,11 +8596,11 @@
 </ul>
 <hr />
 <h3 id="2-spring-iocdi">2. Spring 核心 - IoC/DI 容器<a class="headerlink" href="#2-spring-iocdi" title="Permanent link">&para;</a></h3>
-<p>Spring的核心是<strong>控制反转（Inversion of Control, IoC）</strong>和<strong>依赖注入（Dependency Injection, DI）</strong>。开发者不再手动创建和管理对象（Bean），而是将这些工作交给Spring容器。</p>
-<p><strong>背后总原理</strong>：Spring容器（<code>ApplicationContext</code>）在启动时，会扫描指定的包路径（通过<code>@ComponentScan</code>），寻找被特定注解（如<code>@Component</code>, <code>@Service</code>）标记的类。然后，Spring会使用Java的<strong>反射（Reflection）</strong>机制创建这些类的实例，并将它们作为Bean存储在容器的一个Map中。当一个Bean需要依赖另一个Bean时（通过<code>@Autowired</code>），Spring的<strong>Bean后置处理器（BeanPostProcessor）</strong>，如<code>AutowiredAnnotationBeanPostProcessor</code>，会检查该Bean的字段或构造函数，从容器中找到匹配的Bean实例，并通过反射将其注入进去。</p>
+<p>Spring的核心是<strong>控制反转（Inversion of Control, IoC）<strong>和</strong>依赖注入（Dependency Injection, DI）</strong>。开发者不再手动创建和管理对象（Bean），而是将这些工作交给Spring容器。</p>
+<p><strong>背后总原理</strong>：Spring容器（<code>ApplicationContext</code>）在启动时，会扫描指定的包路径（通过<code>@ComponentScan</code>），寻找被特定注解（如<code>@Component</code>, <code>@Service</code>）标记的类。然后，Spring会使用Java的<strong>反射（Reflection）<strong>机制创建这些类的实例，并将它们作为Bean存储在容器的一个Map中。当一个Bean需要依赖另一个Bean时（通过<code>@Autowired</code>），Spring的</strong>Bean后置处理器（BeanPostProcessor）</strong>，如<code>AutowiredAnnotationBeanPostProcessor</code>，会检查该Bean的字段或构造函数，从容器中找到匹配的Bean实例，并通过反射将其注入进去。</p>
 <h4 id="component-service-repository-controller-restcontroller">@Component / @Service / @Repository / @Controller / @RestController<a class="headerlink" href="#component-service-repository-controller-restcontroller" title="Permanent link">&para;</a></h4>
 <ul>
-<li><strong>核心作用</strong>：这些注解都属于<strong>“构造型注解” (Stereotype Annotations)</strong>，用于标记一个类，让Spring容器在组件扫描时能够发现并将其注册为一个Bean。</li>
+<li><strong>核心作用</strong>：这些注解都属于**“构造型注解” (Stereotype Annotations)**，用于标记一个类，让Spring容器在组件扫描时能够发现并将其注册为一个Bean。</li>
 <li><strong>使用场景</strong>：<ul>
 <li><code>@Component</code>: 通用注解，表示一个组件，当不确定分层时使用。</li>
 <li><code>@Service</code>: 通常用于标记业务逻辑层（Service Layer）。</li>
@@ -8536,7 +8662,7 @@
 </ul>
 <hr />
 <h3 id="3-spring-boot-">3. Spring Boot - 自动配置与启动<a class="headerlink" href="#3-spring-boot-" title="Permanent link">&para;</a></h3>
-<p>Spring Boot的核心是<strong>“约定大于配置”</strong>，通过自动配置极大地简化了Spring应用的搭建和开发。</p>
+<p>Spring Boot的核心是**“约定大于配置”**，通过自动配置极大地简化了Spring应用的搭建和开发。</p>
 <h4 id="springbootapplication">@SpringBootApplication<a class="headerlink" href="#springbootapplication" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>核心作用</strong>：Spring Boot应用的启动类注解，是一个组合注解。</li>
@@ -8617,7 +8743,7 @@
 <li>
 <p><strong>@RequestParam</strong></p>
 <ul>
-<li><strong>核心作用</strong>：用于将请求的<strong>查询参数（Query Parameters）</strong>或<strong>表单数据（Form Data）</strong>绑定到方法的参数上。</li>
+<li><strong>核心作用</strong>：用于将请求的**查询参数（Query Parameters）<strong>或</strong>表单数据（Form Data）**绑定到方法的参数上。</li>
 <li><strong>使用场景</strong>：获取URL <code>?</code> 后面的参数，如 <code>/users?page=1&amp;size=10</code>，或者<code>application/x-www-form-urlencoded</code>格式的表单数据。</li>
 <li><strong>常用参数</strong>：<ul>
 <li><code>value</code> or <code>name</code>: 参数的名称。</li>
@@ -8634,7 +8760,7 @@
 <li>
 <p><strong>@RequestBody</strong></p>
 <ul>
-<li><strong>核心作用</strong>：用于将HTTP请求的<strong>请求体（Request Body）</strong>内容（通常是JSON或XML）反序列化成一个Java对象。</li>
+<li><strong>核心作用</strong>：用于将HTTP请求的**请求体（Request Body）**内容（通常是JSON或XML）反序列化成一个Java对象。</li>
 <li><strong>使用场景</strong>：接收POST或PUT请求中发送的复杂数据结构（如JSON）。</li>
 <li><strong>注意</strong>：一个请求处理方法最多只能有一个<code>@RequestBody</code>注解。</li>
 <li><strong>背后原理</strong>：Spring MVC会使用注册的<code>HttpMessageConverter</code>（如<code>Jackson2HttpMessageConverter</code>）来读取请求体内容，并根据<code>Content-Type</code>头选择合适的转换器，将其转换为<code>@RequestBody</code>注解的参数类型。</li>
@@ -8674,7 +8800,7 @@
 <li><code>rollbackFor</code>: 指定哪些异常会触发事务回滚。</li>
 </ul>
 </li>
-<li><strong>背后原理</strong>：基于<strong>AOP（面向切面编程）</strong>。Spring会为带有<code>@Transactional</code>注解的类或方法创建一个代理对象。当调用该方法时，代理会拦截调用，并在方法执行前开启一个事务（<code>beginTransaction</code>）。然后执行实际的业务方法。如果方法正常结束，代理会提交事务（<code>commit</code>）；如果方法抛出异常，代理会回滚事务（<code>rollback</code>）。<strong>注意：</strong>由于是基于代理，同一个类中的方法互相调用（<code>this.methodA()</code>调用<code>this.methodB()</code>）可能会导致事务失效，因为调用绕过了代理。</li>
+<li><strong>背后原理</strong>：基于<strong>AOP（面向切面编程）</strong>。Spring会为带有<code>@Transactional</code>注解的类或方法创建一个代理对象。当调用该方法时，代理会拦截调用，并在方法执行前开启一个事务（<code>beginTransaction</code>）。然后执行实际的业务方法。如果方法正常结束，代理会提交事务（<code>commit</code>）；如果方法抛出异常，代理会回滚事务（<code>rollback</code>）。**注意：**由于是基于代理，同一个类中的方法互相调用（<code>this.methodA()</code>调用<code>this.methodB()</code>）可能会导致事务失效，因为调用绕过了代理。</li>
 </ul>
 </li>
 </ul>
@@ -9149,10 +9275,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["announce.dismiss", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "search.share", "navigation.expand", "navigation.indexes", "content.tabs.link", "content.tooltips", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["announce.dismiss", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "search.share", "navigation.expand", "navigation.indexes", "content.tabs.link", "content.tooltips", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/extra.js"></script>
       
@@ -9161,6 +9287,8 @@
         <script src="../../../assets/document_dates/tippy/popper.min.js"></script>
       
         <script src="../../../assets/document_dates/tippy/tippy.umd.min.js"></script>
+      
+        <script src="../../../assets/document_dates/core/avatar.js"></script>
       
         <script src="../../../assets/document_dates/core/md5.min.js"></script>
       

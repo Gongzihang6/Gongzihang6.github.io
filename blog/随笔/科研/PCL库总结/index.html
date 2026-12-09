@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../../assets/profile/avatar-front.jpg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -57,17 +57,17 @@
     
       <link rel="stylesheet" href="../../../../assets/document_dates/fonts/material-icons.css">
     
-      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/material.css">
-    
       <link rel="stylesheet" href="../../../../assets/document_dates/tippy/tippy.css">
     
       <link rel="stylesheet" href="../../../../assets/document_dates/tippy/scale.css">
     
-      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/backdrop.css">
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/shift-away.css">
     
       <link rel="stylesheet" href="../../../../assets/document_dates/tippy/light.css">
     
-      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/shift-away.css">
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/material.css">
+    
+      <link rel="stylesheet" href="../../../../assets/document_dates/tippy/backdrop.css">
     
       <link rel="stylesheet" href="../../../../assets/document_dates/core/core.css">
     
@@ -3885,6 +3885,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -4011,6 +4015,128 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Computer%20Science/newcode/%E6%8B%AC%E5%8F%B7%E5%BA%8F%E5%88%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    括号序列
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_7_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_7_5" id="__nav_2_7_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    牛客周赛
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_7_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    牛客周赛
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Computer%20Science/newcode/%E7%89%9B%E5%AE%A2%E5%91%A8%E8%B5%9B/round_161/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Round 161
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -9014,7 +9140,7 @@ $$</p>
 <li>如果 feature_distance &gt; t，则认为这个匹配质量太差，<strong>直接丢弃</strong>。算法会重新进行一次随机采样，开始新的迭代。</li>
 </ul>
 </li>
-<li>sac_ia.setMaxCorrespondenceDistance(5.0f * 20.0)，最大对应距离，SAC-IA 中* <em>最核心、最关键</em> <em>的参数。它在 RANSAC 的</em> <em>“共识集评估”</em> <em>阶段起作用，用来定义一个点是否为</em> <em>“内点”（Inlier）</em>*，也就是算法确定对应点对之后，得到一个变换矩阵，变换之后，对于变换之后的每一个源点，在目标点云中找寻距离最近的点作为对应点，如果这个点对距离小于这个阈值，则这个源点就被认为是支持当前变换的一个内点，相当于给这个变换投一票，认为这个变换还不错；</li>
+<li>sac_ia.setMaxCorrespondenceDistance(5.0f * 20.0)，最大对应距离，SAC-IA 中* <em>最核心、最关键</em> <em>的参数。它在 RANSAC 的</em> <em>“共识集评估”</em> <em>阶段起作用，用来定义一个点是否为</em> *“内点”（Inlier）**，也就是算法确定对应点对之后，得到一个变换矩阵，变换之后，对于变换之后的每一个源点，在目标点云中找寻距离最近的点作为对应点，如果这个点对距离小于这个阈值，则这个源点就被认为是支持当前变换的一个内点，相当于给这个变换投一票，认为这个变换还不错；</li>
 <li>sac_ia.setInlierFraction(0.15f)，<strong>最终的验证步骤</strong>，用于判断找到的最佳变换是否“足够好”以至于可以被接受。它定义了被接受为成功的配准所需要满足的最低内点比例。<strong>不影响找到的最佳变换是什么</strong>，只影响这个最佳变换 <strong>是否被接受</strong>。</li>
 </ul>
 <h4 id="icp_nl">ICP_NL 配准<a class="headerlink" href="#icp_nl" title="Permanent link">&para;</a></h4>
@@ -9025,7 +9151,7 @@ $$</p>
 <p><strong>标准 ICP (Point-to-Point)</strong>: <strong>目标</strong>: 最小化对应点对 (pᵢ, qᵢ) 之间的 <strong>欧氏距离</strong>。</p>
 <ul>
 <li><strong>误差函数</strong>: <span class="arithmatex">\(E(T) = Σ || T * p_ᵢ - q_ᵢ ||²\)</span> </li>
-<li><em>直观想象</em> <em>: 想象用一堆弹簧连接两片点云的对应点，算法的目标是找到一个姿态，让所有弹簧的</em> <em>总长度</em>*最短。</li>
+<li><em>直观想象</em> <em>: 想象用一堆弹簧连接两片点云的对应点，算法的目标是找到一个姿态，让所有弹簧的</em> *总长度**最短。</li>
 </ul>
 </li>
 <li>
@@ -9116,7 +9242,7 @@ $$</p>
 <p>一点小思考，icp_nl 配准算法原理中，只需要用到目标点云的法向量，为什么还要计算源点云的法向量特征？因为 PCL 内部对 icp_nl 配准算法进行了优化，在损失函数设计上，进行了如下优化：</p>
 <ul>
 <li><strong>Plane-to-Plane (PCL 中 ICP-NL 的模式)</strong>: <span class="arithmatex">\(E = Σ [ ( (T*p_ᵢ - q_ᵢ) · (n_{p_ᵢ}' + n_{q_ᵢ}) / 2 )² ]\)</span> 或者其他类似的对称形式。</li>
-<li><span class="arithmatex">\(n_{p_ᵢ}'\)</span> 是变换后的源点法线 (<span class="arithmatex">\(R * n_{p_ᵢ}\)</span>)。<span class="arithmatex">\((n_{p_ᵢ}' + n_{q_ᵢ}) / 2\)</span> 可以看作是两个对应表面法线的 <em>*</em>平均方向* * <em>。</em> * 核心思想 * <em>: 算法不再是将一个“点”投影到一个“面”上，而是试图让两个 * * 微小的“平面片”</em>*（由点和法线共同定义）尽可能地重合。它惩罚的是两个平面片在它们共同法线方向上的分离距离。</li>
+<li><span class="arithmatex">\(n_{p_ᵢ}'\)</span> 是变换后的源点法线 (<span class="arithmatex">\(R * n_{p_ᵢ}\)</span>)。<span class="arithmatex">\((n_{p_ᵢ}' + n_{q_ᵢ}) / 2\)</span> 可以看作是两个对应表面法线的 <strong><em>平均方向</em> * <em>。</em> * 核心思想 * *: 算法不再是将一个“点”投影到一个“面”上，而是试图让两个 * * 微小的“平面片”</strong>（由点和法线共同定义）尽可能地重合。它惩罚的是两个平面片在它们共同法线方向上的分离距离。</li>
 </ul>
 <p>另外源点云也计算法向量特征，可以用于对应点剔除阶段，如果一个对应点对的法向量差距太大，则可以认为这对对应点对选择错误，可以直接剔除；</p>
 <h4 id="ndt">NDT 配准<a class="headerlink" href="#ndt" title="Permanent link">&para;</a></h4>
@@ -10236,10 +10362,10 @@ $$</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["announce.dismiss", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "search.share", "navigation.expand", "navigation.indexes", "content.tabs.link", "content.tooltips", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["announce.dismiss", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "search.share", "navigation.expand", "navigation.indexes", "content.tabs.link", "content.tooltips", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../../javascripts/extra.js"></script>
       
@@ -10248,6 +10374,8 @@ $$</p>
         <script src="../../../../assets/document_dates/tippy/popper.min.js"></script>
       
         <script src="../../../../assets/document_dates/tippy/tippy.umd.min.js"></script>
+      
+        <script src="../../../../assets/document_dates/core/avatar.js"></script>
       
         <script src="../../../../assets/document_dates/core/md5.min.js"></script>
       
